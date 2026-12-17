@@ -1,0 +1,91 @@
+<p class="eyebrow">Module 9 · Lesson 2</p>
+<h1>The Kozeny equation and packed beds</h1>
+<p class="h1-ar">معادلة كوزني والطبقات المحشوة</p>
+<p class="source">Source: Al-Kamil, <em>Fluid Mechanics</em>, 3rd ed., §9.4 Kozeny Equation (p. 461; Kozeny constant K″ = 5), Carman's work (Fig. 9.9 Carman plots), laminar and turbulent flow in beds (eq. 9.26: coefficients 150 and 1.75), §9.7 Wall Effect in a Porous Layer (p. 469).</p>
+
+<div class="goals">
+  <div><h3>Learning goals</h3><ul>
+    <li>Use the Kozeny (Kozeny–Carman) equation for laminar flow through a bed.</li>
+    <li>Use the Ergun equation (book eq. 9.26) when inertia matters.</li>
+    <li>Explain the wall effect in narrow columns.</li></ul>
+    <div class="ar-block" style="margin-top:10px"><ul><li>استعمال معادلة كوزني للجريان الطباقي.</li><li>استعمال معادلة إرغن عندما يهم القصور الذاتي.</li><li>شرح تأثير الجدار في الأعمدة الضيقة.</li></ul></div></div>
+  <div><h3>Prerequisites</h3><ul><li>Lesson 9.1 (e, u<sub>c</sub>, S).</li></ul><div class="ar-block" style="margin-top:10px"><ul><li>الدرس 9.1.</li></ul></div></div>
+</div>
+
+<h2>1. Kozeny's model <span class="ar">نموذج كوزني</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>افترض كوزني أن الطبقة مجموعة من القنوات الملتوية المتوازية. باستعمال قطر هيدروليكي للقنوات <span class="ltr">e/S<sub>B</sub></span> ومعادلة هاغن–بوازوي، مع ثابت تجريبي يعبّر عن التواء القنوات وشكلها (<b>ثابت كوزني</b> <span class="ltr">K″ = 5</span> في الكتاب)، حصل على معادلة تربط السرعة بهبوط الضغط والمسامية والمساحة النوعية. لاحظ الحساسية الشديدة للمسامية عبر <span class="ltr">e³/(1−e)²</span>.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>Kozeny pictured the bed as a set of parallel tortuous channels. Using a channel hydraulic diameter e/S<sub>B</sub> and Hagen–Poiseuille, with an empirical constant for the channels' twisting and shape (the <b>Kozeny constant</b> K″ = 5 in the book), he linked velocity to pressure drop, porosity and specific surface. Note the very strong porosity effect through e³/(1−e)².</p>
+  </div>
+</div>
+<div class="eq">u<sub>c</sub> = (1/K″) · e³ / (S² (1 − e)²) · (1/μ) · (−ΔP / l), &nbsp; K″ = 5<br>
+spheres (S = 6/d): −ΔP / l = 180 μ u<sub>c</sub> (1 − e)² / (e³ d²)</div>
+
+<h2>2. Laminar to turbulent: Carman and Ergun <span class="ar">من الطباقي إلى الاضطرابي</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>عند السرعات الأعلى تظهر قوى القصور الذاتي (دوامات خلف الحبيبات)، فلا يكفي حد اللزوجة. جمع كارمان نتائج تجارب كثيرة في منحنى واحد بدلالة رقم رينولدز المعدّل <span class="ltr">Re₁ = u<sub>c</sub>ρ/(S(1−e)μ)</span>. وتجمع <b>معادلة إرغن</b> (المعادلة 9.26 في الكتاب) حداً لزجاً يتناسب مع <span class="ltr">u</span> وحداً قصورياً يتناسب مع <span class="ltr">u²</span>.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>At higher speeds inertial forces appear (eddies behind the grains), so the viscous term is no longer enough. Carman collapsed many experiments onto one curve using a modified Reynolds number Re₁ = u<sub>c</sub>ρ/(S(1−e)μ). The <b>Ergun equation</b> (book eq. 9.26) adds a viscous term proportional to u and an inertial term proportional to u².</p>
+  </div>
+</div>
+<div class="eq">Ergun: −ΔP / l = 150 μ u<sub>c</sub> (1 − e)² / (e³ d²) + 1.75 ρ u<sub>c</sub>² (1 − e) / (e³ d)<br>
+Carman: R₁/(ρu₁²) = 5/Re₁ + 0.4/Re₁<sup>0.1</sup> &nbsp;&nbsp; Re₁ = u<sub>c</sub> ρ / (S (1 − e) μ)</div>
+
+<div class="calc" data-spec='{"title":"Pressure drop through a bed of spheres","titleAr":"هبوط الضغط عبر طبقة كرات","inputs":[{"k":"u","label":"superficial u_c","unit":"mm/s","v":5,"min":0.1,"max":500,"step":0.1,"d":1},{"k":"d","label":"sphere d","unit":"mm","v":1,"min":0.05,"max":20,"step":0.05,"d":2},{"k":"e","label":"porosity e","unit":"","v":0.4,"min":0.3,"max":0.7,"step":0.01,"d":2},{"k":"L","label":"bed depth","unit":"m","v":1.2,"min":0.1,"max":5,"step":0.1,"d":1},{"k":"mu","label":"μ","unit":"mPa·s","v":1,"min":0.01,"max":100,"step":0.01,"d":2},{"k":"r","label":"ρ","unit":"kg/m³","v":1000,"min":1,"max":1500,"step":1,"d":0}],"out":[{"label":"Re₁","unit":"","f":"u/1000*r/(6/(d/1000)*(1-e)*mu/1000)"},{"label":"Kozeny ΔP","unit":"kPa","f":"180*mu/1000*u/1000*pow(1-e,2)/(pow(e,3)*pow(d/1000,2))*L/1000"},{"label":"Ergun ΔP","unit":"kPa","f":"(150*mu/1000*u/1000*pow(1-e,2)/(pow(e,3)*pow(d/1000,2))+1.75*r*pow(u/1000,2)*(1-e)/(pow(e,3)*d/1000))*L/1000","bar":200},{"label":"inertial share (Ergun)","unit":"%","f":"1.75*r*pow(u/1000,2)*(1-e)/(pow(e,3)*d/1000)/(150*mu/1000*u/1000*pow(1-e,2)/(pow(e,3)*pow(d/1000,2))+1.75*r*pow(u/1000,2)*(1-e)/(pow(e,3)*d/1000))*100","d":1}],"note":"At low Re₁ Kozeny and Ergun nearly agree (180 vs 150 viscous constant); as Re₁ grows the u² term takes over and only Ergun stays valid."}'></div>
+
+<h2>3. Wall effect <span class="ar">تأثير الجدار</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span><p>قرب جدار العمود لا تتراص الحبيبات جيداً، فتكون المسامية أكبر والمقاومة أقل، ويفضّل المائع الجريان بجوار الجدار (<b>تأثير الجدار</b>). يكون هذا مهماً عندما يكون قطر العمود صغيراً مقارنة بقطر الحبيبات؛ ويصحح الكتاب له بمعامل في §9.7. وكقاعدة عملية نختار قطر العمود أكبر من 10–20 مرة من قطر الحبيبة.</p></div>
+  <div class="en-block"><span class="tag">In English</span><p>Near the column wall the grains cannot pack tightly, so the porosity is higher and the resistance lower, and fluid prefers to run along the wall (the <b>wall effect</b>). It matters when the column is narrow compared with the grains; the book gives a correction in §9.7. As a rule of thumb, make the column diameter more than 10–20 grain diameters.</p></div>
+</div>
+
+<!--MACHINE:filter-->
+<div class="pair">
+  <div class="ar-block"><span class="tag">جرّب بنفسك</span>
+    <ol>
+      <li>عند <span class="ltr">u_c = 5 mm/s</span>: كوزني <span class="ltr">≈ 6.1 kPa</span> وإرغن <span class="ltr">5.55 kPa</span> و<span class="ltr">Re₁ = 1.39</span>، كما في المثال المحلول.</li>
+      <li>قارن ارتفاع الماء في البيزومترين: كم متراً من الماء يساوي هبوط الضغط؟</li>
+      <li>ارفع السرعة إلى 10 mm/s: لماذا يكبر الفرق بين كوزني وإرغن؟</li>
+      <li>اضغط <b>Clog the top 10 cm with fines</b>: لماذا تؤثر طبقة رقيقة بهذا القدر؟</li>
+    </ol>
+  </div>
+  <div class="en-block"><span class="tag">Try it</span>
+    <ol>
+      <li>At u_c = 5 mm/s: Kozeny ≈ 6.1 kPa, Ergun 5.55 kPa and Re₁ = 1.39, as in the worked example.</li>
+      <li>Compare the two piezometer levels: how many metres of water is the pressure drop?</li>
+      <li>Raise the rate to 10 mm/s: why does the gap between Kozeny and Ergun grow?</li>
+      <li>Press <b>Clog the top 10 cm with fines</b>: why does such a thin layer matter so much?</li>
+    </ol>
+    <p class="text-sm" style="opacity:.75">Assumed: vessel, gravel and underdrain, and e = 0.25 for the clogged layer. The model computes 6.07 kPa; the book rounds it to 6.08 kPa.</p>
+  </div>
+</div>
+
+<h2>4. Vocabulary <span class="ar">المصطلحات</span></h2>
+<div class="scroll"><table><thead><tr><th>English</th><th class="ar">العربية</th><th>Simple meaning</th></tr></thead><tbody>
+  <tr><td>Kozeny constant K″</td><td class="ar">ثابت كوزني</td><td>Shape/tortuosity constant, 5.</td></tr>
+  <tr><td>Tortuosity</td><td class="ar">التعرج</td><td>How twisted the flow channels are.</td></tr>
+  <tr><td>Modified Reynolds number Re₁</td><td class="ar">رقم رينولدز المعدّل</td><td>For beds: u<sub>c</sub>ρ/(S(1−e)μ).</td></tr>
+  <tr><td>Ergun equation</td><td class="ar">معادلة إرغن</td><td>Viscous + inertial bed pressure drop.</td></tr>
+  <tr><td>Wall effect</td><td class="ar">تأثير الجدار</td><td>Loose packing and bypassing near the wall.</td></tr>
+</tbody></table></div>
+
+<h2>5. Worked example <span class="ar">مثال محلول</span></h2>
+<div class="q problem"><p><b>Problem.</b> Water (μ = 1 mPa·s) flows at u<sub>c</sub> = 5 mm/s through a 1.2 m sand filter of 1 mm spheres, e = 0.4. Find ΔP by Kozeny and by Ergun, and Re₁.</p>
+<p class="ar-block small"><b>المسألة.</b> مرشح رملي عمقه <span class="ltr">1.2 m</span> وحبيباته <span class="ltr">1 mm</span>: احسب هبوط الضغط بمعادلتي كوزني وإرغن.</p></div>
+<div class="step"><div class="n">1</div><div class="body"><b>Kozeny.</b><div class="eq">(1−e)²/e³ = 0.36/0.064 = 5.625 &nbsp;&nbsp; ΔP/l = 180 × 0.001 × 0.005 × 5.625 / (0.001)² = 5062 Pa/m → ΔP = 6.08 kPa</div></div></div>
+<div class="step"><div class="n">2</div><div class="body"><b>Ergun.</b><div class="eq">viscous: 150 × 0.001 × 0.005 × 5.625/10⁻⁶ = 4219 Pa/m &nbsp;&nbsp; inertial: 1.75 × 1000 × 0.005² × 0.6 /(0.064 × 0.001) = 410 Pa/m<br>ΔP = (4219 + 410) × 1.2 = 5.55 kPa</div></div></div>
+<div class="step"><div class="n">3</div><div class="body"><b>Re₁.</b><div class="eq">Re₁ = 0.005 × 1000 / (6000 × 0.6 × 0.001) = 1.39 &nbsp;(low: mostly viscous, so the two methods agree within 10 %)</div></div></div>
+
+<h2>6. Practice <span class="ar">تمارين</span></h2>
+<div class="q"><span class="lvl">Q1 · easy · سهل</span><p>By what factor does the Kozeny pressure drop change if the porosity falls from 0.45 to 0.35?</p><p class="ar-block small">بكم يتغير هبوط الضغط إذا قلت المسامية؟</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q2 · medium · متوسط</span><p>Air (ρ = 1.2 kg/m³, μ = 1.8 × 10⁻⁵ Pa·s) flows at 0.5 m/s through 0.5 m of 5 mm catalyst spheres, e = 0.42. Find ΔP by Ergun and the share of the inertial term.</p><p class="ar-block small">هواء عبر حفاز: احسب هبوط الضغط بمعادلة إرغن.</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q3 · harder · أصعب</span><p>Derive the sphere form 180μu(1−e)²/(e³d²) from the general Kozeny equation with K″ = 5 and S = 6/d.</p><p class="ar-block small">اشتق صيغة الكرات من معادلة كوزني العامة.</p><textarea></textarea></div>
+
+<h2>7. Module 9 review <span class="ar">مراجعة الفصل التاسع</span></h2>
+<ol><li>Why does Kozeny fail at high Re₁? <span class="ar-inline">لماذا تفشل معادلة كوزني عند رقم رينولدز كبير؟</span></li>
+<li>Take the Module 9 quiz in the Quiz tab. <span class="ar-inline">قم باختبار الفصل التاسع.</span></li></ol>

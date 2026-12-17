@@ -1,0 +1,96 @@
+<p class="eyebrow">Module 4 · Lesson 3</p>
+<h1>Streamlines, control volumes and the continuity equation</h1>
+<p class="h1-ar">خطوط الانسياب وحجم التحكم ومعادلة الاتصال</p>
+<p class="source">Source: Al-Kamil, <em>Fluid Mechanics</em>, 3rd ed., §4.5 Flow and Stream Tubes (p. 177), §4.6 Control Volume (p. 179), §4.7 The Continuity Equation (p. 181).</p>
+
+<div class="goals">
+  <div><h3>Learning goals</h3><ul>
+    <li>Define streamlines, stream tubes, steady and uniform flow.</li>
+    <li>Draw a control volume and apply conservation of mass to it.</li>
+    <li>Use ṁ = ρAu = constant, and Q = Au = constant for liquids.</li></ul>
+    <div class="ar-block" style="margin-top:10px"><ul><li>تعريف خطوط الانسياب وأنابيب الانسياب والجريان المستقر والمنتظم.</li><li>رسم حجم التحكم وتطبيق حفظ الكتلة.</li><li>استعمال معادلة الاتصال.</li></ul></div></div>
+  <div><h3>Prerequisites</h3><ul><li>Flow rate and mean velocity (Lesson 2.1); gas density (Lesson 4.1).</li></ul><div class="ar-block" style="margin-top:10px"><ul><li>الدرسان 2.1 و4.1.</li></ul></div></div>
+</div>
+
+<h2>1. Describing a flow <span class="ar">وصف الجريان</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p><b>خط الانسياب</b> منحنٍ تخيلي يكون متجه السرعة مماساً له في كل نقطة؛ لا يعبر المائع خط الانسياب. مجموعة خطوط انسياب تمر بمحيط منحنٍ مغلق تكوّن <b>أنبوب انسياب</b>، وهو كأنبوب جدرانه من خطوط انسياب. الجريان <b>المستقر</b> لا تتغير خصائصه مع الزمن عند نقطة ثابتة، والجريان <b>المنتظم</b> لا تتغير سرعته من نقطة إلى أخرى في اللحظة نفسها.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>A <b>streamline</b> is an imaginary curve to which the velocity is tangent at every point; fluid never crosses a streamline. The streamlines through a closed curve form a <b>stream tube</b>, a pipe whose walls are streamlines. <b>Steady</b> flow does not change with time at a fixed point; <b>uniform</b> flow has the same velocity from point to point at a given instant.</p>
+  </div>
+</div>
+
+<h2>2. Control volume and continuity <span class="ar">حجم التحكم ومعادلة الاتصال</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p><b>حجم التحكم</b> منطقة ثابتة في الفراغ نختارها ونراقب ما يدخلها ويخرج منها عبر حدودها (سطح التحكم). مبدأ <b>حفظ الكتلة</b>: معدل الكتلة الداخلة ناقص الخارجة يساوي معدل تغير الكتلة داخل الحجم. في الجريان المستقر لا تتراكم كتلة، فما يدخل يساوي ما يخرج. للسوائل (كثافة ثابتة) يبقى معدل الجريان الحجمي ثابتاً: إذا ضاق الأنبوب زادت السرعة.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>A <b>control volume</b> is a fixed region in space we choose, watching what enters and leaves through its boundary (the control surface). <b>Conservation of mass</b>: mass in minus mass out equals the rate of change of mass inside. In steady flow no mass builds up, so what goes in comes out. For liquids (constant density) the volume flow stays constant: where the pipe narrows, the fluid speeds up.</p>
+  </div>
+</div>
+<div class="diagram">
+<svg viewBox="0 0 640 170" role="img" aria-label="A reducing pipe enclosed by a dashed control volume. Section 1 is wide with slow flow; section 2 is narrow with fast flow; mass in equals mass out.">
+  <path d="M40 40 H260 L340 70 H600 M40 130 H260 L340 100 H600" fill="none" stroke="#0f172a" stroke-width="3"/>
+  <path d="M40 40 H260 L340 70 H600 V100 H340 L260 130 H40 Z" fill="#e0f2fe"/>
+  <path d="M40 40 H260 L340 70 H600 M40 130 H260 L340 100 H600" fill="none" stroke="#0f172a" stroke-width="3"/>
+  <rect x="100" y="24" width="440" height="122" fill="none" stroke="#b45309" stroke-dasharray="6 4"/>
+  <g stroke="#0369a1" stroke-width="2" fill="#0369a1"><line x1="60" y1="85" x2="95" y2="85"/><path d="M99 85l-8-4v8z"/><line x1="545" y1="85" x2="600" y2="85"/><path d="M604 85l-8-4v8z"/></g>
+  <line x1="120" y1="40" x2="120" y2="130" stroke="#0f172a"/><line x1="520" y1="70" x2="520" y2="100" stroke="#0f172a"/>
+  <text x="126" y="60" class="m">1: A₁, u₁, ρ₁</text><text x="420" y="60" class="m">2: A₂, u₂, ρ₂</text>
+  <text x="250" y="160" fill="#b45309">control volume · حجم التحكم</text>
+</svg>
+<p class="cap">Steady flow through a reducer: ρ₁A₁u₁ = ρ₂A₂u₂. Narrower section, higher speed.<span class="ar">جريان مستقر عبر مخفّض: المقطع الأضيق سرعته أكبر.</span></p>
+</div>
+<div class="eq">General: Σṁ<sub>in</sub> − Σṁ<sub>out</sub> = dm<sub>CV</sub>/dt &nbsp;&nbsp; steady: ρ₁ A₁ u₁ = ρ₂ A₂ u₂ = ṁ<br>
+incompressible: A₁ u₁ = A₂ u₂ = Q &nbsp;→&nbsp; u₂ = u₁ (d₁/d₂)² &nbsp;&nbsp; junction: Q₁ = Q₂ + Q₃</div>
+
+<div class="calc" data-spec='{"title":"Reducer: continuity for a liquid","titleAr":"مخفّض: معادلة الاتصال لسائل","inputs":[{"k":"d1","label":"d₁","unit":"mm","v":150,"min":20,"max":600,"step":1,"d":0},{"k":"d2","label":"d₂","unit":"mm","v":75,"min":10,"max":600,"step":1,"d":0},{"k":"u1","label":"u₁","unit":"m/s","v":1.2,"min":0.1,"max":5,"step":0.05,"d":2}],"out":[{"label":"Q","unit":"L/s","f":"PI*pow(d1/1000,2)/4*u1*1000"},{"label":"u₂","unit":"m/s","f":"u1*pow(d1/d2,2)","bar":20},{"label":"u₂ / u₁","unit":"","f":"pow(d1/d2,2)"},{"label":"ṁ (water)","unit":"kg/s","f":"1000*PI*pow(d1/1000,2)/4*u1"}]}'></div>
+
+<!--MACHINE:tee-->
+<div class="pair">
+  <div class="ar-block"><span class="tag">جرّب بنفسك</span>
+    <ol>
+      <li>عند <span class="ltr">30 L/s</span> و<span class="ltr">60 %</span>: <span class="ltr">u₁ = 1.70</span> و<span class="ltr">u₂ = 2.29</span> و<span class="ltr">u₃ = 2.72 m/s</span>، كما في المثال المحلول.</li>
+      <li>لماذا يكون الفرع الأصغر الذي يحمل تدفقاً أقل هو الأسرع؟</li>
+      <li>غيّر النسبة. هل يبقى <span class="ltr">Q₂ + Q₃ = Q₁</span> دائماً؟</li>
+      <li>اضغط <b>Slam the 75 mm valve shut</b>: إلى أين يذهب التدفق؟ وما ارتفاع الضغط؟</li>
+    </ol>
+  </div>
+  <div class="en-block"><span class="tag">Try it</span>
+    <ol>
+      <li>At 30 L/s and 60 %: u₁ = 1.70, u₂ = 2.29 and u₃ = 2.72 m/s, as in the worked example.</li>
+      <li>Why is the smaller branch, carrying less flow, the fastest?</li>
+      <li>Change the split. Does Q₂ + Q₃ = Q₁ always hold?</li>
+      <li>Press <b>Slam the 75 mm valve shut</b>: where does the flow go, and how big is the pressure surge?</li>
+    </ol>
+    <p class="text-sm" style="opacity:.75">Assumed: pipe material, valve and the 1,200 m/s wave speed for the surge. Dye moves at the mean velocity, slowed 1:4.</p>
+  </div>
+</div>
+
+<h2>3. Vocabulary <span class="ar">المصطلحات</span></h2>
+<div class="scroll"><table><thead><tr><th>English</th><th class="ar">العربية</th><th>Simple meaning</th></tr></thead><tbody>
+  <tr><td>Streamline</td><td class="ar">خط الانسياب</td><td>Velocity is tangent to it everywhere.</td></tr>
+  <tr><td>Stream tube</td><td class="ar">أنبوب الانسياب</td><td>A tube whose walls are streamlines.</td></tr>
+  <tr><td>Steady / unsteady flow</td><td class="ar">مستقر / غير مستقر</td><td>Does / does not change with time at a point.</td></tr>
+  <tr><td>Uniform flow</td><td class="ar">جريان منتظم</td><td>Same velocity everywhere at an instant.</td></tr>
+  <tr><td>Control volume / surface</td><td class="ar">حجم / سطح التحكم</td><td>The fixed region we analyse, and its boundary.</td></tr>
+  <tr><td>Continuity equation</td><td class="ar">معادلة الاتصال</td><td>Conservation of mass in a flow.</td></tr>
+</tbody></table></div>
+
+<h2>4. Worked example <span class="ar">مثال محلول</span></h2>
+<div class="q problem"><p><b>Problem.</b> Water flows at 30 L/s in a 150 mm pipe that splits into a 100 mm branch carrying 18 L/s and a 75 mm branch. Find the velocity in each pipe.</p>
+<p class="ar-block small"><b>المسألة.</b> ماء بمعدل <span class="ltr">30 L/s</span> في أنبوب <span class="ltr">150 mm</span> يتفرع إلى <span class="ltr">100 mm</span> يحمل <span class="ltr">18 L/s</span> و<span class="ltr">75 mm</span>. احسب السرعات.</p></div>
+<div class="step"><div class="n">1</div><div class="body"><b>Flow in the third pipe.</b><div class="eq">Q₃ = Q₁ − Q₂ = 30 − 18 = 12 L/s</div></div></div>
+<div class="step"><div class="n">2</div><div class="body"><b>Velocities u = Q/A.</b><div class="eq">u₁ = 0.030 / (π·0.15²/4) = 0.030 / 0.01767 = 1.70 m/s<br>u₂ = 0.018 / 0.007854 = 2.29 m/s &nbsp;&nbsp; u₃ = 0.012 / 0.004418 = 2.72 m/s</div></div></div>
+
+<h2>5. Practice <span class="ar">تمارين</span></h2>
+<div class="q"><span class="lvl">Q1 · easy · سهل</span><p>(Book problem 4.3 type) An incompressible fluid flows at 0.05 m³/s through a 200 mm pipe that reduces to 100 mm. Find both velocities.</p><p class="ar-block small">احسب السرعتين في الأنبوب قبل التضييق وبعده.</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q2 · medium · متوسط</span><p>(Book problem 4.4 type) Two liquids enter a closed mixing tank: 2 kg/s of water and 1.5 kg/s of oil (SG 0.8). The mixture leaves through a 50 mm pipe. Find the outlet velocity, assuming volumes add.</p><p class="ar-block small">خزان خلط: احسب سرعة الخروج.</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q3 · harder · أصعب</span><p>Air enters a 100 mm duct at 300 kPa, 300 K and 20 m/s, and leaves a 100 mm duct at 200 kPa, 290 K. Find the outlet velocity (gas: ρ changes).</p><p class="ar-block small">هواء في مجرى: احسب سرعة الخروج مع تغير الكثافة.</p><textarea></textarea></div>
+
+<h2>6. Understanding check <span class="ar">اختبر فهمك</span></h2>
+<ol><li>Why can't two streamlines cross? <span class="ar-inline">لماذا لا تتقاطع خطوط الانسياب؟</span></li>
+<li>When is A₁u₁ = A₂u₂ not enough, and you need ρ too? <span class="ar-inline">متى نحتاج الكثافة في معادلة الاتصال؟</span></li></ol>

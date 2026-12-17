@@ -1,0 +1,87 @@
+<p class="eyebrow">Module 6 · Lesson 1</p>
+<h1>Pressure waves, Mach number and isothermal gas flow</h1>
+<p class="h1-ar">موجات الضغط ورقم ماخ والجريان الأيزوثيرمي للغاز</p>
+<p class="source">Source: Al-Kamil, <em>Fluid Mechanics</em>, 3rd ed., §6.2 Pressure Waves (p. 298), §6.3 Mach Number (p. 305), §6.4 Constant Temperature Gas Flow (p. 306); problem 6.1, p. 360.</p>
+
+<div class="goals">
+  <div><h3>Learning goals</h3><ul>
+    <li>Find the speed of a pressure (sound) wave in a gas.</li>
+    <li>Use the Mach number to classify flow.</li>
+    <li>Calculate the pressure drop of a gas in a long pipe at constant temperature.</li></ul>
+    <div class="ar-block" style="margin-top:10px"><ul><li>حساب سرعة موجة الضغط (الصوت) في الغاز.</li><li>تصنيف الجريان برقم ماخ.</li><li>حساب هبوط الضغط لغاز في أنبوب طويل بحرارة ثابتة.</li></ul></div></div>
+  <div><h3>Prerequisites</h3><ul><li>Ideal gas, processes (4.1–4.2); friction factor (5.2).</li></ul><div class="ar-block" style="margin-top:10px"><ul><li>الدروس 4.1–4.2 و5.2.</li></ul></div></div>
+</div>
+
+<h2>1. Pressure waves and the speed of sound <span class="ar">موجات الضغط وسرعة الصوت</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>أي اضطراب صغير في الضغط ينتقل في المائع كموجة بسرعة تسمى <b>سرعة الصوت</b> <span class="ltr">c</span>. تعتمد على مقدار انضغاطية المائع: <span class="ltr">c² = dP/dρ</span>. لأن الموجة سريعة لا يتسع الوقت لتبادل الحرارة، فتكون العملية أيسنتروبية تقريباً، فنحصل لغاز مثالي على <span class="ltr">c = √(γRT)</span>: تعتمد على درجة الحرارة فقط، لا على الضغط.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>Any small pressure disturbance travels through a fluid as a wave at the <b>speed of sound</b> c, which depends on how compressible the fluid is: c² = dP/dρ. The wave is fast, so there is no time for heat exchange and the process is nearly isentropic; for an ideal gas this gives c = √(γRT), which depends on temperature only, not on pressure.</p>
+  </div>
+</div>
+<div class="eq">c = √(dP/dρ)<sub>s</sub> = √(K/ρ) &nbsp;&nbsp; ideal gas: c = √(γ R T) &nbsp;&nbsp; air at 20 °C: c = √(1.4 × 287 × 293) = 343 m/s<br>
+Mach number: Ma = u / c &nbsp;&nbsp; Ma &lt; 0.3 nearly incompressible; &lt; 1 subsonic; = 1 sonic; &gt; 1 supersonic</div>
+
+<div class="calc" data-spec='{"title":"Speed of sound and Mach number","titleAr":"سرعة الصوت ورقم ماخ","inputs":[{"k":"T","label":"temperature","unit":"°C","v":20,"min":-60,"max":1000,"step":1,"d":0},{"k":"g","label":"γ","unit":"","v":1.4,"min":1.1,"max":1.67,"step":0.01,"d":2},{"k":"M","label":"molecular weight","unit":"kg/kmol","v":28.97,"min":2,"max":100,"step":0.01,"d":2},{"k":"u","label":"gas speed u","unit":"m/s","v":250,"min":0,"max":1500,"step":1,"d":0}],"out":[{"label":"c","unit":"m/s","f":"sqrt(g*8314/M*(T+273.15))"},{"label":"Ma","unit":"","f":"u/sqrt(g*8314/M*(T+273.15))","bar":3},{"label":"regime","unit":"","f":"u/sqrt(g*8314/M*(T+273.15))<0.3?\"incompressible approx.\":u/sqrt(g*8314/M*(T+273.15))<1?\"subsonic\":u/sqrt(g*8314/M*(T+273.15))<1.0001?\"sonic\":\"supersonic\""}],"note":"Helium: γ = 1.66, M = 4. Natural gas (methane): γ = 1.31, M = 16."}'></div>
+
+<h2>2. Isothermal flow in a long pipe <span class="ar">الجريان الأيزوثيرمي في أنبوب طويل</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>في أنابيب الغاز الطويلة غير المعزولة يبقى الغاز تقريباً بحرارة المحيط، فنعامل الجريان كأيزوثيرمي. لأن الضغط يهبط على طول الأنبوب، تقل الكثافة وتزداد السرعة، فلا تصلح معادلة السوائل مباشرة. لكن <span class="ltr">G = ρu</span> (الكتلة لكل وحدة مساحة) ثابت. بتكامل معادلة الزخم مع الاحتكاك نحصل على العلاقة أدناه. ويوجد حد أقصى: لا يمكن أن يتجاوز رقم ماخ عند المخرج <span class="ltr">1/√γ</span> في الجريان الأيزوثيرمي.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>In long uninsulated gas pipelines the gas stays near the ground temperature, so we treat the flow as isothermal. As pressure falls along the pipe the density drops and the speed rises, so the liquid formula cannot be used directly. But G = ρu (mass flow per unit area) is constant. Integrating the momentum equation with friction gives the relation below. There is a limit: in isothermal flow the exit Mach number cannot exceed 1/√γ.</p>
+  </div>
+</div>
+<div class="eq">G² ln(P₁/P₂) + (P₂² − P₁²) / (2 R T) + 4 f (L/d) G²/2 = 0 &nbsp;&nbsp; (Fanning f; R T = P/ρ)<br>
+when ln(P₁/P₂) is small: P₁² − P₂² ≈ 4 f (L/d) G² R T</div>
+
+<div class="calc" data-spec='{"title":"Isothermal gas pipeline: outlet pressure","titleAr":"خط غاز أيزوثيرمي: ضغط المخرج","inputs":[{"k":"P1","label":"inlet P₁","unit":"bar abs","v":40,"min":2,"max":100,"step":0.5,"d":1},{"k":"m","label":"mass flow","unit":"kg/s","v":20,"min":0.5,"max":100,"step":0.5,"d":1},{"k":"d","label":"diameter","unit":"mm","v":400,"min":50,"max":1200,"step":10,"d":0},{"k":"L","label":"length","unit":"km","v":100,"min":1,"max":500,"step":1,"d":0},{"k":"f","label":"Fanning f","unit":"","v":0.0025,"min":0.001,"max":0.008,"step":0.0001,"d":4}],"out":[{"label":"G = ṁ/A","unit":"kg/(m²·s)","f":"m/(PI*pow(d/1000,2)/4)"},{"label":"P₂ (approx.)","unit":"bar","f":"(function(){const G=m/(PI*pow(d/1000,2)/4),RT=8314/16*288,s=P1*P1*1e10-4*f*L*1000/(d/1000)*G*G*RT;return s>0?sqrt(s)/1e5:NaN})()","bar":100},{"label":"inlet speed","unit":"m/s","f":"m/(PI*pow(d/1000,2)/4)/(P1*1e5/(8314/16*288))"}],"note":"Methane (M = 16) at 15 °C. Uses the approximate form P₁² − P₂² = 4f(L/d)G²RT. A blank result means the line cannot carry that flow: lower ṁ or L."}'></div>
+
+<!--MACHINE:mach-->
+<div class="pair">
+  <div class="ar-block"><span class="tag">جرّب بنفسك</span>
+    <ol>
+      <li>عند <span class="ltr">900 km/h</span> و<span class="ltr">−50 °C</span>: <span class="ltr">c = 299.4 m/s</span> و<span class="ltr">Ma = 0.835</span>، كما في المثال المحلول (ب).</li>
+      <li>ارفع درجة الحرارة إلى <span class="ltr">15 °C</span> بالسرعة نفسها. لماذا ينخفض رقم ماخ؟</li>
+      <li>راقب الحلقات: هل تبقى أمام مقدمة الطائرة؟</li>
+      <li>اضغط <b>Fly at 1,200 km/h</b>: ماذا يحدث للموجات، وما زاوية مخروط ماخ؟</li>
+    </ol>
+  </div>
+  <div class="en-block"><span class="tag">Try it</span>
+    <ol>
+      <li>At 900 km/h and −50 °C: c = 299.4 m/s and Ma = 0.835, as in worked example (b).</li>
+      <li>Raise the temperature to 15 °C at the same speed. Why does the Mach number fall?</li>
+      <li>Watch the rings: do they stay ahead of the nose?</li>
+      <li>Press <b>Fly at 1,200 km/h</b>: what happens to the waves, and what is the Mach cone angle?</li>
+    </ol>
+    <p class="text-sm" style="opacity:.75">Assumed: the model aircraft and stand. Wave timing is slowed; the ratio u/c is exact. Part (a), helium, is not modelled.</p>
+  </div>
+</div>
+
+<h2>3. Vocabulary <span class="ar">المصطلحات</span></h2>
+<div class="scroll"><table><thead><tr><th>English</th><th class="ar">العربية</th><th>Simple meaning</th></tr></thead><tbody>
+  <tr><td>Pressure wave</td><td class="ar">موجة ضغط</td><td>A travelling pressure disturbance.</td></tr>
+  <tr><td>Speed of sound c</td><td class="ar">سرعة الصوت</td><td>√(γRT) in an ideal gas.</td></tr>
+  <tr><td>Mach number</td><td class="ar">رقم ماخ</td><td>u/c.</td></tr>
+  <tr><td>Subsonic / supersonic</td><td class="ar">دون صوتي / فوق صوتي</td><td>Ma &lt; 1 / Ma &gt; 1.</td></tr>
+  <tr><td>Mass flux G</td><td class="ar">الفيض الكتلي</td><td>ρu, constant along the pipe.</td></tr>
+  <tr><td>Isothermal flow</td><td class="ar">جريان ثابت الحرارة</td><td>T constant along the pipe.</td></tr>
+</tbody></table></div>
+
+<h2>4. Worked example <span class="ar">مثال محلول</span></h2>
+<div class="q problem"><p><b>Problem.</b> (a) Find the speed of sound in air at 15 °C and in helium at 15 °C. (b) An aircraft flies at 900 km/h where the air is −50 °C. Find its Mach number.</p>
+<p class="ar-block small"><b>المسألة.</b> (أ) سرعة الصوت في الهواء والهيليوم. (ب) رقم ماخ لطائرة سرعتها <span class="ltr">900 km/h</span> عند <span class="ltr">−50 °C</span>.</p></div>
+<div class="step"><div class="n">1</div><div class="body"><b>(a)</b><div class="eq">air: c = √(1.4 × 287 × 288.15) = 340 m/s &nbsp;&nbsp; helium: R = 8314/4 = 2079, c = √(1.66 × 2079 × 288.15) = 997 m/s</div></div></div>
+<div class="step"><div class="n">2</div><div class="body"><b>(b)</b><div class="eq">c = √(1.4 × 287 × 223.15) = 299.4 m/s, &nbsp; u = 900/3.6 = 250 m/s → Ma = 250/299.4 = 0.835 (subsonic)</div></div></div>
+
+<h2>5. Practice <span class="ar">تمارين</span></h2>
+<div class="q"><span class="lvl">Q1 · easy · سهل</span><p>What air temperature gives a speed of sound of 400 m/s?</p><p class="ar-block small">عند أي حرارة تصبح سرعة الصوت في الهواء <span class="ltr">400 m/s</span>؟</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q2 · medium · متوسط</span><p>Find the speed of sound in water (K = 2.2 GPa) and compare with air. Link it to water hammer (5.4).</p><p class="ar-block small">احسب سرعة الصوت في الماء وقارنها بالهواء.</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q3 · harder · أصعب</span><p>(Book problem 6.1 type) Methane flows isothermally at 15 °C through 50 km of 300 mm pipe (f = 0.003) at 8 kg/s, entering at 30 bar. Estimate the outlet pressure with the approximate formula; then check whether ln(P₁/P₂) can really be neglected.</p><p class="ar-block small">قدّر ضغط المخرج لخط ميثان.</p><textarea></textarea></div>
+
+<h2>6. Understanding check <span class="ar">اختبر فهمك</span></h2>
+<ol><li>Why does sound travel faster in hot air? <span class="ar-inline">لماذا ينتقل الصوت أسرع في الهواء الساخن؟</span></li>
+<li>Why does a gas speed up along a pipe even though the pipe area is constant? <span class="ar-inline">لماذا تزداد سرعة الغاز على طول أنبوب ثابت المقطع؟</span></li></ol>

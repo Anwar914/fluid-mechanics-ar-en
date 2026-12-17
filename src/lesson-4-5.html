@@ -1,0 +1,88 @@
+<p class="eyebrow">Module 4 · Lesson 5</p>
+<h1>The momentum equation and Euler's equation</h1>
+<p class="h1-ar">معادلة الزخم ومعادلة أويلر</p>
+<p class="source">Source: Al-Kamil, <em>Fluid Mechanics</em>, 3rd ed., §4.10 Momentum of Flow (p. 191), Euler equation (Ch. 4), §4.12 Application of Continuity, Energy and Momentum Equations (p. 200).</p>
+
+<div class="goals">
+  <div><h3>Learning goals</h3><ul>
+    <li>Apply ΣF = ṁ(u<sub>out</sub> − u<sub>in</sub>) in each direction to a control volume.</li>
+    <li>Find the force of a jet on a plate and the force on a pipe bend.</li>
+    <li>Derive Euler's equation along a streamline and get Bernoulli from it.</li></ul>
+    <div class="ar-block" style="margin-top:10px"><ul><li>تطبيق معادلة الزخم في كل اتجاه.</li><li>حساب قوة النفث على لوح والقوة على كوع.</li><li>اشتقاق معادلة أويلر واستنتاج برنولي منها.</li></ul></div></div>
+  <div><h3>Prerequisites</h3><ul><li>Newton's second law; Lessons 4.3–4.4.</li></ul><div class="ar-block" style="margin-top:10px"><ul><li>قانون نيوتن الثاني؛ الدرسان 4.3 و4.4.</li></ul></div></div>
+</div>
+
+<h2>1. Momentum equation <span class="ar">معادلة الزخم</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>قانون نيوتن الثاني لمائع جارٍ: محصلة القوى الخارجية على حجم التحكم تساوي معدل خروج الزخم ناقص معدل دخوله. في الجريان المستقر: <span class="ltr">ΣF = ṁ (u<sub>out</sub> − u<sub>in</sub>)</span>، وهي معادلة <b>متجهة</b> نطبقها في كل اتجاه على حدة. القوى تشمل قوى الضغط على المقاطع، والوزن، وقوة الجدار أو الدعامة التي نبحث عنها عادة.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>Newton's second law for a flowing fluid: the net external force on a control volume equals the momentum flowing out minus the momentum flowing in, per second. For steady flow ΣF = ṁ(u<sub>out</sub> − u<sub>in</sub>), a <b>vector</b> equation applied in each direction separately. The forces include pressure forces on the sections, weight, and the force from the wall or support, which is usually what we want.</p>
+  </div>
+</div>
+<div class="eq">x: ΣF<sub>x</sub> = ṁ (u<sub>x,out</sub> − u<sub>x,in</sub>) &nbsp;&nbsp; y: ΣF<sub>y</sub> = ṁ (u<sub>y,out</sub> − u<sub>y,in</sub>)<br>
+jet normal to a fixed plate: F = ρ Q u = ρ A u² &nbsp;&nbsp; plate moving away at v: F = ρ A (u − v)²<br>
+bend (angle θ): F<sub>x</sub> = P₁A₁ − P₂A₂ cosθ − ṁ(u₂ cosθ − u₁), &nbsp; F<sub>y</sub> = −(P₂A₂ + ṁ u₂) sinθ &nbsp;(force of the fluid on the bend; x along the inflow, y toward the outflow side)</div>
+
+<div class="calc" data-spec='{"title":"Water jet striking a flat plate","titleAr":"نفث ماء يصطدم بلوح مستوٍ","inputs":[{"k":"d","label":"jet d","unit":"mm","v":50,"min":5,"max":200,"step":1,"d":0},{"k":"u","label":"jet speed u","unit":"m/s","v":20,"min":1,"max":60,"step":0.5,"d":1},{"k":"v","label":"plate speed v","unit":"m/s","v":0,"min":0,"max":30,"step":0.5,"d":1}],"out":[{"label":"Q","unit":"L/s","f":"PI*pow(d/1000,2)/4*u*1000"},{"label":"force on plate","unit":"N","f":"v<u?1000*PI*pow(d/1000,2)/4*pow(u-v,2):0","bar":20000},{"label":"power to plate F·v","unit":"kW","f":"v<u?1000*PI*pow(d/1000,2)/4*pow(u-v,2)*v/1000:0"}],"note":"For a single moving plate the power F·v peaks at v = u/3. Pelton wheels, which catch the water on many buckets, do best near v = u/2 (Module 8)."}'></div>
+
+<h2>2. Euler's equation <span class="ar">معادلة أويلر</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>طبّق قانون نيوتن على عنصر صغير من المائع يتحرك على خط انسياب، مع إهمال اللزوجة. القوى: فرق الضغط على طرفيه ومركبة الوزن. النتيجة <b>معادلة أويلر</b> التفاضلية. وبتكاملها لمائع كثافته ثابتة نحصل على معادلة برنولي، أي أن برنولي هي قانون نيوتن لمائع عديم اللزوجة. وللغاز نكاملها مع علاقة بين الضغط والكثافة (الفصل السادس).</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>Apply Newton's law to a small fluid element moving along a streamline, ignoring viscosity. The forces are the pressure difference across its ends and the weight component. The result is <b>Euler's equation</b>. Integrated for constant density it gives Bernoulli's equation: Bernoulli is Newton's law for an inviscid fluid. For a gas we integrate it with a pressure–density relation (Module 6).</p>
+  </div>
+</div>
+<div class="eq">dP/ρ + u du + g dz = 0 &nbsp;&nbsp;(Euler, along a streamline)<br>
+ρ constant → P/ρ + u²/2 + g z = constant &nbsp;(Bernoulli)</div>
+
+<!--MACHINE:bend-->
+<div class="pair">
+  <div class="ar-block"><span class="tag">جرّب بنفسك</span>
+    <ol>
+      <li>عند <span class="ltr">50 L/s</span> و<span class="ltr">120 kPa</span>: <span class="ltr">F = 3199 N</span> بزاوية <span class="ltr">45°</span>، كما في المثال المحلول.</li>
+      <li>اجعل التدفق صفراً. لماذا تبقى القوة كبيرة؟</li>
+      <li>أيهما أكبر هنا: <span class="ltr">PA</span> أم <span class="ltr">ṁu</span>؟</li>
+      <li>اضغط <b>Leave out the thrust block</b>: لماذا تنفصل الوصلات؟</li>
+    </ol>
+  </div>
+  <div class="en-block"><span class="tag">Try it</span>
+    <ol>
+      <li>At 50 L/s and 120 kPa: F = 3,199 N at 45°, as in the worked example.</li>
+      <li>Set the flow to zero. Why is the force still large?</li>
+      <li>Which is bigger here, PA or ṁu?</li>
+      <li>Press <b>Leave out the thrust block</b>: why do the joints come apart?</li>
+    </ol>
+    <p class="text-sm" style="opacity:.75">Assumed: pipe material, push-fit joints holding 1.2 kN by friction, block shape. Losses and the vertical weight of water are left out.</p>
+  </div>
+</div>
+
+<h2>3. Vocabulary <span class="ar">المصطلحات</span></h2>
+<div class="scroll"><table><thead><tr><th>English</th><th class="ar">العربية</th><th>Simple meaning</th></tr></thead><tbody>
+  <tr><td>Momentum flux</td><td class="ar">تدفق الزخم</td><td>ṁ·u, momentum carried per second.</td></tr>
+  <tr><td>Jet</td><td class="ar">نفث</td><td>A stream of fluid leaving a nozzle.</td></tr>
+  <tr><td>Pipe bend / elbow</td><td class="ar">كوع الأنبوب</td><td>A turn in a pipe; needs anchoring.</td></tr>
+  <tr><td>Reaction force</td><td class="ar">قوة رد الفعل</td><td>Force the support exerts on the fluid.</td></tr>
+  <tr><td>Euler equation</td><td class="ar">معادلة أويلر</td><td>Newton's law for inviscid flow along a streamline.</td></tr>
+  <tr><td>Inviscid</td><td class="ar">عديم اللزوجة</td><td>Viscosity ignored.</td></tr>
+</tbody></table></div>
+
+<h2>4. Worked example <span class="ar">مثال محلول</span></h2>
+<div class="q problem"><p><b>Problem.</b> A 90° horizontal bend carries 50 L/s of water in a 150 mm pipe at 120 kPa gauge (neglect losses, so P and u are the same at both ends). Find the force the water exerts on the bend.</p>
+<p class="ar-block small"><b>المسألة.</b> كوع أفقي <span class="ltr">90°</span> يحمل <span class="ltr">50 L/s</span> في أنبوب <span class="ltr">150 mm</span> بضغط <span class="ltr">120 kPa</span>: احسب قوة الماء على الكوع.</p></div>
+<div class="step"><div class="n">1</div><div class="body"><b>Flow quantities.</b><div class="eq">A = 0.01767 m², &nbsp; u = 0.05/0.01767 = 2.83 m/s, &nbsp; ṁ = 50 kg/s, &nbsp; PA = 120 000 × 0.01767 = 2121 N</div></div></div>
+<div class="step"><div class="n">2</div><div class="body"><b>x (inflow direction): flow enters along +x, leaves along +y.</b><div class="eq">F<sub>x</sub> = P A + ṁ u = 2121 + 50 × 2.83 = 2262 N</div></div></div>
+<div class="step"><div class="n">3</div><div class="body"><b>y (outflow direction).</b><div class="eq">F<sub>y</sub> = −(P A + ṁ u) = −2262 N &nbsp;&nbsp; → &nbsp; F = √(2262² + 2262²) = 3199 N at 45°, pushing the bend outward</div></div></div>
+
+<h2>5. Practice <span class="ar">تمارين</span></h2>
+<div class="q"><span class="lvl">Q1 · easy · سهل</span><p>A 30 mm water jet at 25 m/s hits a fixed flat plate square-on. Find the force.</p><p class="ar-block small">نفث <span class="ltr">30 mm</span> بسرعة <span class="ltr">25 m/s</span> على لوح ثابت: احسب القوة.</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q2 · medium · متوسط</span><p>A fire-hose nozzle reduces from 75 mm to 25 mm and delivers 15 L/s to the atmosphere. Find the force needed to hold the nozzle. (Use Bernoulli for P₁.)</p><p class="ar-block small">فوهة خرطوم إطفاء: احسب القوة اللازمة لتثبيتها.</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q3 · harder · أصعب</span><p>Show step by step that integrating Euler's equation for constant ρ gives Bernoulli's equation.</p><p class="ar-block small">بيّن خطوة بخطوة أن تكامل معادلة أويلر يعطي معادلة برنولي.</p><textarea></textarea></div>
+
+<h2>6. Module 4 review <span class="ar">مراجعة الفصل الرابع</span></h2>
+<ol><li>Which of continuity, energy and momentum do you need to find a force? <span class="ar-inline">أي المعادلات الثلاث نحتاج لحساب قوة؟</span></li>
+<li>Why is momentum a vector equation but Bernoulli is not? <span class="ar-inline">لماذا معادلة الزخم متجهة وبرنولي ليست كذلك؟</span></li>
+<li>Take the Module 4 quiz in the Quiz tab. <span class="ar-inline">قم باختبار الفصل الرابع.</span></li></ol>

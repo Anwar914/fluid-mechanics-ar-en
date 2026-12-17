@@ -1,0 +1,2333 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ميكانيكا الموائع | Fluid Mechanics Interactive University Portal</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo (Arabic), Inter & JetBrains Mono (English & Code/Equations) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <!-- MathJax for crisp LaTeX rendering -->
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            arabic: ['Cairo', 'sans-serif'],
+            english: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            navy: { 900: '#0b132b', 800: '#0f172a', 700: '#1e293b' },
+            ocean: { 500: '#0ea5e9', 600: '#0284c7', 700: '#0369a1' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Cairo', sans-serif; background-color: #f1f5f9; color: #0f172a; }
+    .en-text { font-family: 'Inter', sans-serif; direction: ltr; text-align: left; }
+    .mono-code { font-family: 'JetBrains Mono', monospace; direction: ltr; }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #e2e8f0; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+    .eq-box {
+      direction: ltr;
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+      border-left: 4px solid #0284c7;
+      overflow-x: auto;
+    }
+    canvas.sim-canvas {
+      width: 100%;
+      height: 260px;
+      border-radius: 0.75rem;
+      background: #0f172a;
+      display: block;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="bg-navy-800 text-white shadow-lg sticky top-0 z-40 border-b border-slate-700">
+    <div class="max-w-screen-2xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand & Mobile Menu Toggle -->
+      <div class="flex items-center gap-3">
+        <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-white focus:outline-none" aria-label="القائمة">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center shadow-md">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-lg md:text-xl font-extrabold tracking-tight leading-tight">ميكانيكا الموائع <span class="text-sky-400 font-english text-sm md:text-base font-semibold">| Fluid Mechanics</span></h1>
+            <p class="text-xs text-slate-300">المنصة الجامعية التفاعلية الشاملة (11 فصلاً + مختبر المحاكاة + اختبارات)</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Action Tabs -->
+      <div class="flex flex-wrap items-center gap-2 md:gap-3 w-full md:w-auto justify-between md:justify-end">
+        <!-- Search Box -->
+        <div class="relative flex-1 md:w-64">
+          <input id="searchInput" type="text" placeholder="ابحث في الفصول والمصطلحات / Search..."
+            class="w-full bg-slate-700/80 text-white placeholder-slate-400 text-sm rounded-xl pl-3 pr-9 py-2 border border-slate-600 focus:outline-none focus:border-sky-400 transition" />
+          <svg class="w-4 h-4 text-slate-400 absolute right-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </div>
+
+        <!-- Mode Buttons -->
+        <div class="flex items-center gap-1.5 bg-slate-900/70 p-1 rounded-xl border border-slate-700">
+          <button onclick="switchMainView('curriculum')" id="tabCurriculum" class="px-3 py-1.5 rounded-lg text-xs md:text-sm font-bold bg-sky-600 text-white transition">
+            المنهج والمحاكاة
+          </button>
+          <button onclick="switchMainView('quiz')" id="tabQuiz" class="px-3 py-1.5 rounded-lg text-xs md:text-sm font-bold text-slate-300 hover:text-white transition">
+            الاختبارات والتقدم
+          </button>
+          <button onclick="toggleBilingualMode()" id="langToggleBtn" title="تبديل عرض اللغة الإنجليزية" class="px-2.5 py-1.5 rounded-lg text-xs font-english font-semibold bg-slate-700 hover:bg-slate-600 text-sky-300 transition">
+            AR + EN
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="flex-1 max-w-screen-2xl w-full mx-auto flex relative">
+
+    <!-- SIDEBAR: 11 MODULES NAVIGATION -->
+    <aside id="sidebar" class="fixed lg:static inset-y-0 right-0 z-30 w-80 bg-white border-l border-slate-200 shadow-xl lg:shadow-none transform translate-x-full lg:translate-x-0 transition-transform duration-300 flex flex-col h-[calc(100vh-64px)] lg:sticky lg:top-16">
+      <!-- Progress Header -->
+      <div class="p-4 border-b border-slate-200 bg-slate-50">
+        <div class="flex items-center justify-between text-xs font-bold text-slate-600 mb-1.5">
+          <span>نسبة إنجاز المنهج (Progress)</span>
+          <span id="progressPercentText" class="text-sky-700 font-mono">0%</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+          <div id="progressBarFill" class="h-full bg-gradient-to-l from-sky-500 to-blue-600 transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Modules List -->
+      <nav id="moduleNavList" class="flex-1 overflow-y-auto p-3 space-y-1.5">
+        <!-- Populated dynamically by JavaScript -->
+      </nav>
+    </aside>
+
+    <!-- Backdrop for Mobile Sidebar -->
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-slate-900/50 z-20 hidden lg:hidden" onclick="toggleMobileSidebar(false)"></div>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-1 min-w-0 p-4 md:p-6 lg:p-8">
+
+      <!-- VIEW 1: CURRICULUM & INTERACTIVE LAB -->
+      <div id="curriculumView" class="space-y-6 max-w-5xl mx-auto">
+        <!-- Module Header Banner -->
+        <div id="moduleHeaderCard" class="bg-gradient-to-l from-navy-800 via-slate-800 to-sky-900 text-white rounded-2xl p-6 md:p-8 shadow-md relative overflow-hidden">
+          <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-300 text-xs font-bold mb-3">
+                <span id="moduleBadge">الفصل 1 من 11</span>
+                <span>•</span>
+                <span id="modulePages" class="font-mono">Pages 2–25</span>
+              </div>
+              <h2 id="moduleTitleAr" class="text-2xl md:text-3xl font-extrabold mb-1">1. الوحدات والأبعاد</h2>
+              <p id="moduleTitleEn" class="en-text text-sky-200 text-base md:text-lg font-medium">1. Units & Dimensions</p>
+            </div>
+            <button id="markCompleteBtn" onclick="toggleCurrentModuleComplete()" class="self-start md:self-center px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/25 transition">
+              <span id="markCompleteIcon">○</span>
+              <span id="markCompleteText">تحديد الفصل كمكتمل</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Learning Goals & Subtopics Pills -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+          <h3 class="text-base font-extrabold text-slate-800 mb-3 flex items-center gap-2">
+            <span class="w-2 h-6 bg-sky-600 rounded-full"></span>
+            أهداف التعلم ومحتويات الفصل (Learning Goals & Syllabus Topics)
+          </h3>
+          <div id="subtopicsContainer" class="flex flex-wrap gap-2 mb-4"></div>
+          <div id="goalsContainer" class="grid md:grid-cols-2 gap-3 text-sm"></div>
+        </div>
+
+        <!-- Bilingual Core Explanation (Arabic + English) -->
+        <div id="explanationGrid" class="grid lg:grid-cols-2 gap-5">
+          <!-- Arabic Explanation -->
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+              <h3 class="text-lg font-extrabold text-navy-800">الشرح التفصيلي باللغة العربية</h3>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700">مفهوم أساسي</span>
+            </div>
+            <div id="arabicExplanation" class="space-y-3 text-slate-700 leading-relaxed text-[15px]"></div>
+          </div>
+
+          <!-- English Explanation -->
+          <div id="englishCard" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4 en-text">
+              <h3 class="text-lg font-bold text-navy-800">Clear English Explanation</h3>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700">Beginner Friendly</span>
+            </div>
+            <div id="englishExplanation" class="en-text space-y-3 text-slate-700 leading-relaxed text-[14.5px]"></div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE PHYSICS SIMULATION & ANIMATED VISUALIZER LAB -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4 mb-5">
+            <div>
+              <h3 class="text-lg font-extrabold text-navy-800 flex items-center gap-2">
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-amber-100 text-amber-700">⚡</span>
+                مختبر المحاكاة المتحركة والرسوم الهندسية (Interactive Simulation & Diagram)
+              </h3>
+              <p id="simSubtitle" class="text-xs text-slate-500 mt-0.5">حرّك المنزلقات التفاعلية لمشاهدة تغير سلوك المائع لحظياً</p>
+            </div>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">LIVE PHYSICS LAB</span>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-6 items-start">
+            <!-- Interactive Canvas / Tool Area -->
+            <div class="lg:col-span-7 space-y-3">
+              <div id="simContainer" class="rounded-xl overflow-hidden border border-slate-300 bg-slate-900 p-3">
+                <!-- Dynamic Simulation UI / Canvas rendered here -->
+              </div>
+              <div id="simControls" class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2.5">
+                <!-- Dynamic Sliders & Buttons -->
+              </div>
+            </div>
+
+            <!-- Engineering Schematic SVG Diagram -->
+            <div class="lg:col-span-5 bg-slate-50 rounded-xl p-4 border border-slate-200">
+              <h4 class="text-sm font-extrabold text-slate-700 mb-2 text-center" id="svgDiagramTitle">مخطط هندسي توضيحي</h4>
+              <div id="svgDiagramContainer" class="w-full flex items-center justify-center bg-white rounded-lg p-3 border border-slate-200">
+                <!-- Custom SVG Schematic -->
+              </div>
+              <p id="svgDiagramCaption" class="text-xs text-slate-600 mt-2.5 leading-relaxed text-center"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- KEY EQUATIONS & DERIVATIONS -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+          <h3 class="text-lg font-extrabold text-navy-800 mb-4 flex items-center gap-2">
+            <span class="w-2 h-6 bg-indigo-600 rounded-full"></span>
+            القوانين والمعادلات الأساسية (Core Equations & Assumptions)
+          </h3>
+          <div id="equationsContainer" class="grid md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- BILINGUAL VOCABULARY TABLE -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+          <h3 class="text-lg font-extrabold text-navy-800 mb-4 flex items-center gap-2">
+            <span class="w-2 h-6 bg-emerald-600 rounded-full"></span>
+            قاموس المصطلحات الهندسية (Arabic – English Glossary)
+          </h3>
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-sm text-right">
+              <thead class="bg-slate-100 text-slate-700 font-bold">
+                <tr>
+                  <th class="py-3 px-4 border-b">المصطلح العربي</th>
+                  <th class="py-3 px-4 border-b en-text">English Term</th>
+                  <th class="py-3 px-4 border-b">الرمز / الوحدة</th>
+                  <th class="py-3 px-4 border-b">التعريف المختصر</th>
+                </tr>
+              </thead>
+              <tbody id="vocabTableBody" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- WORKED NUMERICAL EXAMPLE -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-extrabold text-navy-800 flex items-center gap-2">
+              <span class="w-2 h-6 bg-amber-500 rounded-full"></span>
+              مثال محلول بالتفصيل (Step-by-Step Worked Example)
+            </h3>
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">محلول بالكامل</span>
+          </div>
+          <div id="workedExampleContainer" class="space-y-4"></div>
+        </div>
+
+        <!-- INTERACTIVE SELF-CHECK EXERCISES -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+          <h3 class="text-lg font-extrabold text-navy-800 mb-1 flex items-center gap-2">
+            <span class="w-2 h-6 bg-rose-600 rounded-full"></span>
+            تمارين تفاعلية للتحقق من الفهم (Self-Check Exercises)
+          </h3>
+          <p class="text-xs text-slate-500 mb-4">أدخل إجابتك الرقمية أو اختر الإجابة الصحيحة أولاً، ثم اضغط على زر التحقق لعرض خطوات الحل.</p>
+          <div id="exercisesContainer" class="space-y-4"></div>
+        </div>
+
+        <!-- Bottom Chapter Navigation -->
+        <div class="flex items-center justify-between pt-2 pb-8">
+          <button id="prevModuleBtn" onclick="navigateModule(-1)" class="px-5 py-3 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-sm shadow-sm transition disabled:opacity-40">
+            → الفصل السابق (Previous)
+          </button>
+          <button id="nextModuleBtn" onclick="navigateModule(1)" class="px-5 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm shadow-sm transition disabled:opacity-40">
+            الفصل التالي (Next) ←
+          </button>
+        </div>
+      </div>
+
+      <!-- VIEW 2: QUIZZES & PROGRESS TRACKER -->
+      <div id="quizView" class="hidden max-w-4xl mx-auto space-y-6">
+        <div class="bg-gradient-to-l from-navy-800 to-indigo-900 text-white rounded-2xl p-6 md:p-8 shadow-md">
+          <h2 class="text-2xl md:text-3xl font-extrabold mb-2">الاختبارات الشاملة وسجل التقدم الدراسي</h2>
+          <p class="text-sky-200 text-sm md:text-base">اختبر فهمك عبر جميع فصول ميكانيكا الموائع الـ 11 مع تصحيح فوري وشرح باللغتين العربية والإنجليزية.</p>
+        </div>
+
+        <!-- Progress Summary Cards -->
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+            <p class="text-xs text-slate-500 font-bold">الفصول المكتملة (Completed)</p>
+            <p id="statCompletedCount" class="text-3xl font-extrabold text-sky-600 mt-1">0 / 11</p>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+            <p class="text-xs text-slate-500 font-bold">أعلى نتيجة اختبار (Best Quiz Score)</p>
+            <p id="statBestScore" class="text-3xl font-extrabold text-emerald-600 mt-1">—</p>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+            <p class="text-xs text-slate-500 font-bold">إعادة ضبط التقدم</p>
+            <button onclick="resetAllProgress()" class="mt-2 px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold border border-rose-200 transition">
+              مسح السجل والبدء من جديد
+            </button>
+          </div>
+        </div>
+
+        <!-- Quiz Filter & Start -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-5">
+            <div>
+              <h3 class="text-lg font-extrabold text-slate-800">بنك الأسئلة الجامعي (Comprehensive Quiz Bank)</h3>
+              <p class="text-xs text-slate-500">اختر نطاق الاختبار ثم أجب عن الأسئلة واضغط "تصحيح الاختبار"</p>
+            </div>
+            <select id="quizModuleFilter" onchange="renderQuizQuestions()" class="bg-slate-50 border border-slate-300 text-slate-800 text-sm rounded-xl px-3 py-2 font-bold focus:outline-none focus:border-sky-500">
+              <option value="all">اختبار شامل لجميع الفصول (All 11 Modules)</option>
+            </select>
+          </div>
+
+          <div id="quizQuestionsList" class="space-y-6"></div>
+
+          <div class="mt-6 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+            <button onclick="gradeQuiz()" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-md transition">
+              تصحيح الاختبار وعرض النتيجة (Submit & Grade)
+            </button>
+            <div id="quizResultBanner" class="hidden px-4 py-2.5 rounded-xl font-bold text-sm"></div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // COMPLETE 11-MODULE FLUID MECHANICS DATASET (ARABIC + ENGLISH)
+    // =========================================================================
+    const MODULES = [
+      {
+        id: 1,
+        titleAr: "1. الوحدات والأبعاد",
+        titleEn: "1. Units & Dimensions",
+        pages: "Pages 2–25",
+        subtopics: ["1.1 المقدمة", "1.2 الأبعاد", "1.3 المعادلات التجريبية", "1.4 أنظمة الوحدات (SI, CGS, FPS, Eng)", "1.5 الوحدات الحرارية", "1.6 الوحدات المولية", "1.7 وحدات الكميات المشتقة", "1.8 تحويل الوحدات", "1.9 التحليل البعدي"],
+        goals: [
+          "التمييز بين البُعد الفيزيائي [M, L, T, Θ] والوحدة القياسية (kg, m, s, K).",
+          "التحويل الدقيق بين أنظمة الوحدات: SI و CGS و FPS والنظام الهندسي.",
+          "فهم مبدأ التجانس البُعدي والتعامل مع المعادلات التجريبية.",
+          "تطبيق نظرية باكنغهام باي (Buckingham Pi Theorem) لتكوين مجموعات عديمة الأبعاد."
+        ],
+        explanationAr: `
+          <p><strong>البُعد (Dimension)</strong> هو الصفة الفيزيائية الأساسية للكمية مثل الكتلة $[M]$، الطول $[L]$، الزمن $[T]$، ودرجة الحرارة $[\\Theta]$. أما <strong>الوحدة (Unit)</strong> فهي المعيار الرقمي لقياس ذلك البُعد مثل المتر والقدم.</p>
+          <p>تتطلب الفيزياء أن تكون جميع المعادلات النظرية <strong>متجانسة بُعدياً (Dimensionally Homogeneous)</strong>؛ أي أن أبعاد كل حد في المعادلة يجب أن تتطابق تماماً. في المقابل، تحتوي <strong>المعادلات التجريبية (Empirical Equations)</strong> المستنتجة من المختبر على ثوابت تحمل وحدات مخفية، لذا يجب الالتزام بوحداتها المحددة.</p>
+          <p>في <strong>التحليل البُعدي (Dimensional Analysis)</strong>، نستخدم طريقة باكنغهام ($\\Pi$-Theorem) لتقليل عدد المتغيرات التجريبية $n$ إلى $n - m$ مجموعة عديمة الأبعاد (مثل رقم رينولدز $Re$ ورقم ماخ $Ma$).</p>
+        `,
+        explanationEn: `
+          <p>A <strong>Dimension</strong> represents the fundamental physical nature of a quantity—Mass $[M]$, Length $[L]$, Time $[T]$, and Temperature $[\\Theta]$. A <strong>Unit</strong> is the standard reference scale used to quantify that dimension (e.g., meter, foot, kilogram).</p>
+          <p>All theoretical equations must satisfy <strong>Dimensional Homogeneity</strong>: every added or equated term must have identical dimensions. Conversely, <strong>Empirical Equations</strong> derived from lab curve-fitting contain constants with hidden units and require specific input units.</p>
+          <p>Using <strong>Buckingham's $\\Pi$ Theorem</strong>, $n$ physical variables involving $m$ fundamental dimensions are grouped into $n - m$ dimensionless numbers (such as Reynolds number $Re$).</p>
+        `,
+        simType: "mod1_converter",
+        simSubtitle: "محول الوحدات الهندسي التفاعلي ومحلل الأبعاد (Interactive Unit & Dimension Lab)",
+        svgTitle: "هرم اشتقاق الكميات الفيزيائية (Dimensions Hierarchy)",
+        svgCaption: "تتحد الأبعاد الأساسية الثلاثة (M, L, T) لتكوين كافة الكميات الميكانيكية المشتقة في علم الموائع.",
+        svgCode: `
+          <svg viewBox="0 0 360 210" class="w-full h-auto">
+            <rect x="20" y="15" width="90" height="36" rx="8" fill="#0284c7"/>
+            <text x="65" y="38" fill="white" font-size="12" font-weight="bold" text-anchor="middle">Mass [M]</text>
+            <rect x="135" y="15" width="90" height="36" rx="8" fill="#0284c7"/>
+            <text x="180" y="38" fill="white" font-size="12" font-weight="bold" text-anchor="middle">Length [L]</text>
+            <rect x="250" y="15" width="90" height="36" rx="8" fill="#0284c7"/>
+            <text x="295" y="38" fill="white" font-size="12" font-weight="bold" text-anchor="middle">Time [T]</text>
+
+            <path d="M180 51 L110 90 M295 51 L110 90" stroke="#64748b" stroke-width="2" fill="none"/>
+            <path d="M65 51 L250 90 M180 51 L250 90 M295 51 L250 90" stroke="#0ea5e9" stroke-width="2" fill="none"/>
+
+            <rect x="45" y="90" width="130" height="38" rx="8" fill="#1e293b"/>
+            <text x="110" y="113" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle">Velocity [L T⁻¹]</text>
+
+            <rect x="190" y="90" width="130" height="38" rx="8" fill="#1e293b"/>
+            <text x="255" y="113" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle">Force [M L T⁻²]</text>
+
+            <path d="M255 128 L180 158 M180 51 L180 158" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4" fill="none"/>
+            <rect x="95" y="158" width="170" height="38" rx="8" fill="#0f766e"/>
+            <text x="180" y="181" fill="white" font-size="12" font-weight="bold" text-anchor="middle">Pressure [M L⁻¹ T⁻²]</text>
+          </svg>
+        `,
+        equations: [
+          { title: "قانون نيوتن الثاني (Force)", tex: "$$F = m \\cdot a \\implies [F] = [M L T^{-2}]$$", note: "1 N = 1 kg·m/s² = 10⁵ dyne" },
+          { title: "الضغط والإجهاد (Pressure & Stress)", tex: "$$P = \\frac{F}{A} \\implies [P] = [M L^{-1} T^{-2}]$$", note: "1 Pa = 1 N/m² | 1 bar = 10⁵ Pa" },
+          { title: "الطاقة والشغل (Energy & Work)", tex: "$$E = F \\cdot d \\implies [E] = [M L^{2} T^{-2}]$$", note: "1 J = 1 N·m | 1 cal = 4.184 J" },
+          { title: "القدرة (Power)", tex: "$$\\dot{W} = \\frac{E}{t} \\implies [\\dot{W}] = [M L^{2} T^{-3}]$$", note: "1 W = 1 J/s | 1 hp = 745.7 W" }
+        ],
+        vocab: [
+          { ar: "البُعد الفيزيائي", en: "Physical Dimension", sym: "[M, L, T, Θ]", def: "الصفة الفيزيائية الأساسية للكمية بغض النظر عن نظام القياس." },
+          { ar: "التجانس البُعدي", en: "Dimensional Homogeneity", sym: "—", def: "تطابق أبعاد جميع الحدود المجموعة أو المتساوية في المعادلة." },
+          { ar: "المعادلة التجريبية", en: "Empirical Equation", sym: "—", def: "معادلة مستنتجة من التجارب المختبرية وتحمل ثوابتها وحدات ضمنية." },
+          { ar: "التحليل البُعدي", en: "Dimensional Analysis", sym: "Π-groups", def: "طريقة رياضية لتجميع المتغيرات الفيزيائية في أرقام عديمة الأبعاد." }
+        ],
+        example: {
+          problemAr: "حوّل ضغطاً مقداره $P = 25\\text{ psi}$ (باوند قوة لكل بوصة مربعة) إلى وحدات النظام الدولي الباسكال ($\\text{Pa}$) والبار ($\\text{bar}$). علماً أن $1\\text{ lbf} = 4.448\\text{ N}$ و $1\\text{ in} = 0.0254\\text{ m}$.",
+          problemEn: "Convert a pressure of $P = 25\\text{ psi}$ ($\\text{lbf/in}^2$) to SI units in Pascals ($\\text{Pa}$) and $\\text{bar}$. Given: $1\\text{ lbf} = 4.448\\text{ N}$ and $1\\text{ in} = 0.0254\\text{ m}$.",
+          steps: [
+            "نكتب الوحدات بصيغة كسرية واضحة: $P = 25\\,\\frac{\\text{lbf}}{\\text{in}^2}$",
+            "نضرب في معاملات التحويل لإلغاء $\\text{lbf}$ و $\\text{in}^2$: $$P = 25\\,\\frac{\\text{lbf}}{\\text{in}^2} \\times \\frac{4.448\\text{ N}}{1\\text{ lbf}} \\times \\left(\\frac{1\\text{ in}}{0.0254\\text{ m}}\\right)^2$$",
+            "نحسب المقام المربع: $(0.0254)^2 = 6.4516 \\times 10^{-4}\\text{ m}^2$",
+            "النتيجة بالباسكال: $P = \\frac{25 \\times 4.448}{6.4516 \\times 10^{-4}} = 172,360\\text{ Pa} \\approx 172.36\\text{ kPa}$",
+            "التحويل إلى البار ($1\\text{ bar} = 10^5\\text{ Pa}$): $P = \\frac{172,360}{10^5} = 1.724\\text{ bar}$"
+          ]
+        },
+        exercises: [
+          {
+            qAr: "ما هي الصيغة البُعدية للزوجة الديناميكية $\\mu$ إذا علمت أن $\\tau = \\mu (du/dy)$ حيث $\\tau$ إجهاد القص $[M L^{-1} T^{-2}]$ و $du/dy$ تدرج السرعة $[T^{-1}]$؟",
+            qEn: "What is the dimension of dynamic viscosity $\\mu$ from $\\tau = \\mu (du/dy)$?",
+            type: "mcq",
+            options: ["[M L⁻¹ T⁻¹]", "[M L T⁻²]", "[L² T⁻¹]", "[M L⁻² T⁻¹]"],
+            correctIdx: 0,
+            solution: "بقسمة أبعاد الإجهاد $[M L^{-1} T^{-2}]$ على أبعاد تدرج السرعة $[T^{-1}]$ نحصل على $[\\mu] = [M L^{-1} T^{-1}]$ ووحدتها $\\text{Pa}\\cdot\\text{s}$."
+          },
+          {
+            qAr: "حوّل معدل جريان حجمي مقداره $Q = 120\\text{ L/min}$ إلى وحدة النظام الدولي $\\text{m}^3/\\text{s}$. (أدخل الرقم فقط مثل 0.002)",
+            qEn: "Convert $Q = 120\\text{ L/min}$ into $\\text{m}^3/\\text{s}$.",
+            type: "number",
+            answer: 0.002,
+            tolerance: 0.0001,
+            solution: "بما أن $1\\text{ m}^3 = 1000\\text{ L}$ والدقيقة $60\\text{ s}$: $Q = \\frac{120}{1000 \\times 60} = \\frac{120}{60000} = 0.002\\text{ m}^3/\\text{s}$."
+          }
+        ]
+      },
+      {
+        id: 2,
+        titleAr: "2. الخواص الفيزيائية للموائع",
+        titleEn: "2. Physical Properties of Fluids",
+        pages: "Pages 26–54",
+        subtopics: ["2.2 تعريف الموائع", "2.3 إجهادات القص", "2.4 معدل الجريان والسرعة", "2.5 نظرية الاتصال", "2.6 الكثافة والثقل النوعي", "2.7 اللزوجة", "2.8 اللزوجة الكينماتية", "2.9 تأثير الحرارة", "2.10 الشد السطحي", "2.11 الانضغاطية", "2.12 ضغط البخار"],
+        goals: [
+          "تعريف المائع كمادة تتشوه باستمرار تحت تأثير أي إجهاد قص مهما كان صغيراً.",
+          "حساب الكثافة $\\rho$، الوزن النوعي $\\gamma$، الثقل النوعي $SG$، والحجم النوعي $v_s$.",
+          "التمييز بين اللزوجة الديناميكية $\\mu$ واللزوجة الكينماتية $\\nu = \\mu/\\rho$ وتأثير الحرارة على السوائل والغازات.",
+          "حساب الارتفاع الشعري الناتج عن الشد السطحي $\\sigma$ وفهم ظاهرة التكهف (Cavitation) وضغط البخار."
+        ],
+        explanationAr: `
+          <p><strong>المائع (Fluid)</strong> هو كل مادة (سائلة أو غازية) لا تستطيع مقاومة إجهاد القص (Shear Stress) في حالة السكون، بل تتشوه وتنساب باستمرار ما دام الإجهاد مؤثراً عليها. وتفترض <strong>نظرية الاتصال (Continuum Hypothesis)</strong> أن المائع مادة متصلة دون فراغات جزيئية.</p>
+          <p><strong>اللزوجة (Viscosity)</strong> هي مقياس مقاومة المائع للجريان والانسياب. وعند رفع درجة الحرارة: <strong>تقل لزوجة السوائل</strong> (لضعف قوى التماسك بين الجزيئات)، بينما <strong>تزداد لزوجة الغازات</strong> (لزيادة تصادم الجزيئات العشوائي).</p>
+          <p><strong>ضغط البخار (Vapour Pressure, $P_v$)</strong> هو الضغط الذي يبدأ عنده السائل بالغليان عند درجة حرارة معينة. إذا انخفض ضغط السائل الجاري دون $P_v$ تحدث ظاهرة <strong>التكهف (Cavitation)</strong> المدمرة للمضخات.</p>
+        `,
+        explanationEn: `
+          <p>A <strong>Fluid</strong> (liquid or gas) is a substance that deforms continuously when subjected to any shear stress, no matter how small. The <strong>Continuum Hypothesis</strong> treats fluids as continuous matter ignoring molecular spacing.</p>
+          <p><strong>Viscosity</strong> measures internal resistance to flow. As temperature increases, <strong>liquid viscosity decreases</strong> (cohesive forces weaken), whereas <strong>gas viscosity increases</strong> (molecular collisions intensify).</p>
+          <p><strong>Vapour Pressure ($P_v$)</strong> is the pressure at which a liquid boils at a given temperature. If local fluid pressure drops below $P_v$, vapor bubbles form and collapse violently—a damaging phenomenon called <strong>Cavitation</strong>.</p>
+        `,
+        simType: "mod2_viscosity",
+        simSubtitle: "محاكاة جريان القص بين لوحين (Couette Shear Flow) وتأثير درجة الحرارة على اللزوجة",
+        svgTitle: "توزيع السرعة الخطي وإجهاد القص (Newton's Law of Viscosity)",
+        svgCaption: "يتحرك اللوح العلوي بسرعة U فتتكون طبقات مائع تتناقص سرعتها خطياً حتى الصفر عند الجدار الثابت (No-Slip Condition).",
+        svgCode: `
+          <svg viewBox="0 0 360 200" class="w-full h-auto">
+            <rect x="30" y="25" width="300" height="14" fill="#0284c7" rx="3"/>
+            <text x="180" y="18" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">Moving Plate (Velocity = U, Force = F)</text>
+            <rect x="30" y="160" width="300" height="16" fill="#334155" rx="3"/>
+            <text x="180" y="192" fill="#334155" font-size="11" font-weight="bold" text-anchor="middle">Fixed Stationary Wall (u = 0, No-Slip)</text>
+
+            <line x1="80" y1="160" x2="260" y2="39" stroke="#0ea5e9" stroke-width="2.5"/>
+            <line x1="80" y1="39" x2="80" y2="160" stroke="#94a3b8" stroke-dasharray="4"/>
+
+            <line x1="80" y1="55" x2="235" y2="55" stroke="#ef4444" stroke-width="2" marker-end="url(#arrow)"/>
+            <line x1="80" y1="85" x2="190" y2="85" stroke="#ef4444" stroke-width="2"/>
+            <line x1="80" y1="115" x2="145" y2="115" stroke="#ef4444" stroke-width="2"/>
+            <line x1="80" y1="142" x2="105" y2="142" stroke="#ef4444" stroke-width="2"/>
+
+            <text x="275" y="105" fill="#0f172a" font-size="12" font-weight="bold">τ = μ (du/dy)</text>
+            <text x="55" y="105" fill="#64748b" font-size="11">y</text>
+          </svg>
+        `,
+        equations: [
+          { title: "قانون نيوتن للزوجة (Newton's Law)", tex: "$$\\tau = \\mu \\frac{du}{dy}$$", note: "μ: اللزوجة الديناميكية (Pa·s أو Poise)" },
+          { title: "اللزوجة الكينماتية (Kinematic Viscosity)", tex: "$$\\nu = \\frac{\\mu}{\\rho}$$", note: "وحدتها m²/s أو Stokes (1 St = 10⁻⁴ m²/s)" },
+          { title: "الثقل النوعي والوزن النوعي", tex: "$$\\gamma = \\rho g, \\quad SG = \\frac{\\rho}{\\rho_{\\text{water}}}$$", note: "ρ_water = 1000 kg/m³ عند 4°C" },
+          { title: "الارتفاع الشعري (Capillary Rise)", tex: "$$h = \\frac{4 \\sigma \\cos\\theta}{\\rho g d}$$", note: "σ: الشد السطحي (N/m)، d: قطر الأنبوب" }
+        ],
+        vocab: [
+          { ar: "اللزوجة الديناميكية", en: "Dynamic Viscosity", sym: "μ (Pa·s)", def: "مقاومة المائع الداخلية لإجهاد القص والانسياب." },
+          { ar: "اللزوجة الكينماتية", en: "Kinematic Viscosity", sym: "ν (m²/s)", def: "نسبة اللزوجة الديناميكية إلى كثافة المائع." },
+          { ar: "الثقل النوعي", en: "Specific Gravity", sym: "SG (-)", def: "نسبة كثافة المادة إلى كثافة الماء القياسية." },
+          { ar: "الشد السطحي", en: "Surface Tension", sym: "σ (N/m)", def: "قوة التماسك على سطح السائل نتيجة عدم توازن القوى الجزيئية." },
+          { ar: "التكهف", en: "Cavitation", sym: "P < Pᵥ", def: "تكون فقاعات بخار داخل السائل عند هبوط الضغط دون ضغط البخار." }
+        ],
+        example: {
+          problemAr: "لوح مستوٍ مساحته $A = 0.5\\text{ m}^2$ ينزلق بسرعة ثابتة $U = 2\\text{ m/s}$ فوق طبقة زيت سمكها $y = 2\\text{ mm}$ ولزوجته الديناميكية $\\mu = 0.4\\text{ Pa}\\cdot\\text{s}$. احسب إجهاد القص $\\tau$ والقوة اللازمة لتحريك اللوح $F$.",
+          problemEn: "A flat plate of area $A = 0.5\\text{ m}^2$ slides at $U = 2\\text{ m/s}$ over an oil film of thickness $y = 2\\text{ mm}$ with $\\mu = 0.4\\text{ Pa}\\cdot\\text{s}$. Calculate shear stress $\\tau$ and required force $F$.",
+          steps: [
+            "نحوّل السمك إلى المتر: $y = 2\\text{ mm} = 0.002\\text{ m}$",
+            "نحسب تدرج السرعة الخطي: $\\frac{du}{dy} = \\frac{U}{y} = \\frac{2\\text{ m/s}}{0.002\\text{ m}} = 1000\\text{ s}^{-1}$",
+            "نحسب إجهاد القص: $\\tau = \\mu \\frac{du}{dy} = 0.4 \\times 1000 = 400\\text{ Pa}$",
+            "نحسب القوة: $F = \\tau \\cdot A = 400\\text{ N/m}^2 \\times 0.5\\text{ m}^2 = 200\\text{ N}$"
+          ]
+        },
+        exercises: [
+          {
+            qAr: "إذا كانت كثافة زيت هي $850\\text{ kg/m}^3$ ولزوجته الديناميكية $\\mu = 0.085\\text{ Pa}\\cdot\\text{s}$، فكم تبلغ لزوجته الكينماتية $\\nu$ بوحدة $\\text{m}^2/\\text{s}$؟",
+            qEn: "If oil density is $850\\text{ kg/m}^3$ and $\\mu = 0.085\\text{ Pa}\\cdot\\text{s}$, find kinematic viscosity $\\nu$ in $\\text{m}^2/\\text{s}$.",
+            type: "number",
+            answer: 0.0001,
+            tolerance: 0.00001,
+            solution: "$\\nu = \\frac{\\mu}{\\rho} = \\frac{0.085}{850} = 0.0001\\text{ m}^2/\\text{s} = 10^{-4}\\text{ m}^2/\\text{s}$."
+          },
+          {
+            qAr: "ماذا يحدث للزوجة كل من الماء والهواء عند رفع درجة الحرارة من $20^\\circ\\text{C}$ إلى $80^\\circ\\text{C}$؟",
+            qEn: "What happens to the viscosity of water and air when temperature rises from $20^\\circ\\text{C}$ to $80^\\circ\\text{C}$?",
+            type: "mcq",
+            options: ["تقل لزوجة الماء وتزداد لزوجة الهواء", "تزداد لزوجة كليهما", "تقل لزوجة كليهما", "تزداد لزوجة الماء وتقل لزوجة الهواء"],
+            correctIdx: 0,
+            solution: "في السوائل (الماء) تضعف قوى التماسك الجزيئي بالحرارة فتقل اللزوجة، أما في الغازات (الهواء) فتزداد حركة الجزيئات وتصادمها فتزداد اللزوجة."
+          }
+        ]
+      },
+      {
+        id: 3,
+        titleAr: "3. الموائع في حالة السكون",
+        titleEn: "3. Fluid Statics",
+        pages: "Pages 55–140",
+        subtopics: ["3.1 الضغط", "3.2 قاعدة باسكال", "3.3 تغير الضغط", "3.4 عمود الضغط", "3.5 الضغط المطلق والنسبي", "3.6 المانومترات (البيزومتر، البسيط، التبايني، المقلوب، المائل)", "3.7 البارومتر", "3.8 مقياس بوردن", "3.9 القوى على السطوح المغمورة", "3.12 الطفو والاستقرار", "3.15 كتل الموائع المعجلة والدوارة"],
+        goals: [
+          "تطبيق العلاقة الهيدروستاتيكية $\\Delta P = \\rho g h$ وحساب الضغط المطلق والنسبي.",
+          "تحليل قراءات المانومترات البسيطة والتباينية والمائلة لحساب فرق الضغط.",
+          "حساب القوة الهيدروستاتيكية الكلية ومركز الضغط على البوابات المستوية والمنحنية المغمورة.",
+          "تطبيق قاعدة أرخميدس للطفو وتحديد استقرار الأجسام العائمة عبر الارتفاع الميتاسنتري (GM)."
+        ],
+        explanationAr: `
+          <p>في المائع الساكن لا توجد إجهادات قص، ويكون الضغط متساوياً في جميع الاتجاهات عند النقطة الواحدة (<strong>قاعدة باسكال</strong>). يزداد الضغط خطياً مع العمق حسب العلاقة $P = P_0 + \\rho g h$.</p>
+          <p><strong>الضغط المطلق ($P_{\\text{abs}}$)</strong> يُقاس نسبةً إلى الفراغ التام، بينما <strong>الضغط المقاس/النسبي ($P_{\\text{gauge}}$)</strong> يُقاس نسبةً للضغط الجوي: $P_{\\text{abs}} = P_{\\text{atm}} + P_{\\text{gauge}}$.</p>
+          <p>لقياس فروق الضغط نستخدم <strong>المانومترات (Manometers)</strong> اعتماداً على مبدأ تساوي الضغط عند نفس المستوى الأفقي في المائع المتصل الساكن. كما يخضع أي جسم مغمور لقوة طفو رأسية لأعلى تساوي وزن المائع المزاح ($F_B = \\rho_f g V_{\\text{disp}}$).</p>
+        `,
+        explanationEn: `
+          <p>In a static fluid, shear stresses vanish and pressure acts equally in all directions at a point (<strong>Pascal's Law</strong>). Pressure increases linearly with depth: $P = P_0 + \\rho g h$.</p>
+          <p><strong>Absolute Pressure ($P_{\\text{abs}}$)</strong> is measured relative to a perfect vacuum, while <strong>Gauge Pressure ($P_{\\text{gauge}}$)</strong> is measured relative to local atmospheric pressure: $P_{\\text{abs}} = P_{\\text{atm}} + P_{\\text{gauge}}$.</p>
+          <p><strong>Manometers</strong> measure pressure differences using fluid columns. For submerged bodies, <strong>Buoyancy Force</strong> equals the weight of displaced fluid ($F_B = \\rho_f g V_{\\text{disp}}$), and stability requires the metacentric height $GM > 0$.</p>
+        `,
+        simType: "mod3_manometer",
+        simSubtitle: "محاكاة المانومتر ذي الأنبوب على شكل U (Interactive U-Tube Differential Manometer)",
+        svgTitle: "مبدأ عمل المانومتر التبايني (Differential U-Tube Manometer)",
+        svgCaption: "عند المستوى المرجعي (Datum A-A)، يتساوى الضغط في الذراعين: P₁ + ρ₁ g (h + Δh) = P₂ + ρ₁ g h + ρ_m g Δh.",
+        svgCode: `
+          <svg viewBox="0 0 360 220" class="w-full h-auto">
+            <!-- U-tube glass -->
+            <path d="M90 30 L90 165 A45 45 0 0 0 180 165 L180 30" fill="none" stroke="#94a3b8" stroke-width="18"/>
+            <!-- Manometer heavy fluid (Mercury) -->
+            <path d="M90 135 L90 165 A45 45 0 0 0 180 165 L180 95" fill="none" stroke="#f59e0b" stroke-width="14"/>
+            <!-- Pipe fluid -->
+            <line x1="90" y1="45" x2="90" y2="135" stroke="#38bdf8" stroke-width="14"/>
+            <line x1="180" y1="45" x2="180" y2="95" stroke="#38bdf8" stroke-width="14"/>
+            <!-- Bulbs -->
+            <circle cx="90" cy="35" r="18" fill="#0284c7"/>
+            <text x="90" y="39" fill="white" font-size="11" font-weight="bold" text-anchor="middle">P₁</text>
+            <circle cx="180" cy="35" r="18" fill="#0284c7"/>
+            <text x="180" y="39" fill="white" font-size="11" font-weight="bold" text-anchor="middle">P₂</text>
+            <!-- Datum line -->
+            <line x1="55" y1="135" x2="230" y2="135" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4"/>
+            <text x="275" y="139" fill="#ef4444" font-size="11" font-weight="bold" text-anchor="middle">Datum (A-A)</text>
+            <!-- Δh bracket -->
+            <line x1="205" y1="95" x2="205" y2="135" stroke="#0f172a" stroke-width="1.5"/>
+            <text x="225" y="118" fill="#0f172a" font-size="11" font-weight="bold">Δh</text>
+          </svg>
+        `,
+        equations: [
+          { title: "معادلة الضغط الهيدروستاتيكي", tex: "$$\\Delta P = \\rho g h \\implies h = \\frac{\\Delta P}{\\rho g}$$", note: "h: عمود الضغط (Pressure Head) بالمتر" },
+          { title: "معادلة المانومتر التبايني", tex: "$$P_1 - P_2 = (\\rho_m - \\rho_f) g \\Delta h$$", note: "ρ_m: كثافة سائل المانومتر، ρ_f: كثافة المائع" },
+          { title: "القوة على سطح مستوٍ مغمور", tex: "$$F_R = \\rho g h_c A, \\quad y_p = y_c + \\frac{I_{xc}}{y_c A}$$", note: "y_p: عمق مركز الضغط (دائماً أسفل مركز المساحة y_c)" },
+          { title: "قوة الطفو لأرخميدس (Buoyancy)", tex: "$$F_B = \\rho_{\\text{fluid}} \\cdot g \\cdot V_{\\text{submerged}}$$", note: "للاستقرار: GM = BM - BG > 0" }
+        ],
+        vocab: [
+          { ar: "عمود الضغط", en: "Pressure Head", sym: "h = P/γ (m)", def: "ارتفاع عمود سائل معين يولد ضغطاً مكافئاً للضغط المقاس." },
+          { ar: "المانومتر التبايني", en: "Differential Manometer", sym: "ΔP", def: "أنبوب U يقيس فرق الضغط بين نقطتين في شبكة جريان." },
+          { ar: "مركز الضغط", en: "Center of Pressure", sym: "yₚ", def: "نقطة تأثير محصلة القوى الهيدروستاتيكية على السطح المغمور." },
+          { ar: "الارتفاع الميتاسنتري", en: "Metacentric Height", sym: "GM", def: "مقياس استقرار الأجسام العائمة ضد الانقلاب." }
+        ],
+        example: {
+          problemAr: "مانومتر على شكل U يحتوي على زئبق ($SG_m = 13.6$) متصل بأنبوب يجري فيه ماء ($\\rho_w = 1000\\text{ kg/m}^3$). إذا كان فرق ارتفاع الزئبق $\\Delta h = 0.25\\text{ m}$، احسب فرق الضغط $P_1 - P_2$ بالكيلوباسكال.",
+          problemEn: "A U-tube differential manometer with mercury ($SG_m = 13.6$) is connected to a water pipe ($\\rho_w = 1000\\text{ kg/m}^3$). If $\\Delta h = 0.25\\text{ m}$, calculate $P_1 - P_2$ in $\\text{kPa}$.",
+          steps: [
+            "نحسب كثافة الزئبق: $\\rho_m = 13.6 \\times 1000 = 13,600\\text{ kg/m}^3$",
+            "نطبق معادلة المانومتر التبايني: $P_1 - P_2 = (\\rho_m - \\rho_w) g \\Delta h$",
+            "نعوض القيم ($g = 9.81\\text{ m/s}^2$): $P_1 - P_2 = (13600 - 1000) \\times 9.81 \\times 0.25$",
+            "الناتج: $P_1 - P_2 = 12600 \\times 9.81 \\times 0.25 = 30,901.5\\text{ Pa} \\approx 30.9\\text{ kPa}$"
+          ]
+        },
+        exercises: [
+          {
+            qAr: "ما هو الضغط المقاس (Gauge Pressure) على عمق $10\\text{ m}$ تحت سطح بحيرة ماء عذب ($\\rho = 1000\\text{ kg/m}^3$, $g = 9.81\\text{ m/s}^2$) بوحدة $\\text{kPa}$؟",
+            qEn: "Find the gauge pressure at $10\\text{ m}$ depth in freshwater in $\\text{kPa}$.",
+            type: "number",
+            answer: 98.1,
+            tolerance: 0.5,
+            solution: "$P_{\\text{gauge}} = \\rho g h = 1000 \\times 9.81 \\times 10 = 98,100\\text{ Pa} = 98.1\\text{ kPa}$."
+          },
+          {
+            qAr: "أين يقع مركز الضغط ($y_p$) لبوابة رأسية مستطيلة مغمورة كلياً تحت سطح الماء مقارنة بمركز مساحتها الهندسي ($y_c$)؟",
+            qEn: "Where is the center of pressure ($y_p$) located relative to the centroid ($y_c$) for a submerged vertical gate?",
+            type: "mcq",
+            options: ["أسفل مركز المساحة دائماً (yₚ > y_c)", "ينطبق تماماً على مركز المساحة", "أعلى مركز المساحة دائماً", "عند سطح الماء"],
+            correctIdx: 0,
+            solution: "لأن الضغط يزداد مع العمق، تكون القوى في النصف السفلي أكبر، لذا يقع مركز الضغط دائماً أسفل مركز المساحة ($y_p = y_c + I_{xc}/(y_c A)$)."
+          }
+        ]
+      },
+      {
+        id: 4,
+        titleAr: "4. الموائع في حالة الجريان",
+        titleEn: "4. Flow of Fluids",
+        pages: "Pages 141–220",
+        subtopics: ["4.2 الغاز المثالي والحقيقي", "4.3 الديناميكا الحرارية (الأنثالبي والأنتروبي)", "4.4 عمليات تغير حالة الغاز", "4.5 خطوط الانسياب", "4.6 حجم التحكم", "4.7 معادلة الاتصال", "4.8 معادلة الطاقة", "4.9 معادلة برنولي", "4.10 معادلة الزخم", "4.11 معادلة أيولر"],
+        goals: [
+          "التمييز بين العمليات الثرموديناميكية للغازات (الأيزوثيرمية، الأديباتية، الأيسنتروبية، البوليتروبية).",
+          "تطبيق معادلة الاتصال (حفظ الكتلة) للجريان المستقر: $\\rho_1 A_1 v_1 = \\rho_2 A_2 v_2$.",
+          "استخدام معادلة برنولي (حفظ الطاقة الميكانيكية) وفهم العلاقة العكسية بين السرعة والضغط.",
+          "تطبيق معادلة الزخم الخطي لحساب القوى المؤثرة على الأكواع والمنفثات (Nozzles)."
+        ],
+        explanationAr: `
+          <p>تحكم حركة الموائع ثلاث قوانين حفظ أساسية داخل <strong>حجم التحكم (Control Volume)</strong>:</p>
+          <p>1. <strong>معادلة الاتصال (Continuity Equation):</strong> تعبر عن حفظ الكتلة؛ ففي الموائع غير الانضغاطية ($\\rho = \\text{const}$) يكون معدل التدفق الحجمي ثابتاً: $Q = A_1 v_1 = A_2 v_2$، أي كلما ضاق المقطع زادت السرعة.</p>
+          <p>2. <strong>معادلة برنولي (Bernoulli Equation):</strong> تنص على أن مجموع طاقة الضغط والطاقة الحركية وطاقة الوضع يبقى ثابتاً على طول خط الانسياب (لمائع مثالي غير لزج، مستقر، وغير انضغاطي).</p>
+          <p>3. <strong>معادلة الزخم (Momentum Equation):</strong> مشتقة من قانون نيوتن الثاني وتُستخدم لحساب القوى التي يسلطها المائع المتحرك على الأنابيب المنحنية والريش.</p>
+        `,
+        explanationEn: `
+          <p>Fluid motion is governed by three conservation laws applied to a <strong>Control Volume</strong>:</p>
+          <p>1. <strong>Continuity Equation (Conservation of Mass):</strong> For steady incompressible flow, volumetric flow rate stays constant: $Q = A_1 v_1 = A_2 v_2$. Narrowing a pipe accelerates the fluid.</p>
+          <p>2. <strong>Bernoulli Equation (Conservation of Mechanical Energy):</strong> Along a streamline in steady, inviscid, incompressible flow, the sum of pressure head, velocity head, and elevation head is constant.</p>
+          <p>3. <strong>Linear Momentum Equation:</strong> $\\sum \\vec{F} = \\dot{m}(\\vec{v}_2 - \\vec{v}_1)$, used to find reaction forces on pipe bends and nozzles.</p>
+        `,
+        simType: "mod4_bernoulli",
+        simSubtitle: "محاكاة أنبوب فنتشوري ومعادلة برنولي (Bernoulli Venturi Tube Animation)",
+        svgTitle: "مبدأ برنولي وتضيق المقطع (Bernoulli Effect in a Venturi)",
+        svgCaption: "عند تضيق المقطع (A₂ < A₁)، تزداد السرعة (v₂ > v₁) فينخفض الضغط الاستاتيكي (P₂ < P₁) كما يظهر في أنابيب البيزومتر.",
+        svgCode: `
+          <svg viewBox="0 0 360 200" class="w-full h-auto">
+            <!-- Piezometer tubes -->
+            <rect x="75" y="25" width="12" height="55" fill="#bae6fd" stroke="#0284c7"/>
+            <rect x="75" y="40" width="12" height="40" fill="#0284c7"/>
+            <rect x="174" y="25" width="12" height="75" fill="#bae6fd" stroke="#0284c7"/>
+            <rect x="174" y="75" width="12" height="25" fill="#0284c7"/>
+
+            <!-- Venturi Pipe -->
+            <path d="M20 80 L110 80 L155 100 L205 100 L250 80 L340 80 L340 160 L250 160 L205 140 L155 140 L110 160 L20 160 Z" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>
+
+            <!-- Streamlines -->
+            <path d="M30 105 L110 105 L155 112 L205 112 L250 105 L330 105" stroke="#0284c7" stroke-width="1.5" fill="none"/>
+            <path d="M30 135 L110 135 L155 128 L205 128 L250 135 L330 135" stroke="#0284c7" stroke-width="1.5" fill="none"/>
+
+            <text x="81" y="18" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">P₁ (High)</text>
+            <text x="180" y="18" fill="#ef4444" font-size="11" font-weight="bold" text-anchor="middle">P₂ (Low)</text>
+            <text x="70" y="182" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">v₁ (Slow)</text>
+            <text x="180" y="182" fill="#ef4444" font-size="11" font-weight="bold" text-anchor="middle">v₂ (Fast)</text>
+          </svg>
+        `,
+        equations: [
+          { title: "معادلة الاتصال (Continuity Equation)", tex: "$$\\dot{m} = \\rho_1 A_1 v_1 = \\rho_2 A_2 v_2 \\xrightarrow{\\rho=\\text{const}} A_1 v_1 = A_2 v_2$$", note: "Q = A·v: معدل التدفق الحجمي (m³/s)" },
+          { title: "معادلة برنولي (Bernoulli Equation)", tex: "$$\\frac{P_1}{\\rho g} + \\frac{v_1^2}{2g} + z_1 = \\frac{P_2}{\\rho g} + \\frac{v_2^2}{2g} + z_2$$", note: "تطبق لـ: جريان مستقر، غير لزج، غير انضغاطي" },
+          { title: "معادلة الزخم الخطي (Momentum)", tex: "$$\\sum \\vec{F} = \\dot{m} (\\vec{v}_2 - \\vec{v}_1)$$", note: "حساب قوى التثبيت على الأكواع والمنفثات" },
+          { title: "العملية الأيسنتروبية للغاز المثالي", tex: "$$P v^\\gamma = \\text{const}, \\quad \\frac{T_2}{T_1} = \\left(\\frac{P_2}{P_1}\\right)^{\\frac{\\gamma-1}{\\gamma}}$$", note: "γ = c_p / c_v (للهواء γ = 1.4)" }
+        ],
+        vocab: [
+          { ar: "خط الانسياب", en: "Streamline", sym: "—", def: "منحنى وهمي يكون متجه السرعة مماساً له عند كل نقطة." },
+          { ar: "حجم التحكم", en: "Control Volume", sym: "CV", def: "حيز هندسي محدد في الفراغ يُدرس دخول وخروج الكتلة والطاقة عبر حدوده." },
+          { ar: "معادلة برنولي", en: "Bernoulli Equation", sym: "H = const", def: "صيغة لحفظ الطاقة الميكانيكية في الموائع المثالية الجارية." },
+          { ar: "العملية الأديباتية", en: "Adiabatic Process", sym: "Q = 0", def: "عملية ثرموديناميكية تتم دون تبادل حراري مع المحيط." }
+        ],
+        example: {
+          problemAr: "يجري ماء في أنبوب أفقي يتناقص قطره من $D_1 = 0.2\\text{ m}$ إلى $D_2 = 0.1\\text{ m}$. إذا كانت سرعة الماء في المقطع الواسع $v_1 = 2\\text{ m/s}$ والضغط $P_1 = 200\\text{ kPa}$، احسب السرعة $v_2$ والضغط $P_2$ بإهمال الاحتكاك.",
+          problemEn: "Water flows in a horizontal pipe reducing from $D_1 = 0.2\\text{ m}$ to $D_2 = 0.1\\text{ m}$. Given $v_1 = 2\\text{ m/s}$ and $P_1 = 200\\text{ kPa}$, find $v_2$ and $P_2$ (frictionless).",
+          steps: [
+            "من معادلة الاتصال: $A_1 v_1 = A_2 v_2 \\implies v_2 = v_1 \\left(\\frac{D_1}{D_2}\\right)^2 = 2 \\times \\left(\\frac{0.2}{0.1}\\right)^2 = 2 \\times 4 = 8\\text{ m/s}$",
+            "نطبق معادلة برنولي للأفق ($z_1 = z_2$): $P_1 + \\frac{1}{2}\\rho v_1^2 = P_2 + \\frac{1}{2}\\rho v_2^2$",
+            "نعوض $\\rho = 1000\\text{ kg/m}^3$ و $P_1 = 200,000\\text{ Pa}$: $$P_2 = 200,000 + \\frac{1}{2}(1000)(2^2 - 8^2)$$",
+            "$P_2 = 200,000 + 500(4 - 64) = 200,000 - 30,000 = 170,000\\text{ Pa} = 170\\text{ kPa}$"
+          ]
+        },
+        exercises: [
+          {
+            qAr: "إذا تضاعفت سرعة جريان الماء في أنبوب أفقي ضيق من $3\\text{ m/s}$ إلى $6\\text{ m/s}$، فبكم ينخفض الضغط ($\\Delta P$) بوحدة $\\text{kPa}$؟ ($\\rho = 1000\\text{ kg/m}^3$)",
+            qEn: "If water speed doubles from $3\\text{ m/s}$ to $6\\text{ m/s}$ in a horizontal pipe, find the pressure drop $\\Delta P$ in $\\text{kPa}$.",
+            type: "number",
+            answer: 13.5,
+            tolerance: 0.2,
+            solution: "$\\Delta P = \\frac{1}{2}\\rho (v_2^2 - v_1^2) = 0.5 \\times 1000 \\times (36 - 9) = 500 \\times 27 = 13,500\\text{ Pa} = 13.5\\text{ kPa}$."
+          },
+          {
+            qAr: "أي من الفرضيات التالية ليست مطلوبة لتطبيق الصيغة القياسية لمعادلة برنولي؟",
+            qEn: "Which assumption is NOT required for the standard Bernoulli equation?",
+            type: "mcq",
+            options: ["انضغاطية المائع العالية (Compressible flow)", "الجريان المستقر (Steady flow)", "إهمال اللزوجة (Inviscid flow)", "التطبيق على طول خط انسياب واحد"],
+            correctIdx: 0,
+            solution: "معادلة برنولي القياسية تفترض أن المائع غير انضغاطي (Incompressible) ومستقر وعديم اللزوجة."
+          }
+        ]
+      },
+      {
+        id: 5,
+        titleAr: "5. الجريان في الأنابيب",
+        titleEn: "5. Flow in Pipes",
+        pages: "Pages 221–290",
+        subtopics: ["5.2 الجريان الطباقي والاضطرابي", "5.2.1 رقم رينولدز", "5.3 الموائع النيوتونية وغير النيوتونية", "5.4 هبوط الضغط ومعامل الاحتكاك", "5.5 خسائر الاحتكاك والقطع", "5.6 توزيع السرعة", "5.7 القنوات غير الدائرية (القطر الهيدروليكي)", "5.9 الطرق المائي (Water Hammer)"],
+        goals: [
+          "حساب رقم رينولدز $Re = \\frac{\\rho v D}{\\mu}$ والتمييز بين الجريان الطباقي ($Re < 2100$) والاضطرابي ($Re > 4000$).",
+          "حساب خسائر الاحتكاك الرئيسية $h_f$ باستخدام معادلة دارسي-وايسباخ ومخطط مودي (Moody Chart).",
+          "حساب الخسائر الثانوية (Minor Losses) في الأكواع والصمامات وتغير المقطع.",
+          "حساب القطر الهيدروليكي $D_h = 4A/P_w$ للقنوات غير الدائرية وفهم ظاهرة الطرق المائي."
+        ],
+        explanationAr: `
+          <p>حدد العالم أوزبورن رينولدز نوع الجريان في الأنابيب عبر <strong>رقم رينولدز ($Re$)</strong> الذي يمثل النسبة بين قوى القصور الذاتي وقوى اللزوجة:</p>
+          <p>• <strong>الجريان الطباقي/الانسيابي (Laminar Flow, $Re < 2100$):</strong> تتحرك طبقات المائع بانتظام ويكون توزيع السرعة قطعاً مكافئاً ($v_{\\max} = 2 v_{\\text{avg}}$) ومعامل الاحتكاك $f = 64/Re$.<br>
+          • <strong>الجريان الاضطرابي (Turbulent Flow, $Re > 4000$):</strong> تسود الدوامات العشوائية ويعتمد معامل الاحتكاك على $Re$ والخشونة النسبية ($\\epsilon/D$).</p>
+          <p>عند إغلاق صمام فجأة في أنبوب طويل، ترتد موجة ضغط عالية جداً تُعرف بظاهرة <strong>الطرق المائي (Water Hammer)</strong> وقد تؤدي لانفجار الأنبوب.</p>
+        `,
+        explanationEn: `
+          <p>Osborne Reynolds classified internal pipe flow using the dimensionless <strong>Reynolds Number ($Re$)</strong>, the ratio of inertial forces to viscous forces:</p>
+          <p>• <strong>Laminar Flow ($Re < 2100$):</strong> Smooth parallel layers, parabolic velocity profile ($v_{\\max} = 2 v_{\\text{avg}}$), and friction factor $f = 64/Re$.<br>
+          • <strong>Turbulent Flow ($Re > 4000$):</strong> Chaotic eddies dominate; friction factor $f$ depends on both $Re$ and relative pipe roughness ($\\epsilon/D$) via the Moody Chart.</p>
+          <p>Rapid valve closure causes a sudden pressure surge known as <strong>Water Hammer</strong>.</p>
+        `,
+        simType: "mod5_reynolds",
+        simSubtitle: "تجربة رينولدز التفاعلية لحقن الصبغة (Laminar vs. Turbulent Dye-Stream Simulator)",
+        svgTitle: "مقارنة توزيع السرعة: الجريان الطباقي مقابل الاضطرابي",
+        svgCaption: "في الجريان الطباقي يكون المنحنى حاداً (v_max = 2 v_avg)، بينما في الاضطرابي تتسطح جبهة السرعة بسبب الخلط الدوامي.",
+        svgCode: `
+          <svg viewBox="0 0 360 190" class="w-full h-auto">
+            <!-- Laminar Pipe -->
+            <rect x="20" y="25" width="140" height="110" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+            <path d="M20 25 Q150 80 20 135" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/>
+            <line x1="20" y1="80" x2="85" y2="80" stroke="#0369a1" stroke-width="2"/>
+            <text x="90" y="158" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">Laminar (Re &lt; 2100)</text>
+            <text x="90" y="174" fill="#0284c7" font-size="10" text-anchor="middle">v_max = 2.0 v_avg</text>
+
+            <!-- Turbulent Pipe -->
+            <rect x="200" y="25" width="140" height="110" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+            <path d="M200 25 C280 30, 285 80, 285 80 C285 80, 280 130, 200 135" fill="#fed7aa" stroke="#ea580c" stroke-width="2.5"/>
+            <line x1="200" y1="80" x2="285" y2="80" stroke="#c2410c" stroke-width="2"/>
+            <text x="270" y="158" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">Turbulent (Re &gt; 4000)</text>
+            <text x="270" y="174" fill="#ea580c" font-size="10" text-anchor="middle">v_max ≈ 1.2 v_avg</text>
+          </svg>
+        `,
+        equations: [
+          { title: "رقم رينولدز (Reynolds Number)", tex: "$$Re = \\frac{\\rho v D}{\\mu} = \\frac{v D}{\\nu}$$", note: "عديم الأبعاد (Dimensionless)" },
+          { title: "معادلة دارسي-وايسباخ (Darcy-Weisbach)", tex: "$$h_f = f \\frac{L}{D} \\frac{v^2}{2g}, \\quad \\Delta P_f = f \\frac{L}{D} \\frac{\\rho v^2}{2}$$", note: "f: معامل الاحتكاك (Darcy friction factor)" },
+          { title: "معامل الاحتكاك للجريان الطباقي", tex: "$$f = \\frac{64}{Re} \\quad (Re < 2100)$$", note: "مستقل عن خشونة جدار الأنبوب" },
+          { title: "الخسائر الثانوية والقطر الهيدروليكي", tex: "$$h_m = K_L \\frac{v^2}{2g}, \\quad D_h = \\frac{4 A}{P_w}$$", note: "K_L: معامل الفقد للقطع والصمامات" }
+        ],
+        vocab: [
+          { ar: "رقم رينولدز", en: "Reynolds Number", sym: "Re (-)", def: "مؤشر لا بُعدي يحدد نظام الجريان (طباقي أم اضطرابي)." },
+          { ar: "الجريان الطباقي", en: "Laminar Flow", sym: "Re < 2100", def: "جريان منتظم تتحرك فيه طبقات المائع بانسياب دون اختلاط." },
+          { ar: "القطر الهيدروليكي", en: "Hydraulic Diameter", sym: "Dₕ = 4A/P_w", def: "القطر المكافئ للقنوات غير دائرية المقطع." },
+          { ar: "الطرق المائي", en: "Water Hammer", sym: "ΔP = ρ c v", def: "موجة صدمة ضغطية ناتجة عن الإيقاف المفاجئ لسريان السائل." }
+        ],
+        example: {
+          problemAr: "يتدفق زيت لزوجته الكينماتية $\\nu = 1 \\times 10^{-4}\\text{ m}^2/\\text{s}$ بسرعة $v = 1.5\\text{ m/s}$ داخل أنبوب قطره $D = 0.1\\text{ m}$ وطوله $L = 50\\text{ m}$. حدد نوع الجريان واحسب عمود الاحتكاك $h_f$.",
+          problemEn: "Oil with $\\nu = 1 \\times 10^{-4}\\text{ m}^2/\\text{s}$ flows at $v = 1.5\\text{ m/s}$ in a pipe of $D = 0.1\\text{ m}$ and $L = 50\\text{ m}$. Identify flow regime and find head loss $h_f$.",
+          steps: [
+            "نحسب رقم رينولدز: $Re = \\frac{v D}{\\nu} = \\frac{1.5 \\times 0.1}{1 \\times 10^{-4}} = 1500$",
+            "بما أن $Re = 1500 < 2100$، فالجريان <strong>طباقي (Laminar)</strong>.",
+            "نحسب معامل الاحتكاك: $f = \\frac{64}{Re} = \\frac{64}{1500} = 0.04267$",
+            "نحسب عمود فقد الاحتكاك: $h_f = f \\frac{L}{D} \\frac{v^2}{2g} = 0.04267 \\times \\frac{50}{0.1} \\times \\frac{1.5^2}{2 \\times 9.81} = 2.45\\text{ m}$"
+          ]
+        },
+        exercises: [
+          {
+            qAr: "ما هو القطر الهيدروليكي ($D_h$) لقناة تهوية مستطيلة المقطع أبعادها $0.4\\text{ m} \\times 0.2\\text{ m}$ ومملوءة بالكامل بالهواء؟ (بوحدة المتر)",
+            qEn: "Find the hydraulic diameter $D_h$ (in meters) for a full rectangular duct of $0.4\\text{ m} \\times 0.2\\text{ m}$.",
+            type: "number",
+            answer: 0.267,
+            tolerance: 0.01,
+            solution: "المساحة $A = 0.4 \\times 0.2 = 0.08\\text{ m}^2$، والمحيط المبلل $P_w = 2(0.4 + 0.2) = 1.2\\text{ m}$. إذن $D_h = \\frac{4 \\times 0.08}{1.2} = 0.267\\text{ m}$."
+          },
+          {
+            qAr: "في الجريان الطباقي داخل أنبوب دائري، إذا تضاعفت السرعة المتوسطة، فماذا يحدث لهبوط الضغط $\\Delta P_f$؟",
+            qEn: "In laminar pipe flow, if average velocity doubles, what happens to pressure drop $\\Delta P_f$?",
+            type: "mcq",
+            options: ["يتضاعف مرتين فقط (يزداد خطياً مع السرعة)", "يزداد 4 أضعاف", "يبقى ثابتاً", "ينخفض للنصف"],
+            correctIdx: 0,
+            solution: "في الجريان الطباقي $f = 64/Re \\propto 1/v$، وبالتعويض في معادلة دارسي نجد أن $\\Delta P_f \\propto v^1$ (معادلة هاغن-بوازوي)، فيتضاعف مرتين فقط."
+          }
+        ]
+      },
+      {
+        id: 6,
+        titleAr: "6. جريان الغازات في الأنابيب",
+        titleEn: "6. Gas Flow in Pipes",
+        pages: "Pages 291–366",
+        subtopics: ["6.2 موجات الضغط", "6.3 رقم ماخ", "6.4 الجريان الأيزوثيرمي", "6.6 الجريان الأيسنتروبي", "6.7 الجريان الأديباتي", "6.8 خط فانو (Fanno Line)", "6.9 الموجات الصدمية", "6.10 منفثات لافال", "6.11 الجريان ثنائي الطور (لوكهارت-مارتينيلي)"],
+        goals: [
+          "حساب سرعة الصوت في الغاز المثالي $c = \\sqrt{\\gamma R T}$ ورقم ماخ $Ma = v/c$.",
+          "التمييز بين الجريان دون الصوتي ($Ma < 1$)، الصوتي ($Ma = 1$)، وفوق الصوتي ($Ma > 1$).",
+          "فهم عمل منفث دي لافال (Converging-Diverging Nozzle) وظاهرة الاختناق (Choked Flow).",
+          "تفسير تشكل الموجات الصدمية (Shock Waves) وحساب هبوط الضغط ثنائي الطور بطريقة لوكهارت-مارتينيلي."
+        ],
+        explanationAr: `
+          <p>عندما تزيد سرعة الغاز عن $30\\%$ من سرعة الصوت ($Ma > 0.3$)، تصبح تغيرات الكثافة جوهرية ويجب معاملة الجريان كـ <strong>جريان انضغاطي (Compressible Flow)</strong>.</p>
+          <p><strong>منفث لافال (De Laval Nozzle):</strong> في الجريان دون الصوتي ($Ma < 1$) يؤدي تضيق المقطع لتسريع الغاز، أما بعد تجاوز سرعة الصوت عند العنق ($Ma = 1$) فإن <strong>توسع المقطع</strong> هو الذي يسرّع الغاز إلى سرعات فوق صوتية ($Ma > 1$).</p>
+          <p><strong>الموجة الصدمية العمودية (Normal Shock Wave):</strong> هي اضطراب حاد جداً يتحول فيه الجريان فجأة من فوق صوتي ($Ma_1 > 1$) إلى دون صوتي ($Ma_2 < 1$) مع ارتفاع مفاجئ في الضغط ودرجة الحرارة.</p>
+        `,
+        explanationEn: `
+          <p>When gas velocity exceeds $30\\%$ of the speed of sound ($Ma > 0.3$), density changes become significant and the flow is treated as <strong>Compressible Flow</strong>.</p>
+          <p><strong>De Laval Nozzle:</strong> A converging section accelerates subsonic flow ($Ma < 1$) up to sonic speed ($Ma = 1$) at the throat, after which a diverging section accelerates it further to supersonic speeds ($Ma > 1$).</p>
+          <p><strong>Normal Shock Waves</strong> cause an abrupt transition from supersonic to subsonic flow accompanied by a sharp rise in static pressure and temperature.</p>
+        `,
+        simType: "mod6_laval",
+        simSubtitle: "محاكاة منفث لافال ورقم ماخ (De Laval Converging-Diverging Nozzle Visualizer)",
+        svgTitle: "منفث دي لافال المتقارب-المتباعد (De Laval Nozzle)",
+        svgCaption: "يتسارع الغاز في الجزء المتقارب ليصل إلى Ma = 1 عند العنق (Throat)، ثم يكمل تسارعه فوق الصوتي (Ma > 1) في الجزء المتباعد.",
+        svgCode: `
+          <svg viewBox="0 0 360 185" class="w-full h-auto">
+            <path d="M25 30 L145 68 L335 25" fill="none" stroke="#0f172a" stroke-width="3"/>
+            <path d="M25 145 L145 107 L335 150" fill="none" stroke="#0f172a" stroke-width="3"/>
+            <line x1="145" y1="68" x2="145" y2="107" stroke="#ef4444" stroke-width="2" stroke-dasharray="4"/>
+
+            <text x="80" y="92" fill="#0284c7" font-size="11" font-weight="bold" text-anchor="middle">Subsonic (Ma &lt; 1)</text>
+            <text x="145" y="165" fill="#ef4444" font-size="11" font-weight="bold" text-anchor="middle">Throat (Ma = 1)</text>
+            <text x="245" y="92" fill="#ea580c" font-size="11" font-weight="bold" text-anchor="middle">Supersonic (Ma &gt; 1)</text>
+          </svg>
+        `,
+        equations: [
+          { title: "سرعة الصوت ورقم ماخ (Mach Number)", tex: "$$c = \\sqrt{\\gamma R T}, \\quad Ma = \\frac{v}{c}$$", note: "للهواء: γ = 1.4, R = 287 J/(kg·K)" },
+          { title: "علاقة المساحة والسرعة الأيسنتروبية", tex: "$$\\frac{dA}{A} = (Ma^2 - 1)\\frac{dv}{v}$$", note: "يوضح انقلاب سلوك المنفث عند Ma = 1" },
+          { title: "نسبة الضغط الحرجة للاختناق (Choking)", tex: "$$\\frac{P^*}{P_0} = \\left(\\frac{2}{\\gamma + 1}\\right)^{\\frac{\\gamma}{\\gamma - 1}}$$", note: "للهواء: P*/P₀ = 0.5283" },
+          { title: "طريقة لوكهارت-مارتينيلي (Two-Phase)", tex: "$$\\left(\\frac{\\Delta P}{L}\\right)_{TP} = \\phi_L^2 \\left(\\frac{\\Delta P}{L}\\right)_L$$", note: "لحساب هبوط الضغط لخليط سائل وغاز" }
+        ],
+        vocab: [
+          { ar: "رقم ماخ", en: "Mach Number", sym: "Ma = v/c", def: "نسبة سرعة الجريان إلى سرعة الصوت المحلية في المائع." },
+          { ar: "الجريان المختنق", en: "Choked Flow", sym: "Ma = 1", def: "أقصى تدفق كتلي يمكن مروره عبر عنق المنفث عند الوصول لسرعة الصوت." },
+          { ar: "الموجة الصدمية", en: "Shock Wave", sym: "Ma₁ > 1 → Ma₂ < 1", def: "تغير مفاجئ غير انعكاسي في خصائص الغاز فوق الصوتي." },
+          { ar: "خط فانو", en: "Fanno Line", sym: "—", def: "منحنى يمثل الجريان الأديباتي ذي الاحتكاك في أنبوب ثابت المقطع." }
+        ],
+        example: {
+          problemAr: "يطير جسم في الهواء عند درجة حرارة $T = 27^\\circ\\text{C}$ بسرعة $v = 520\\text{ m/s}$. احسب سرعة الصوت المحلية $c$ ورقم ماخ $Ma$، وحدد نظام الجريان. ($\\gamma = 1.4, R = 287\\text{ J/kg}\\cdot\\text{K}$)",
+          problemEn: "An object moves in air at $T = 27^\\circ\\text{C}$ with speed $v = 520\\text{ m/s}$. Calculate speed of sound $c$ and Mach number $Ma$.",
+          steps: [
+            "نحوّل درجة الحرارة إلى الكلفن: $T = 27 + 273.15 = 300.15\\text{ K}$",
+            "نحسب سرعة الصوت: $c = \\sqrt{1.4 \\times 287 \\times 300.15} = \\sqrt{120,600} = 347.3\\text{ m/s}$",
+            "نحسب رقم ماخ: $Ma = \\frac{v}{c} = \\frac{520}{347.3} = 1.50$",
+            "بما أن $Ma = 1.50 > 1$، فالجريان <strong>فوق صوتي (Supersonic)</strong>."
+          ]
+        },
+        exercises: [
+          {
+            qAr: "احسب سرعة الصوت في غاز الهيليوم ($\\gamma = 1.66, R = 2077\\text{ J/kg}\\cdot\\text{K}$) عند درجة حرارة $300\\text{ K}$ بوحدة $\\text{m/s}$.",
+            qEn: "Calculate speed of sound in Helium ($\\gamma = 1.66, R = 2077\\text{ J/kg}\\cdot\\text{K}$) at $300\\text{ K}$ in $\\text{m/s}$.",
+            type: "number",
+            answer: 1017,
+            tolerance: 10,
+            solution: "$c = \\sqrt{\\gamma R T} = \\sqrt{1.66 \\times 2077 \\times 300} = \\sqrt{1,034,346} \\approx 1017\\text{ m/s}$."
+          },
+          {
+            qAr: "لتسريع غاز من $Ma = 1.2$ إلى $Ma = 2.0$ أيسنتروبياً، كيف يجب أن يتغير مقطع الأنبوب؟",
+            qEn: "To accelerate a gas isentropically from $Ma = 1.2$ to $Ma = 2.0$, how must the duct area change?",
+            type: "mcq",
+            options: ["يجب أن يتوسع المقطع (Diverging)", "يجب أن يتضيق المقطع (Converging)", "يبقى ثابت المقطع", "يغلق تماماً"],
+            correctIdx: 0,
+            solution: "من العلاقة $dA/A = (Ma^2 - 1)dv/v$، عندما يكون $Ma > 1$ فإن $(Ma^2 - 1) > 0$، لذا يتطلب التسارع ($dv > 0$) توسع المساحة ($dA > 0$)."
+          }
+        ]
+      },
+      {
+        id: 7,
+        titleAr: "7. أجهزة قياس الجريان",
+        titleEn: "7. Flow-Measuring Instruments",
+        pages: "Pages 367–404",
+        subtopics: ["7.2 أنبوب بيتوت (Pitot Tube)", "7.3 المقياس الفوهي (Orifice Meter)", "7.4 مقياس فنتشوري (Venturi Meter)", "7.5 المقياس الدوار (Rotameter)", "7.6 القنوات المفتوحة (الهدّارات Weirs)", "7.7 الأنيموميتر والمقياس المغناطيسي"],
+        goals: [
+          "حساب السرعة الموضعية للمائع باستخدام أنبوب بيتوت الستاتيكي ($v = \\sqrt{2\\Delta P/\\rho}$).",
+          "المقارنة بين مقياس فنتشوري والمقياس الفوهي من حيث معامل التصريف $C_d$ وفقد الطاقة الدائم.",
+          "فهم مبدأ عمل الروتاميتر (ثبات فرق الضغط وتغير المساحة) والمقياس الكهرومغناطيسي.",
+          "حساب معدل التدفق في القنوات المفتوحة باستخدام الهدارات المستطيلة والمثلثية."
+        ],
+        explanationAr: `
+          <p>تعتمد معظم مقاييس الجريان داخل الأنابيب على تحويل جزء من طاقة الضغط إلى طاقة حركية:</p>
+          <p>1. <strong>أنبوب بيتوت (Pitot-Static Tube):</strong> يقيس السرعة عند نقطة محددة بإيقاف المائع تماماً عند نقطة الركود (Stagnation Point) وقياس الفرق بين الضغط الكلي والاستاتيكي.</p>
+          <p>2. <strong>مقياس فنتشوري (Venturi Meter):</strong> يتميز بتدرج انسيابي ناعم، لذا فإن معامل تصريفه مرتفع جداً ($C_d \\approx 0.98$) وخسائر الضغط الدائمة فيه قليلة جداً، لكنه مرتفع التكلفة.</p>
+          <p>3. <strong>المقياس الفوهي (Orifice Meter):</strong> قرص مثقوب رخيص الثمن وسهل التركيب، لكنه يسبب دوامات وفقد ضغط دائم كبير ($C_d \\approx 0.61$).</p>
+          <p>4. <strong>الروتاميتر (Rotameter):</strong> أنبوب زجاجي مخروطي رأسي يرتفع فيه عوامة (Float) حتى تتوازن قوة السحب والطفو مع وزنها.</p>
+        `,
+        explanationEn: `
+          <p>Most differential-pressure flow meters convert pressure energy into kinetic energy:</p>
+          <p>1. <strong>Pitot-Static Tube:</strong> Measures local point velocity by bringing fluid to rest at a stagnation point: $v = \\sqrt{2(P_0 - P)/\\rho}$.</p>
+          <p>2. <strong>Venturi Meter:</strong> Smooth converging-diverging cone with high discharge coefficient ($C_d \\approx 0.98$) and minimal permanent head loss.</p>
+          <p>3. <strong>Orifice Meter:</strong> Low-cost thin plate with a sharp hole; compact but produces high permanent pressure loss ($C_d \\approx 0.61$).</p>
+          <p>4. <strong>Rotameter:</strong> Variable-area tapered vertical tube where a float rises until drag + buoyancy balance its weight.</p>
+        `,
+        simType: "mod7_meters",
+        simSubtitle: "مقارنة تفاعلية بين مقياس فنتشوري والمقياس الفوهي (Venturi vs. Orifice Meter Calculator)",
+        svgTitle: "مبدأ قياس السرعة بأنبوب بيتوت (Pitot-Static Tube)",
+        svgCaption: "يقيس الأنبوب المركزي الضغط الكلي (P₀ = P + ½ρv²)، وتقيس الفتحات الجانبية الضغط الاستاتيكي (P).",
+        svgCode: `
+          <svg viewBox="0 0 360 185" class="w-full h-auto">
+            <!-- Outer flow -->
+            <line x1="25" y1="45" x2="100" y2="45" stroke="#0284c7" stroke-width="2"/>
+            <line x1="25" y1="135" x2="100" y2="135" stroke="#0284c7" stroke-width="2"/>
+            <text x="55" y="95" fill="#0284c7" font-size="12" font-weight="bold">Flow v →</text>
+
+            <!-- Pitot probe -->
+            <path d="M120 75 L260 75 L260 140 M120 105 L230 105 L230 140" fill="none" stroke="#334155" stroke-width="3"/>
+            <path d="M120 75 A15 15 0 0 0 120 105" fill="#cbd5e1" stroke="#334155" stroke-width="3"/>
+            <circle cx="105" cy="90" r="4" fill="#ef4444"/>
+            <text x="105" y="65" fill="#ef4444" font-size="10" font-weight="bold" text-anchor="middle">Stagnation (P₀)</text>
+            <circle cx="180" cy="75" r="3.5" fill="#10b981"/>
+            <text x="185" y="65" fill="#10b981" font-size="10" font-weight="bold">Static (P)</text>
+          </svg>
+        `,
+        equations: [
+          { title: "معادلة أنبوب بيتوت (Pitot Tube)", tex: "$$v = C_v \\sqrt{\\frac{2 (P_0 - P)}{\\rho}} = C_v \\sqrt{2 g \\Delta h}$$", note: "P₀: ضغط الركود (Stagnation Pressure)" },
+          { title: "معدل الجريان لفنتشوري والفوهي", tex: "$$Q = C_d A_2 \\sqrt{\\frac{2 (P_1 - P_2)}{\\rho (1 - \\beta^4)}}$$", note: "β = D₂/D₁ | C_d ≈ 0.98 لفنتشوري و 0.61 للفوهي" },
+          { title: "الهدّار المستطيل (Rectangular Weir)", tex: "$$Q = \\frac{2}{3} C_d b \\sqrt{2g}\\, H^{3/2}$$", note: "b: عرض الهدار، H: ارتفاع الماء فوق العتبة" },
+          { title: "الهدّار المثلثي (V-Notch Weir)", tex: "$$Q = \\frac{8}{15} C_d \\tan\\left(\\frac{\\theta}{2}\\right) \\sqrt{2g}\\, H^{5/2}$$", note: "دقيق جداً لقياس التدفقات الصغيرة" }
+        ],
+        vocab: [
+          { ar: "أنبوب بيتوت", en: "Pitot-Static Tube", sym: "v = √(2ΔP/ρ)", def: "أداة لقياس السرعة الموضعية للمائع بالاعتماد على ضغط الركود." },
+          { ar: "معامل التصريف", en: "Discharge Coefficient", sym: "C_d (-)", def: "نسبة التدفق الفعلي إلى التدفق النظري المثالي." },
+          { ar: "المقياس الدوار", en: "Rotameter", sym: "—", def: "مقياس تدفق ذو مساحة متغيرة وفرق ضغط ثابت." },
+          { ar: "المقياس الكهرومغناطيسي", en: "Magnetic Flow Meter", sym: "E = B L v", def: "يقيس تدفق السوائل الموصلة كهربائياً دون أي عائق داخل الأنبوب." }
+        ],
+        example: {
+          problemAr: "يُستخدم أنبوب بيتوت لقياس سرعة الهواء ($\\rho_{\\text{air}} = 1.2\\text{ kg/m}^3$). إذا أظهر مانومتر مائي ($\\rho_w = 1000\\text{ kg/m}^3$) فرق ارتفاع $\\Delta h = 30\\text{ mm}$، احسب سرعة الهواء ($C_v = 1$).",
+          problemEn: "A Pitot tube measures air velocity ($\\rho_{\\text{air}} = 1.2\\text{ kg/m}^3$). If a water manometer reads $\\Delta h = 30\\text{ mm}$, find air speed ($C_v = 1$).",
+          steps: [
+            "نحسب فرق الضغط من عمود الماء: $\\Delta P = \\rho_w g \\Delta h = 1000 \\times 9.81 \\times 0.030 = 294.3\\text{ Pa}$",
+            "نطبق معادلة بيتوت للهواء: $v = \\sqrt{\\frac{2 \\Delta P}{\\rho_{\\text{air}}}} = \\sqrt{\\frac{2 \\times 294.3}{1.2}}$",
+            "$v = \\sqrt{490.5} = 22.15\\text{ m/s}$"
+          ]
+        },
+        exercises: [
+          {
+            qAr: "إذا كان التدفق النظري عبر مقياس فوهي هو $0.05\\text{ m}^3/\\text{s}$ ومعامل التصريف $C_d = 0.62$، فما هو التدفق الفعلي بوحدة $\\text{m}^3/\\text{s}$؟",
+            qEn: "If theoretical flow is $0.05\\text{ m}^3/\\text{s}$ and $C_d = 0.62$, what is the actual flow rate in $\\text{m}^3/\\text{s}$?",
+            type: "number",
+            answer: 0.031,
+            tolerance: 0.001,
+            solution: "$Q_{\\text{actual}} = C_d \\cdot Q_{\\text{theoretical}} = 0.62 \\times 0.05 = 0.031\\text{ m}^3/\\text{s}$."
+          },
+          {
+            qAr: "أي مقياس جريان يسبب أقل فقد دائم في الضغط داخل الأنبوب؟",
+            qEn: "Which flow meter produces the lowest permanent pressure loss?",
+            type: "mcq",
+            options: ["مقياس فنتشوري (Venturi Meter)", "المقياس الفوهي (Orifice Meter)", "الهدار المستطيل", "صمام الخنق"],
+            correctIdx: 0,
+            solution: "مقياس فنتشوري يستعيد معظم طاقة الضغط بفضل مخروطه المتباعد التدريجي، لذا فاقده الدائم هو الأقل."
+          }
+        ]
+      },
+      {
+        id: 8,
+        titleAr: "8. أجهزة ضخ الموائع",
+        titleEn: "8. Pumping Equipment",
+        pages: "Pages 405–456",
+        subtopics: ["8.2 القدرة والكفاءة", "8.3 القدرة اللازمة للضخ", "8.4 صافي عمود السحب الموجب (NPSH)", "8.5 مضخات الطرد المركزي", "8.5.3 ربط مضختين على التوالي والتوازي", "8.6 مضخات الإزاحة الموجبة (المكبسية، الرقية، المسننات، مونو)", "8.8 المراوح والنافخات والضواغط"],
+        goals: [
+          "حساب القدرة الهيدروليكية والقدرة الكبحية للمضخة ($P_{\\text{shaft}} = \\rho g Q H / \\eta$).",
+          "تجنب ظاهرة التكهف في المضخات بتحقيق الشرط $NPSH_A > NPSH_R$.",
+          "تحديد نقطة التشغيل (Operating Point) وفهم الفرق بين ربط المضخات على التوالي (مضاعفة العمود) وعلى التوازي (مضاعفة التدفق).",
+          "التمييز بين المضخات الديناميكية ومضخات الإزاحة الموجبة (Positive Displacement Pumps)."
+        ],
+        explanationAr: `
+          <p>تضيف المضخات طاقة ميكانيكية إلى السائل لزيادة ضغطه أو رفعه إلى منسوب أعلى. وتُقسم إلى فئتين رئيسيتين:</p>
+          <p>1. <strong>مضخات الطرد المركزي (Centrifugal Pumps):</strong> تحوّل الطاقة الحركية من البشارة الدوارة (Impeller) إلى ضغط. يتناقص عمود الرفع $H$ فيها مع زيادة التدفق $Q$.<br>
+          • <strong>الربط على التوالي (Series):</strong> يضاعف عمود الرفع $H$ عند نفس التدفق.<br>
+          • <strong>الربط على التوازي (Parallel):</strong> يضاعف معدل التدفق $Q$ عند نفس عمود الرفع.</p>
+          <p>2. <strong>مضخات الإزاحة الموجبة (Positive Displacement):</strong> مثل المكبسية والمسننات ومضخة مونو، وتُعطي تدفقاً ثابتاً تقريباً مهما ارتفع الضغط، لذا تناسب السوائل عالية اللزوجة.</p>
+          <p><strong>صافي عمود السحب الموجب ($NPSH$):</strong> يجب أن يكون المتاح $NPSH_A$ أكبر من المطلوب $NPSH_R$ لمنع غليان السائل وتآكل البشارة بالتكهف.</p>
+        `,
+        explanationEn: `
+          <p>Pumps add mechanical energy to liquids. They are categorized into two main classes:</p>
+          <p>1. <strong>Centrifugal Pumps:</strong> Impart kinetic energy via a rotating impeller and convert it to pressure head. Head $H$ decreases as flow rate $Q$ increases.<br>
+          • <strong>Pumps in Series:</strong> Add heads ($H_{\\text{total}} = H_1 + H_2$) at the same flow rate.<br>
+          • <strong>Pumps in Parallel:</strong> Add flow rates ($Q_{\\text{total}} = Q_1 + Q_2$) at the same head.</p>
+          <p>2. <strong>Positive Displacement Pumps:</strong> (Piston, gear, diaphragm, mono) deliver nearly constant flow regardless of discharge pressure—ideal for high-viscosity fluids.</p>
+          <p>To prevent cavitation at the pump suction, <strong>Available NPSH ($NPSH_A$)</strong> must exceed <strong>Required NPSH ($NPSH_R$)</strong>.</p>
+        `,
+        simType: "mod8_pump",
+        simSubtitle: "محاكاة منحنيات مضخة الطرد المركزي ونقطة التشغيل (Pump & System Curve Simulator)",
+        svgTitle: "ربط المضخات على التوالي مقابل التوازي (Series vs. Parallel Pumps)",
+        svgCaption: "التوالي يرفع العمود (2H) لرفع المياه لأدوار عالية، والتوازي يضاعف التدفق (2Q) لتغذية شبكات كبيرة.",
+        svgCode: `
+          <svg viewBox="0 0 360 190" class="w-full h-auto">
+            <!-- Axes -->
+            <line x1="45" y1="155" x2="330" y2="155" stroke="#334155" stroke-width="2"/>
+            <line x1="45" y1="20" x2="45" y2="155" stroke="#334155" stroke-width="2"/>
+            <text x="325" y="172" fill="#334155" font-size="11" font-weight="bold">Q</text>
+            <text x="25" y="25" fill="#334155" font-size="11" font-weight="bold">H</text>
+
+            <!-- Single Pump -->
+            <path d="M45 95 Q130 95 190 155" fill="none" stroke="#0284c7" stroke-width="2.5"/>
+            <text x="125" y="128" fill="#0284c7" font-size="10" font-weight="bold">Single</text>
+
+            <!-- Series -->
+            <path d="M45 35 Q130 35 190 155" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="5"/>
+            <text x="105" y="45" fill="#ef4444" font-size="10" font-weight="bold">Series (2H)</text>
+
+            <!-- Parallel -->
+            <path d="M45 95 Q210 95 310 155" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="5"/>
+            <text x="245" y="110" fill="#10b981" font-size="10" font-weight="bold">Parallel (2Q)</text>
+
+            <!-- System Curve -->
+            <path d="M45 135 Q160 115 260 35" fill="none" stroke="#0f172a" stroke-width="2"/>
+            <text x="265" y="32" fill="#0f172a" font-size="10" font-weight="bold">System</text>
+          </svg>
+        `,
+        equations: [
+          { title: "القدرة الهيدروليكية والعمود (Pump Power)", tex: "$$P_h = \\rho g Q H, \\quad P_{\\text{shaft}} = \\frac{\\rho g Q H}{\\eta}$$", note: "η: الكفاءة الكلية للمضخة (0 < η < 1)" },
+          { title: "صافي عمود السحب الموجب (NPSH)", tex: "$$NPSH_A = \\frac{P_{\\text{atm}} - P_v}{\\rho g} \\pm z_s - h_{f,s}$$", note: "شرط عدم التكهف: NPSH_A > NPSH_R" },
+          { title: "قوانين التشابه للمضخات (Affinity Laws)", tex: "$$\\frac{Q_2}{Q_1} = \\frac{N_2}{N_1}, \\quad \\frac{H_2}{H_1} = \\left(\\frac{N_2}{N_1}\\right)^2, \\quad \\frac{P_2}{P_1} = \\left(\\frac{N_2}{N_1}\\right)^3$$", note: "تأثير تغيير سرعة دوران المضخة N" }
+        ],
+        vocab: [
+          { ar: "نقطة التشغيل", en: "Operating Point", sym: "(Q_op, H_op)", def: "تقاطع منحنى أداء المضخة مع منحنى مقاومة الشبكة." },
+          { ar: "صافي عمود السحب الموجب", en: "Net Positive Suction Head", sym: "NPSH (m)", def: "هامش الضغط المتاح عند مدخل المضخة فوق ضغط البخار لمنع التكهف." },
+          { ar: "مضخة الإزاحة الموجبة", en: "Positive Displacement Pump", sym: "PDP", def: "مضخة تحصر حجماً ثابتاً من السائل وتدفعه ميكانيكياً نحو الطرد." },
+          { ar: "البشارة الدوارة", en: "Impeller", sym: "—", def: "العضو الدوار ذو الريش في مضخة الطرد المركزي." }
+        ],
+        example: {
+          problemAr: "مضخة ترفع الماء ($\\rho = 1000\\text{ kg/m}^3$) بمعدل $Q = 0.04\\text{ m}^3/\\text{s}$ إلى عمود رفع كلي $H = 25\\text{ m}$. إذا كانت كفاءة المضخة $\\eta = 75\\%$، احسب القدرة الهيدروليكية $P_h$ وقدرة المحرك اللازمة $P_{\\text{shaft}}$ بالكيلوواط.",
+          problemEn: "A pump delivers water ($\\rho = 1000\\text{ kg/m}^3$) at $Q = 0.04\\text{ m}^3/\\text{s}$ against a total head $H = 25\\text{ m}$ with efficiency $\\eta = 75\\%$. Find hydraulic power and shaft power in $\\text{kW}$.",
+          steps: [
+            "نحسب القدرة الهيدروليكية: $P_h = \\rho g Q H = 1000 \\times 9.81 \\times 0.04 \\times 25 = 9810\\text{ W} = 9.81\\text{ kW}$",
+            "نحسب قدرة العمود (المحرك): $P_{\\text{shaft}} = \\frac{P_h}{\\eta} = \\frac{9.81}{0.75} = 13.08\\text{ kW}$"
+          ]
+        },
+        exercises: [
+          {
+            qAr: "إذا ضاعفنا سرعة دوران مضخة طرد مركزي ($N_2 = 2 N_1$)، فبكم مرة تتضاعف القدرة المستهلكة وفق قوانين التشابه؟",
+            qEn: "If centrifugal pump speed is doubled ($N_2 = 2 N_1$), by what factor does power increase?",
+            type: "number",
+            answer: 8,
+            tolerance: 0.1,
+            solution: "من قوانين التشابه: $\\frac{P_2}{P_1} = \\left(\\frac{N_2}{N_1}\\right)^3 = 2^3 = 8$ أضعاف."
+          },
+          {
+            qAr: "أي نوع من المضخات هو الأنسب لضخ زيت خام عالي اللزوجة جداً بمعدل تدفق دقيق وثابت؟",
+            qEn: "Which pump type is best suited for pumping highly viscous crude oil at a steady flow rate?",
+            type: "mcq",
+            options: ["مضخات الإزاحة الموجبة (مثل المسننات أو مونو)", "مضخة طرد مركزي صغيرة", "مروحة محورية", "أنبوب فنتشوري"],
+            correctIdx: 0,
+            solution: "مضخات الإزاحة الموجبة (Gear / Mono pumps) تحافظ على كفاءة عالية وتدفق ثابت مع السوائل اللزجة، بعكس الطرد المركزي الذي تنخفض كفاءته بشدة."
+          }
+        ]
+      },
+      {
+        id: 9,
+        titleAr: "9. الجريان خلال الأوساط المسامية",
+        titleEn: "9. Flow Through Porous Media",
+        pages: "Pages 457–474",
+        subtopics: ["9.2 قانون دارسي (Darcy's Law)", "9.3 المسامية والمساحة النوعية", "9.4 معادلة كوزني (Kozeny-Carman)", "9.5 الجريان الانسيابي والاضطرابي في الحشوات", "9.7 تأثير الجدران"],
+        goals: [
+          "تعريف المسامية $\\varepsilon$ والسرعة السطحية $u_s$ مقابل السرعة البينية الحقيقية $u_i = u_s / \\varepsilon$.",
+          "تطبيق قانون دارسي للجريان البطيء في المرشحات والتربة والطبقة المحشوة (Packed Bed).",
+          "حساب هبوط الضغط في الطبقة المحشوة باستخدام معادلة كوزني-كارمان (Kozeny-Carman) ومعادلة إيرغون (Ergun)."
+        ],
+        explanationAr: `
+          <p>يحدث <strong>الجريان خلال الأوساط المسامية (Porous Media)</strong> في أبراج التقطير والامتزاز، والمرشحات الرملية، والمكامن النفطية. وتُعرّف <strong>المسامية ($\\varepsilon$)</strong> بأنها نسبة حجم الفراغات إلى الحجم الكلي للطبقة.</p>
+          <p>نربط بين <strong>السرعة السطحية ($u_s = Q/A$)</strong> المحسوبة على كامل مساحة المقطع، و<strong>السرعة البينية الحقيقية ($u_i$)</strong> داخل المسام بالعلاقة: $u_i = u_s / \\varepsilon$.</p>
+          <p>يصف <strong>قانون دارسي (Darcy's Law)</strong> التناسب الطردي بين هبوط الضغط والسرعة في الجريان الطباقي ($Re_p < 10$)، وتوفر <strong>معادلة كوزني-كارمان</strong> صيغة دقيقة لحساب هذا الهبوط بدلالة قطر الحبيبات $d_p$ والمسامية $\\varepsilon$.</p>
+        `,
+        explanationEn: `
+          <p><strong>Flow through porous media</strong> occurs in packed chemical reactors, sand filters, and groundwater aquifers. <strong>Porosity ($\\varepsilon$)</strong> is the fraction of total bed volume occupied by voids.</p>
+          <p>Superficial velocity ($u_s = Q/A$) is related to true interstitial velocity inside pores by $u_i = u_s / \\varepsilon$.</p>
+          <p><strong>Darcy's Law</strong> states that pressure drop is linearly proportional to velocity in creeping laminar flow ($Re_p < 10$), quantified by the <strong>Kozeny-Carman equation</strong>.</p>
+        `,
+        simType: "mod9_porous",
+        simSubtitle: "حاسبة ومحاكاة هبوط الضغط في الطبقة المحشوة (Packed Bed Kozeny-Carman Lab)",
+        svgTitle: "الجريان عبر طبقة حبيبية محشوة (Packed Bed Porous Medium)",
+        svgCaption: "يتعرج المائع بين الحبيبات الصلبة بمسامية ε، مما يولد مقاومة احتكاك عالية تعتمد على المساحة النوعية للحبيبات.",
+        svgCode: `
+          <svg viewBox="0 0 360 185" class="w-full h-auto">
+            <rect x="85" y="20" width="190" height="145" fill="#f8fafc" stroke="#334155" stroke-width="2.5"/>
+            <!-- Packed spheres -->
+            <circle cx="115" cy="50" r="20" fill="#cbd5e1" stroke="#475569"/>
+            <circle cx="160" cy="48" r="20" fill="#cbd5e1" stroke="#475569"/>
+            <circle cx="205" cy="52" r="20" fill="#cbd5e1" stroke="#475569"/>
+            <circle cx="248" cy="48" r="20" fill="#cbd5e1" stroke="#475569"/>
+
+            <circle cx="135" cy="90" r="20" fill="#94a3b8" stroke="#475569"/>
+            <circle cx="182" cy="92" r="20" fill="#94a3b8" stroke="#475569"/>
+            <circle cx="228" cy="88" r="20" fill="#94a3b8" stroke="#475569"/>
+
+            <circle cx="115" cy="132" r="20" fill="#cbd5e1" stroke="#475569"/>
+            <circle cx="162" cy="135" r="20" fill="#cbd5e1" stroke="#475569"/>
+            <circle cx="208" cy="130" r="20" fill="#cbd5e1" stroke="#475569"/>
+            <circle cx="250" cy="134" r="20" fill="#cbd5e1" stroke="#475569"/>
+
+            <!-- Tortuous streamline -->
+            <path d="M138 20 C138 55, 110 75, 158 95 C190 110, 185 140, 185 165" fill="none" stroke="#0284c7" stroke-width="3"/>
+            <text x="42" y="95" fill="#0284c7" font-size="11" font-weight="bold" text-anchor="middle">P₁ (High)</text>
+            <text x="318" y="95" fill="#ef4444" font-size="11" font-weight="bold" text-anchor="middle">P₂ (Low)</text>
+          </svg>
+        `,
+        equations: [
+          { title: "قانون دارسي (Darcy's Law)", tex: "$$u_s = \\frac{Q}{A} = \\frac{\\kappa}{\\mu} \\frac{\\Delta P}{L}$$", note: "κ: نفاذية الوسط المسامي (Permeability, m²)" },
+          { title: "معادلة كوزني-كارمان (Kozeny-Carman)", tex: "$$\\frac{\\Delta P}{L} = \\frac{150 \\mu u_s}{d_p^2} \\frac{(1 - \\varepsilon)^2}{\\varepsilon^3}$$", note: "تطبق للجريان الطباقي عبر حبيبات كروية بقطر d_p" },
+          { title: "المسامية والمساحة النوعية", tex: "$$\\varepsilon = \\frac{V_{\\text{voids}}}{V_{\\text{total}}}, \\quad S_v = \\frac{6}{d_p}$$", note: "S_v: المساحة السطحية لوحدة الحجم للكرة" }
+        ],
+        vocab: [
+          { ar: "المسامية", en: "Porosity", sym: "ε (-)", def: "نسبة حجم الفراغات البينية إلى الحجم الكلي للطبقة المسامية." },
+          { ar: "السرعة السطحية", en: "Superficial Velocity", sym: "u_s (m/s)", def: "معدل التدفق مقسوماً على المساحة الكلية للوعاء الفارغ." },
+          { ar: "النفاذية", en: "Permeability", sym: "κ (m² أو Darcy)", def: "قدرة الوسط المسامي على السماح بمرور الموائع من خلاله." },
+          { ar: "معادلة كوزني-كارمان", en: "Kozeny-Carman Eq.", sym: "ΔP/L", def: "معادلة حساب هبوط الضغط الطباقي في الطبقات المحشوة." }
+        ],
+        example: {
+          problemAr: "يمر ماء ($\mu = 0.001\\text{ Pa}\\cdot\\text{s}$) بسرعة سطحية $u_s = 0.005\\text{ m/s}$ عبر مرشح رملي ارتفاعه $L = 1.2\\text{ m}$ مكون من حبيبات كروية قطرها $d_p = 1\\text{ mm}$ ومساميتها $\\varepsilon = 0.4$. احسب هبوط الضغط $\\Delta P$ باستخدام معادلة كوزني-كارمان.",
+          problemEn: "Water ($\\mu = 0.001\\text{ Pa}\\cdot\\text{s}$) flows at $u_s = 0.005\\text{ m/s}$ through a $1.2\\text{ m}$ sand bed ($d_p = 1\\text{ mm}, \\varepsilon = 0.4$). Find $\\Delta P$.",
+          steps: [
+            "نحوّل القطر للمتر: $d_p = 1\\text{ mm} = 0.001\\text{ m}$",
+            "نحسب عامل المسامية: $\\frac{(1 - \\varepsilon)^2}{\\varepsilon^3} = \\frac{(1 - 0.4)^2}{0.4^3} = \\frac{0.36}{0.064} = 5.625$",
+            "نطبق معادلة كوزني-كارمان: $$\\Delta P = \\frac{150 \\times 0.001 \\times 0.005}{(0.001)^2} \\times 5.625 \\times 1.2$$",
+            "$\\Delta P = 750 \\times 5.625 \\times 1.2 = 5062.5\\text{ Pa} \\approx 5.06\\text{ kPa}$"
+          ]
+        },
+        exercises: [
+          {
+            qAr: "إذا كانت السرعة السطحية في عمود محشو هي $u_s = 0.02\\text{ m/s}$ ومسامية الطبقة $\\varepsilon = 0.5$، فكم تبلغ السرعة البينية الحقيقية $u_i$ داخل الفراغات (بوحدة $\\text{m/s}$)؟",
+            qEn: "If superficial velocity is $u_s = 0.02\\text{ m/s}$ and porosity $\\varepsilon = 0.5$, find true interstitial velocity $u_i$.",
+            type: "number",
+            answer: 0.04,
+            tolerance: 0.002,
+            solution: "$u_i = \\frac{u_s}{\\varepsilon} = \\frac{0.02}{0.5} = 0.04\\text{ m/s}$."
+          },
+          {
+            qAr: "وفق معادلة كوزني-كارمان، إذا انخفضت المسامية $\\varepsilon$ من $0.5$ إلى $0.25$ مع ثبات باقي العوامل، فماذا يحدث لهبوط الضغط؟",
+            qEn: "According to Kozeny-Carman, if porosity $\\varepsilon$ drops from $0.5$ to $0.25$, what happens to pressure drop?",
+            type: "mcq",
+            options: ["يزداد بشكل هائل (أكثر من 15 ضعفاً)", "ينخفض للنصف", "يبقى ثابتاً", "يزداد بمقدار 10% فقط"],
+            correctIdx: 0,
+            solution: "العامل $(1-\\varepsilon)^2/\\varepsilon^3$ يتغير من $0.25/0.125 = 2$ إلى $0.5625/0.015625 = 36$، أي يتضاعف 18 مرة!"
+          }
+        ]
+      },
+      {
+        id: 10,
+        titleAr: "10. ميكانيكا الدقائق والتميّع",
+        titleEn: "10. Particle Mechanics & Fluidization",
+        pages: "Pages 475–534",
+        subtopics: ["10.2 قوة الجر", "10.3 معامل الجر", "10.5.1 قانون ستوكس", "10.5.4 سرعة السقوط النهائية", "10.5.6 رقم غاليلو", "10.6 الدقائق غير الكروية", "10.8 الفصل بالطرد المركزي", "10.9 التميع (Fluidization) وسرعة التميع الدنيا"],
+        goals: [
+          "حساب قوة الجر $F_D$ وتطبيق قانون ستوكس $F_D = 3\\pi \\mu d_p v$ في نظام الزحف ($Re_p < 0.1$).",
+          "اشتقاق وحساب سرعة السقوط النهائية (Terminal Settling Velocity, $u_t$) لتصميم أحواض الترسيب.",
+          "فهم ظاهرة التميّع (Fluidization) وحساب سرعة التميّع الدنيا $u_{mf}$ وتمدد الطبقة."
+        ],
+        explanationAr: `
+          <p>عند سقوط جسيم صلب داخل مائع، تؤثر عليه ثلاث قوى: الوزن لأسفل، والطفو لأعلى، و<strong>قوة الجر (Drag Force)</strong> المقاومة للحركة. عندما تتوازن القوى يصبح التسارع صفراً وتصل الدقيقة إلى <strong>سرعة السقوط النهائية ($u_t$)</strong>.</p>
+          <p>في الجريان الزاحف البطيء جداً ($Re_p < 0.1$)، ينطبق <strong>قانون ستوكس (Stokes' Law)</strong> حيث $C_D = 24 / Re_p$.</p>
+          <p><strong>التميّع (Fluidization):</strong> عند ضخ مائع لأعلى خلال طبقة حبيبية بسرعة كافية ($u \\ge u_{mf}$)، يتعادل هبوط الضغط مع وزن الحبيبات فتطفو وتتحرك وكأنها سائل يغلي، مما يوفر خلطاً وانتقال حرارة ممتازاً في المفاعلات الصناعية.</p>
+        `,
+        explanationEn: `
+          <p>A particle falling in a fluid experiences gravity downward, buoyancy upward, and <strong>Drag Force</strong> opposing motion. When net force reaches zero, the particle falls at a constant <strong>Terminal Settling Velocity ($u_t$)</strong>.</p>
+          <p>In creeping flow ($Re_p < 0.1$), <strong>Stokes' Law</strong> gives $F_D = 3\\pi \\mu d_p v$ ($C_D = 24/Re_p$).</p>
+          <p><strong>Fluidization:</strong> When upward fluid velocity reaches the <strong>Minimum Fluidizing Velocity ($u_{mf}$)</strong>, upward drag balances particle weight, suspending the solid bed in a liquid-like state.</p>
+        `,
+        simType: "mod10_settling",
+        simSubtitle: "محاكاة ترسيب الدقائق وقانون ستوكس (Terminal Settling Velocity Animation)",
+        svgTitle: "توازن القوى عند سرعة السقوط النهائية (Force Balance at u_t)",
+        svgCaption: "تتساوى قوة الجاذبية (W) مع مجموع قوتي الطفو (F_B) والجر (F_D) فتثبت سرعة هبوط الدقيقة.",
+        svgCode: `
+          <svg viewBox="0 0 360 190" class="w-full h-auto">
+            <!-- Fluid column -->
+            <rect x="90" y="15" width="180" height="160" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <!-- Particle -->
+            <circle cx="180" cy="95" r="22" fill="#475569" stroke="#0f172a" stroke-width="2"/>
+            <!-- Arrows -->
+            <line x1="180" y1="117" x2="180" y2="162" stroke="#ef4444" stroke-width="3"/>
+            <text x="225" y="152" fill="#ef4444" font-size="11" font-weight="bold">Gravity (W)</text>
+
+            <line x1="172" y1="73" x2="172" y2="32" stroke="#10b981" stroke-width="2.5"/>
+            <text x="130" y="42" fill="#10b981" font-size="11" font-weight="bold">Drag (F_D)</text>
+
+            <line x1="188" y1="73" x2="188" y2="42" stroke="#0284c7" stroke-width="2.5"/>
+            <text x="230" y="42" fill="#0284c7" font-size="11" font-weight="bold">Buoyancy (F_B)</text>
+          </svg>
+        `,
+        equations: [
+          { title: "قوة الجر العامة وقانون ستوكس", tex: "$$F_D = C_D \\frac{\\rho_f u^2}{2} A_p \\xrightarrow{Re_p < 0.1} F_D = 3 \\pi \\mu d_p u$$", note: "A_p = π d_p² / 4: المساحة المسقطة للكرة" },
+          { title: "سرعة السقوط النهائية (نظام ستوكس)", tex: "$$u_t = \\frac{g d_p^2 (\\rho_p - \\rho_f)}{18 \\mu}$$", note: "تتناسب طردياً مع مربع قطر الدقيقة d_p²" },
+          { title: "شرط بداية التميّع (Fluidization)", tex: "$$\\Delta P_{\\text{bed}} = (1 - \\varepsilon_{mf})(\\rho_p - \\rho_f) g L_{mf}$$", note: "يهبط الضغط ثابتاً بعد تجاوز سرعة التميع الدنيا u_mf" }
+        ],
+        vocab: [
+          { ar: "قوة الجر", en: "Drag Force", sym: "F_D (N)", def: "مقاومة المائع لحركة جسم صلب خلاله." },
+          { ar: "قانون ستوكس", en: "Stokes' Law", sym: "C_D = 24/Re_p", def: "علاقة حساب قوة الجر للدقائق الكروية في الجريان الزاحف البطيء." },
+          { ar: "سرعة السقوط النهائية", en: "Terminal Settling Velocity", sym: "u_t (m/s)", def: "السرعة الثابتة القصوى التي يبلغها جسم ساقط في مائع." },
+          { ar: "التميّع", en: "Fluidization", sym: "u_mf", def: "تحويل طبقة حبيبات صلبة إلى حالة تشبه السائل بضخ مائع من الأسفل." }
+        ],
+        example: {
+          problemAr: "تترسب كرة زجاجية قطرها $d_p = 0.05\\text{ mm}$ وكثافتها $\\rho_p = 2500\\text{ kg/m}^3$ في ماء ($\\rho_f = 1000\\text{ kg/m}^3, \\mu = 0.001\\text{ Pa}\\cdot\\text{s}$). احسب سرعة السقوط النهائية $u_t$ وتحقق من صحة قانون ستوكس.",
+          problemEn: "A glass sphere ($d_p = 0.05\\text{ mm}, \\rho_p = 2500\\text{ kg/m}^3$) settles in water ($\\rho_f = 1000\\text{ kg/m}^3, \\mu = 0.001\\text{ Pa}\\cdot\\text{s}$). Find $u_t$ and check Stokes' regime.",
+          steps: [
+            "نحوّل القطر: $d_p = 0.05 \\times 10^{-3}\\text{ m} = 5 \\times 10^{-5}\\text{ m}$",
+            "نطبق معادلة ستوكس للسرعة النهائية: $$u_t = \\frac{9.81 \\times (5 \\times 10^{-5})^2 \\times (2500 - 1000)}{18 \\times 0.001}$$",
+            "$u_t = \\frac{9.81 \\times 2.5 \\times 10^{-9} \\times 1500}{0.018} = 0.00204\\text{ m/s} = 2.04\\text{ mm/s}$",
+            "نتحقق من $Re_p$: $Re_p = \\frac{1000 \\times 0.00204 \\times 5\\times 10^{-5}}{0.001} = 0.102 \\approx 0.1$ (صالح لقانون ستوكس)."
+          ]
+        },
+        exercises: [
+          {
+            qAr: "في نظام ستوكس، إذا تضاعف قطر الدقيقة الكروية مرتين ($d_2 = 2 d_1$)، فبكم مرة تتضاعف سرعة ترسيبها النهائية $u_t$؟",
+            qEn: "In Stokes' regime, if particle diameter doubles ($d_2 = 2 d_1$), by what factor does terminal velocity $u_t$ increase?",
+            type: "number",
+            answer: 4,
+            tolerance: 0.1,
+            solution: "بما أن $u_t \\propto d_p^2$ في معادلة ستوكس، فإن مضاعفة القطر تزيد سرعة الترسيب $2^2 = 4$ أضعاف."
+          },
+          {
+            qAr: "في الطبقة المتميعة (Fluidized Bed)، ماذا يحدث لهبوط الضغط $\\Delta P$ عبر الطبقة عند زيادة سرعة المائع أعلى من سرعة التميع الدنيا $u_{mf}$؟",
+            qEn: "In a fluidized bed, what happens to pressure drop $\\Delta P$ when fluid velocity increases beyond $u_{mf}$?",
+            type: "mcq",
+            options: ["يبقى ثابتاً تقريباً ويساوي وزن الطبقة لوحدة المساحة", "يزداد خطياً إلى ما لا نهاية", "ينخفض إلى الصفر", "ينعكس اتجاهه"],
+            correctIdx: 0,
+            solution: "بعد التميع تتمدد الطبقة وتزداد مساميتها لاستيعاب التدفق الإضافي، فيبقى هبوط الضغط ثابتاً ومساوياً لوزن الحبيبات المعلقة."
+          }
+        ]
+      },
+      {
+        id: 11,
+        titleAr: "11. المعادلات التفاضلية والطبقة المتاخمة",
+        titleEn: "11. Differential Equations & Boundary Layers",
+        pages: "Pages 535–585",
+        subtopics: ["11.2 معادلة الاتصال التفاضلية", "11.3 معادلات نافير-ستوكس", "11.4 معادلة أيولر", "11.5 الطبقة المتاخمة (Boundary Layer)", "11.7 حل بلاسيوس (Blasius)", "11.8 تحليل فون كارمان", "11.10 الاضطراب ونظرية طول الامتزاج"],
+        goals: [
+          "فهم الصيغة التفاضلية لمعادلة الاتصال ومعادلات نافير-ستوكس (Navier-Stokes Equations).",
+          "فهم مفهوم الطبقة المتاخمة (Boundary Layer) لبرانتل حيث تتركز تأثيرات اللزوجة قرب الجدار.",
+          "حساب سمك الطبقة المتاخمة الطباقية $\\delta(x)$ باستخدام حل بلاسيوس ومعادلة فون كارمان التكاملية.",
+          "تفسير إجهادات رينولدز الاضطرابية ونظرية طول الامتزاج لبرانتل (Mixing-Length Theory)."
+        ],
+        explanationAr: `
+          <p>تصف <strong>معادلات نافير-ستوكس (Navier-Stokes Equations)</strong> حركة الموائع اللزجة عند كل نقطة في الفراغ والزمن (توازن القصور الذاتي مع الضغط والجاذبية واللزوجة). وعند إهمال اللزوجة تتحول إلى <strong>معادلة أيولر (Euler Equation)</strong>.</p>
+          <p>أحدث لودفيغ برانتل ثورة في علم الموائع بتقسيم الجريان حول الأجسام إلى منطقتين:<br>
+          1. <strong>الطبقة المتاخمة (Boundary Layer):</strong> طبقة رقيقة جداً ملاصقة للجسم تتدرج فيها السرعة من الصفر عند الجدار (No-slip) إلى $99\\%$ من سرعة التيار الحر $U_\\infty$.<br>
+          2. <strong>منطقة الجريان الخارجي غير اللزج:</strong> حيث يمكن تطبيق معادلة برنولي بدقة.</p>
+          <p>يتحول نمو الطبقة المتاخمة على لوح مستوٍ من طباقي إلى اضطرابي عند رقم رينولدز الموضعي الحرج $Re_x \\approx 5 \\times 10^5$.</p>
+        `,
+        explanationEn: `
+          <p>The <strong>Navier-Stokes Equations</strong> govern viscous fluid motion at every point in space and time. Neglecting viscosity reduces them to the <strong>Euler Equation</strong>.</p>
+          <p>Ludwig Prandtl introduced <strong>Boundary Layer Theory</strong>: viscous effects are confined to a thin layer adjacent to solid walls where velocity rises from $0$ (no-slip) to $0.99 U_\\infty$, while the outer flow behaves as inviscid.</p>
+          <p>On a flat plate, the boundary layer transitions from laminar to turbulent around the critical local Reynolds number $Re_x = \\rho U_\\infty x / \\mu \\approx 5 \\times 10^5$.</p>
+        `,
+        simType: "mod11_boundary",
+        simSubtitle: "محاكاة نمو الطبقة المتاخمة على لوح مستوٍ (Boundary Layer Growth Animation)",
+        svgTitle: "تطور الطبقة المتاخمة على صفيحة مستوية (Boundary Layer Development)",
+        svgCaption: "ينمو سمك الطبقة المتاخمة δ(x) طباقياً (∝ √x) ثم يتحول إلى طبقة متاخمة اضطرابية أكثر سمكاً عند Re_x ≈ 5×10⁵.",
+        svgCode: `
+          <svg viewBox="0 0 360 185" class="w-full h-auto">
+            <!-- Flat plate -->
+            <rect x="25" y="145" width="315" height="10" fill="#1e293b"/>
+            <text x="180" y="172" fill="#1e293b" font-size="11" font-weight="bold" text-anchor="middle">Flat Plate (u = 0 at y = 0)</text>
+
+            <!-- Boundary layer edge -->
+            <path d="M25 145 Q110 115 175 105 Q250 75 335 42" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="5"/>
+            <text x="275" y="45" fill="#ef4444" font-size="10" font-weight="bold">δ(x) Edge (u = 0.99 U∞)</text>
+
+            <!-- Freestream arrows -->
+            <line x1="25" y1="35" x2="75" y2="35" stroke="#0284c7" stroke-width="2"/>
+            <line x1="25" y1="65" x2="75" y2="65" stroke="#0284c7" stroke-width="2"/>
+            <text x="50" y="25" fill="#0284c7" font-size="11" font-weight="bold" text-anchor="middle">U∞</text>
+
+            <text x="105" y="136" fill="#0369a1" font-size="10" font-weight="bold">Laminar BL</text>
+            <text x="255" y="115" fill="#ea580c" font-size="10" font-weight="bold">Turbulent BL</text>
+          </svg>
+        `,
+        equations: [
+          { title: "معادلة الاتصال التفاضلية (3D Incompressible)", tex: "$$\\frac{\\partial u}{\\partial x} + \\frac{\\partial v}{\\partial y} + \\frac{\\partial w}{\\partial z} = 0$$", note: "شرط عدم الانضغاطية (∇·V = 0)" },
+          { title: "معادلات نافير-ستوكس (Navier-Stokes)", tex: "$$\\rho \\frac{D\\vec{V}}{Dt} = -\\nabla P + \\rho \\vec{g} + \\mu \\nabla^2 \\vec{V}$$", note: "المعادلة التفاضلية الأساسية لحركة الموائع النيوتونية" },
+          { title: "حل بلاسيوس للطبقة المتاخمة الطباقية", tex: "$$\\delta(x) = \\frac{5.0\\, x}{\\sqrt{Re_x}}, \\quad C_f = \\frac{0.664}{\\sqrt{Re_x}}$$", note: "Re_x = U_∞ x / ν < 5×10⁵" },
+          { title: "نظرية طول الامتزاج لبرانتل (Turbulent)", tex: "$$\\tau_{\\text{turb}} = \\rho l_m^2 \\left|\\frac{du}{dy}\\right| \\frac{du}{dy}$$", note: "l_m: طول الامتزاج الاضطرابي (Mixing Length)" }
+        ],
+        vocab: [
+          { ar: "معادلات نافير-ستوكس", en: "Navier-Stokes Equations", sym: "N-S Eq.", def: "نظام معادلات تفاضلية جزئية يصف حفظ الزخم للموائع اللزجة." },
+          { ar: "الطبقة المتاخمة", en: "Boundary Layer", sym: "δ(x)", def: "الطبقة الرقيقة الملاصقة للجدار حيث تتغير السرعة من صفر إلى U_∞." },
+          { ar: "حل بلاسيوس", en: "Blasius Solution", sym: "δ = 5x/√Re_x", def: "الحل التحليلي الدقيق لمعادلات الطبقة المتاخمة الطباقية على صفيحة مستوية." },
+          { ar: "طول الامتزاج", en: "Mixing Length", sym: "l_m (m)", def: "المسافة التي تقطعها دوامة اضطرابية قبل أن تمتزج بالطبقة المجاورة." }
+        ],
+        example: {
+          problemAr: "يتدفق هواء ($\\nu = 1.5 \\times 10^{-5}\\text{ m}^2/\\text{s}$) بسرعة $U_\\infty = 3\\text{ m/s}$ موازياً لصفيحة مستوية. احسب سمك الطبقة المتاخمة $\\delta$ على بُعد $x = 0.5\\text{ m}$ من الحافة الأمامية.",
+          problemEn: "Air ($\\nu = 1.5 \\times 10^{-5}\\text{ m}^2/\\text{s}$) flows at $U_\\infty = 3\\text{ m/s}$ over a flat plate. Calculate boundary layer thickness $\\delta$ at $x = 0.5\\text{ m}$.",
+          steps: [
+            "نحسب رقم رينولدز الموضعي: $Re_x = \\frac{U_\\infty x}{\\nu} = \\frac{3 \\times 0.5}{1.5 \\times 10^{-5}} = 100,000 = 10^5$",
+            "بما أن $Re_x = 10^5 < 5 \\times 10^5$، فالطبقة المتاخمة <strong>طباقية (Laminar)</strong>.",
+            "نطبق حل بلاسيوس: $\\delta(x) = \\frac{5.0\\, x}{\\sqrt{Re_x}} = \\frac{5.0 \\times 0.5}{\\sqrt{100,000}} = \\frac{2.5}{316.23} = 0.0079\\text{ m} = 7.9\\text{ mm}$"
+          ]
+        },
+        exercises: [
+          {
+            qAr: "في الطبقة المتاخمة الطباقية على صفيحة مستوية (حل بلاسيوس)، إذا زادت المسافة $x$ من الحافة الأمامية 4 أضعاف، فبكم مرة يزداد سمك الطبقة المتاخمة $\\delta$؟",
+            qEn: "In a laminar flat-plate boundary layer, if distance $x$ increases by 4 times, by what factor does $\\delta$ increase?",
+            type: "number",
+            answer: 2,
+            tolerance: 0.05,
+            solution: "بما أن $\\delta(x) = 5x / \\sqrt{U_\\infty x / \\nu} \\propto \\sqrt{x}$، فإن زيادة $x$ بمقدار 4 أضعاف تزيد السمك $\\sqrt{4} = 2$ مرتين."
+          },
+          {
+            qAr: "ما هو الشرط الحدي (Boundary Condition) لسرعة المائع اللزج الملامس مباشرة لجدار صلب ثابت ($y = 0$)؟",
+            qEn: "What is the boundary condition for a viscous fluid directly in contact with a stationary solid wall ($y = 0$)?",
+            type: "mcq",
+            options: ["عدم الانزلاق (u = 0)", "السرعة القصوى (u = U_∞)", "السرعة لانهائية", "تدرج السرعة يساوي صفراً"],
+            correctIdx: 0,
+            solution: "تلتصق جزيئات المائع اللزج بالجدار الصلب فتكون سرعتها النسبية صفراً (No-Slip Condition)."
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT & LOCAL STORAGE
+    // =========================================================================
+    let currentModuleIdx = 0;
+    let showEnglish = true;
+    let completedModules = JSON.parse(localStorage.getItem('fm_completed_modules') || '[]');
+    let bestQuizScore = localStorage.getItem('fm_best_score') || null;
+    let activeAnimFrame = null;
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderSidebarNav();
+      populateQuizFilter();
+      loadModule(0);
+      updateProgressUI();
+
+      // Mobile sidebar toggle
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        const sb = document.getElementById('sidebar');
+        const isClosed = sb.classList.contains('translate-x-full');
+        toggleMobileSidebar(isClosed);
+      });
+
+      // Live search across modules
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        renderSidebarNav(e.target.value.trim().toLowerCase());
+      });
+    });
+
+    function toggleMobileSidebar(open) {
+      const sb = document.getElementById('sidebar');
+      const bd = document.getElementById('sidebarBackdrop');
+      if (open) {
+        sb.classList.remove('translate-x-full');
+        bd.classList.remove('hidden');
+      } else {
+        sb.classList.add('translate-x-full');
+        bd.classList.add('hidden');
+      }
+    }
+
+    function toggleBilingualMode() {
+      showEnglish = !showEnglish;
+      const btn = document.getElementById('langToggleBtn');
+      const enCard = document.getElementById('englishCard');
+      const grid = document.getElementById('explanationGrid');
+      if (showEnglish) {
+        btn.textContent = 'AR + EN';
+        enCard.classList.remove('hidden');
+        grid.classList.add('lg:grid-cols-2');
+      } else {
+        btn.textContent = 'AR فقط';
+        enCard.classList.add('hidden');
+        grid.classList.remove('lg:grid-cols-2');
+      }
+    }
+
+    function switchMainView(view) {
+      const currView = document.getElementById('curriculumView');
+      const quizView = document.getElementById('quizView');
+      const tabCurr = document.getElementById('tabCurriculum');
+      const tabQuiz = document.getElementById('tabQuiz');
+
+      if (view === 'curriculum') {
+        currView.classList.remove('hidden');
+        quizView.classList.add('hidden');
+        tabCurr.className = 'px-3 py-1.5 rounded-lg text-xs md:text-sm font-bold bg-sky-600 text-white transition';
+        tabQuiz.className = 'px-3 py-1.5 rounded-lg text-xs md:text-sm font-bold text-slate-300 hover:text-white transition';
+      } else {
+        currView.classList.add('hidden');
+        quizView.classList.remove('hidden');
+        tabQuiz.className = 'px-3 py-1.5 rounded-lg text-xs md:text-sm font-bold bg-sky-600 text-white transition';
+        tabCurr.className = 'px-3 py-1.5 rounded-lg text-xs md:text-sm font-bold text-slate-300 hover:text-white transition';
+        renderQuizQuestions();
+      }
+    }
+
+    // =========================================================================
+    // SIDEBAR & PROGRESS TRACKING
+    // =========================================================================
+    function renderSidebarNav(filter = '') {
+      const nav = document.getElementById('moduleNavList');
+      nav.innerHTML = '';
+
+      MODULES.forEach((mod, idx) => {
+        const matchText = (mod.titleAr + ' ' + mod.titleEn + ' ' + mod.subtopics.join(' ')).toLowerCase();
+        if (filter && !matchText.includes(filter)) return;
+
+        const isActive = idx === currentModuleIdx;
+        const isDone = completedModules.includes(mod.id);
+
+        const btn = document.createElement('button');
+        btn.onclick = () => {
+          switchMainView('curriculum');
+          loadModule(idx);
+          toggleMobileSidebar(false);
+        };
+        btn.className = `w-full text-right p-3 rounded-xl border transition flex items-start justify-between gap-2 ${
+          isActive
+            ? 'bg-sky-50 border-sky-400 text-navy-900 shadow-sm'
+            : 'bg-white border-transparent hover:bg-slate-50 text-slate-700'
+        }`;
+
+        btn.innerHTML = `
+          <div class="min-w-0 flex-1">
+            <div class="font-bold text-xs md:text-sm truncate ${isActive ? 'text-sky-800' : ''}">${mod.titleAr}</div>
+            <div class="en-text text-[11px] text-slate-500 truncate mt-0.5">${mod.titleEn}</div>
+          </div>
+          <span class="shrink-0 w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold ${
+            isDone ? 'bg-emerald-500 text-white' : 'bg-slate-200 text-slate-500'
+          }">
+            ${isDone ? '✓' : mod.id}
+          </span>
+        `;
+        nav.appendChild(btn);
+      });
+    }
+
+    function toggleCurrentModuleComplete() {
+      const modId = MODULES[currentModuleIdx].id;
+      if (completedModules.includes(modId)) {
+        completedModules = completedModules.filter(id => id !== modId);
+      } else {
+        completedModules.push(modId);
+      }
+      localStorage.setItem('fm_completed_modules', JSON.stringify(completedModules));
+      updateProgressUI();
+      renderSidebarNav(document.getElementById('searchInput').value.trim().toLowerCase());
+    }
+
+    function updateProgressUI() {
+      const pct = Math.round((completedModules.length / MODULES.length) * 100);
+      document.getElementById('progressPercentText').textContent = pct + '%';
+      document.getElementById('progressBarFill').style.width = pct + '%';
+      document.getElementById('statCompletedCount').textContent = `${completedModules.length} / ${MODULES.length}`;
+      document.getElementById('statBestScore').textContent = bestQuizScore !== null ? bestQuizScore + '%' : '—';
+
+      const modId = MODULES[currentModuleIdx].id;
+      const isDone = completedModules.includes(modId);
+      const btn = document.getElementById('markCompleteBtn');
+      document.getElementById('markCompleteIcon').textContent = isDone ? '✓' : '○';
+      document.getElementById('markCompleteText').textContent = isDone ? 'مكتمل (Completed)' : 'تحديد الفصل كمكتمل';
+      btn.className = isDone
+        ? 'self-start md:self-center px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 bg-emerald-500 text-white shadow-sm transition'
+        : 'self-start md:self-center px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/25 transition';
+    }
+
+    function resetAllProgress() {
+      completedModules = [];
+      bestQuizScore = null;
+      localStorage.removeItem('fm_completed_modules');
+      localStorage.removeItem('fm_best_score');
+      updateProgressUI();
+      renderSidebarNav();
+    }
+
+    function navigateModule(delta) {
+      const next = currentModuleIdx + delta;
+      if (next >= 0 && next < MODULES.length) {
+        loadModule(next);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    // =========================================================================
+    // LOAD MODULE CONTENT
+    // =========================================================================
+    function loadModule(idx) {
+      currentModuleIdx = idx;
+      const mod = MODULES[idx];
+
+      // Cancel any running animation frame from previous module
+      if (activeAnimFrame) {
+        cancelAnimationFrame(activeAnimFrame);
+        activeAnimFrame = null;
+      }
+
+      // Header
+      document.getElementById('moduleBadge').textContent = `الفصل ${mod.id} من 11`;
+      document.getElementById('modulePages').textContent = mod.pages;
+      document.getElementById('moduleTitleAr').textContent = mod.titleAr;
+      document.getElementById('moduleTitleEn').textContent = mod.titleEn;
+
+      // Subtopics & Goals
+      document.getElementById('subtopicsContainer').innerHTML = mod.subtopics
+        .map(st => `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold border border-slate-200">${st}</span>`)
+        .join('');
+
+      document.getElementById('goalsContainer').innerHTML = mod.goals
+        .map(g => `<div class="flex items-start gap-2 bg-sky-50/60 p-3 rounded-xl border border-sky-100"><span class="text-sky-600 font-bold">✦</span><span>${g}</span></div>`)
+        .join('');
+
+      // Explanations
+      document.getElementById('arabicExplanation').innerHTML = mod.explanationAr;
+      document.getElementById('englishExplanation').innerHTML = mod.explanationEn;
+
+      // SVG Schematic
+      document.getElementById('svgDiagramTitle').textContent = mod.svgTitle;
+      document.getElementById('svgDiagramContainer').innerHTML = mod.svgCode;
+      document.getElementById('svgDiagramCaption').textContent = mod.svgCaption;
+
+      // Equations
+      document.getElementById('equationsContainer').innerHTML = mod.equations.map(eq => `
+        <div class="eq-box p-4 rounded-xl shadow-xs">
+          <div class="text-xs font-bold text-sky-800 mb-1 text-right" dir="rtl">${eq.title}</div>
+          <div class="py-1 text-center text-slate-900 font-semibold">${eq.tex}</div>
+          <div class="text-[11px] text-slate-500 mt-1 text-right" dir="rtl">${eq.note}</div>
+        </div>
+      `).join('');
+
+      // Vocabulary Table
+      document.getElementById('vocabTableBody').innerHTML = mod.vocab.map(v => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2.5 px-4 font-bold text-slate-800">${v.ar}</td>
+          <td class="py-2.5 px-4 en-text font-semibold text-sky-700">${v.en}</td>
+          <td class="py-2.5 px-4 mono-code text-xs text-slate-600">${v.sym}</td>
+          <td class="py-2.5 px-4 text-slate-600 text-xs">${v.def}</td>
+        </tr>
+      `).join('');
+
+      // Worked Example
+      document.getElementById('workedExampleContainer').innerHTML = `
+        <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 space-y-2">
+          <p class="font-bold text-slate-900 text-sm">المسألة (Problem):</p>
+          <p class="text-slate-800 text-sm leading-relaxed">${mod.example.problemAr}</p>
+          <p class="en-text text-slate-600 text-xs leading-relaxed pt-1 border-t border-amber-200/60">${mod.example.problemEn}</p>
+        </div>
+        <div class="space-y-2 pr-2">
+          <p class="font-bold text-emerald-800 text-sm">خطوات الحل (Solution Steps):</p>
+          <ol class="list-decimal list-inside space-y-2 text-sm text-slate-700">
+            ${mod.example.steps.map(s => `<li class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">${s}</li>`).join('')}
+          </ol>
+        </div>
+      `;
+
+      // Interactive Exercises
+      renderExercises(mod);
+
+      // Interactive Simulation Lab
+      document.getElementById('simSubtitle').textContent = mod.simSubtitle;
+      initSimulationLab(mod.simType);
+
+      // Update Buttons & Nav
+      document.getElementById('prevModuleBtn').disabled = idx === 0;
+      document.getElementById('nextModuleBtn').disabled = idx === MODULES.length - 1;
+      updateProgressUI();
+      renderSidebarNav(document.getElementById('searchInput').value.trim().toLowerCase());
+
+      // Re-render MathJax
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        window.MathJax.typesetPromise();
+      }
+    }
+
+    // =========================================================================
+    // INTERACTIVE EXERCISES PER MODULE
+    // =========================================================================
+    function renderExercises(mod) {
+      const container = document.getElementById('exercisesContainer');
+      container.innerHTML = mod.exercises.map((ex, eIdx) => {
+        let inputHTML = '';
+        if (ex.type === 'mcq') {
+          inputHTML = `
+            <div class="grid sm:grid-cols-2 gap-2 mt-3" id="ex_opts_${eIdx}">
+              ${ex.options.map((opt, oIdx) => `
+                <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 hover:bg-sky-50 cursor-pointer text-xs md:text-sm font-semibold">
+                  <input type="radio" name="ex_radio_${eIdx}" value="${oIdx}" class="accent-sky-600">
+                  <span>${opt}</span>
+                </label>
+              `).join('')}
+            </div>
+          `;
+        } else {
+          inputHTML = `
+            <div class="mt-3 flex flex-wrap items-center gap-2">
+              <input type="number" step="any" id="ex_num_${eIdx}" placeholder="أدخل القيمة الرقمية..." class="mono-code bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm w-48 focus:outline-none focus:border-sky-500">
+            </div>
+          `;
+        }
+
+        return `
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="flex items-start justify-between gap-2">
+              <p class="font-bold text-slate-800 text-sm">سؤال ${eIdx + 1}: ${ex.qAr}</p>
+            </div>
+            <p class="en-text text-xs text-slate-500 mt-1">${ex.qEn}</p>
+            ${inputHTML}
+            <div class="mt-3 flex items-center gap-3">
+              <button onclick="checkExercise(${eIdx})" class="px-4 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition">
+                تحقق من إجابتي (Check Answer)
+              </button>
+              <span id="ex_feedback_${eIdx}" class="text-xs font-bold"></span>
+            </div>
+            <div id="ex_sol_${eIdx}" class="hidden mt-3 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 leading-relaxed">
+              <strong>الشرح وخطوات الحل:</strong> ${ex.solution}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function checkExercise(eIdx) {
+      const ex = MODULES[currentModuleIdx].exercises[eIdx];
+      const fb = document.getElementById(`ex_feedback_${eIdx}`);
+      const sol = document.getElementById(`ex_sol_${eIdx}`);
+
+      if (ex.type === 'mcq') {
+        const chosen = document.querySelector(`input[name="ex_radio_${eIdx}"]:checked`);
+        if (!chosen) {
+          fb.textContent = '⚠️ الرجاء اختيار إجابة أولاً!';
+          fb.className = 'text-xs font-bold text-amber-600';
+          return;
+        }
+        const isRight = parseInt(chosen.value) === ex.correctIdx;
+        fb.textContent = isRight ? '✅ إجابة صحيحة ممتازة!' : '❌ إجابة غير صحيحة، راجع الشرح أدناه.';
+        fb.className = isRight ? 'text-xs font-bold text-emerald-600' : 'text-xs font-bold text-rose-600';
+      } else {
+        const val = parseFloat(document.getElementById(`ex_num_${eIdx}`).value);
+        if (isNaN(val)) {
+          fb.textContent = '⚠️ الرجاء إدخال رقم أولاً!';
+          fb.className = 'text-xs font-bold text-amber-600';
+          return;
+        }
+        const isRight = Math.abs(val - ex.answer) <= ex.tolerance;
+        fb.textContent = isRight ? `✅ أحسنت! القيمة الصحيحة (${ex.answer})` : `❌ القيمة الدقيقة هي ${ex.answer}، راجع الخطوات.`;
+        fb.className = isRight ? 'text-xs font-bold text-emerald-600' : 'text-xs font-bold text-rose-600';
+      }
+
+      sol.classList.remove('hidden');
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        window.MathJax.typesetPromise([sol]);
+      }
+    }
+
+    // =========================================================================
+    // INTERACTIVE PHYSICS SIMULATIONS & ANIMATIONS (ALL 11 MODULES)
+    // =========================================================================
+    function initSimulationLab(type) {
+      const box = document.getElementById('simContainer');
+      const ctrl = document.getElementById('simControls');
+
+      if (type === 'mod1_converter') {
+        box.innerHTML = `
+          <div class="p-3 text-white space-y-3">
+            <div class="text-xs font-bold text-sky-400">محول الوحدات الهندسي الفوري (Engineering Unit Converter)</div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="text-[11px] text-slate-300">الكمية الفيزيائية</label>
+                <select id="uConvType" onchange="runUnitConv()" class="w-full mt-1 bg-slate-800 border border-slate-600 rounded-lg p-2 text-xs text-white">
+                  <option value="pressure">الضغط Pressure [M L⁻¹ T⁻²]</option>
+                  <option value="viscosity">اللزوجة Viscosity [M L⁻¹ T⁻¹]</option>
+                  <option value="flow">معدل الجريان Flow Rate [L³ T⁻¹]</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[11px] text-slate-300">القيمة المدخلة</label>
+                <input id="uConvVal" type="number" value="100" oninput="runUnitConv()" class="mono-code w-full mt-1 bg-slate-800 border border-slate-600 rounded-lg p-2 text-xs text-white">
+              </div>
+            </div>
+            <div id="uConvResults" class="bg-slate-800/90 rounded-lg p-3 mono-code text-xs text-emerald-300 space-y-1.5 border border-slate-700"></div>
+          </div>
+        `;
+        ctrl.innerHTML = `<p class="text-xs text-slate-600">غيّر الكمية الفيزيائية أو القيمة الرقمية لمشاهدة التحويل الفوري بين أنظمة SI و CGS و FPS.</p>`;
+        window.runUnitConv = () => {
+          const t = document.getElementById('uConvType').value;
+          const v = parseFloat(document.getElementById('uConvVal').value) || 0;
+          const out = document.getElementById('uConvResults');
+          if (t === 'pressure') {
+            out.innerHTML = `
+              <div>Input: ${v} kPa</div>
+              <div>SI: ${(v * 1000).toLocaleString()} Pa (N/m²)</div>
+              <div>Bar / Atm: ${(v / 100).toFixed(4)} bar | ${(v / 101.325).toFixed(4)} atm</div>
+              <div>FPS (English): ${(v * 0.145038).toFixed(3)} psi (lbf/in²)</div>
+            `;
+          } else if (t === 'viscosity') {
+            out.innerHTML = `
+              <div>Input: ${v} cP (Centipoise)</div>
+              <div>SI: ${(v * 0.001).toFixed(5)} Pa·s (kg/m·s)</div>
+              <div>CGS: ${(v * 0.01).toFixed(4)} Poise (dyne·s/cm²)</div>
+              <div>FPS: ${(v * 0.000672).toFixed(6)} lbm/(ft·s)</div>
+            `;
+          } else {
+            out.innerHTML = `
+              <div>Input: ${v} L/min</div>
+              <div>SI: ${(v / 60000).toFixed(6)} m³/s</div>
+              <div>Metric: ${(v * 0.06).toFixed(3)} m³/hr</div>
+              <div>US GPM: ${(v * 0.264172).toFixed(3)} gal/min</div>
+            `;
+          }
+        };
+        runUnitConv();
+        return;
+      }
+
+      // Canvas-based animated simulations for Modules 2 to 11
+      box.innerHTML = `<canvas id="physicsCanvas" class="sim-canvas"></canvas>`;
+      const canvas = document.getElementById('physicsCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = 640;
+      canvas.height = 260;
+
+      if (type === 'mod2_viscosity') {
+        ctrl.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+            <span>درجة حرارة السائل (Temperature): <span id="lblTemp" class="text-sky-700 font-mono">25 °C</span></span>
+            <span>اللزوجة μ: <span id="lblVisc" class="text-amber-700 font-mono">0.89 mPa·s</span></span>
+          </div>
+          <input id="slTemp" type="range" min="5" max="95" value="25" class="w-full accent-sky-600">
+        `;
+        let offset = 0;
+        function animate() {
+          const T = parseFloat(document.getElementById('slTemp').value);
+          // Andrade-like viscosity drop for water
+          const mu = (1.78 * Math.exp(-0.025 * T)).toFixed(2);
+          document.getElementById('lblTemp').textContent = `${T} °C`;
+          document.getElementById('lblVisc').textContent = `${mu} mPa·s`;
+
+          const plateSpeed = 1.2 + (T / 95) * 3.5;
+          offset = (offset + plateSpeed) % 40;
+
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          // Top moving plate
+          ctx.fillStyle = '#0ea5e9';
+          ctx.fillRect(30, 35, 580, 14);
+          ctx.fillStyle = '#fff';
+          ctx.font = 'bold 12px Inter';
+          ctx.fillText(`Moving Plate (Speed increases as Viscosity drops at ${T}°C)`, 40, 25);
+
+          // Moving notches on plate
+          ctx.fillStyle = '#0f172a';
+          for (let x = 30 + offset; x < 600; x += 40) {
+            ctx.fillRect(x, 35, 6, 14);
+          }
+
+          // Bottom fixed wall
+          ctx.fillStyle = '#475569';
+          ctx.fillRect(30, 215, 580, 16);
+          ctx.fillStyle = '#cbd5e1';
+          ctx.fillText('Stationary Wall (u = 0)', 40, 248);
+
+          // Fluid velocity vectors & tracer dots
+          const layers = 7;
+          for (let i = 1; i <= layers; i++) {
+            const frac = i / (layers + 1);
+            const y = 215 - frac * 165;
+            const vecLen = frac * (90 + T * 1.4);
+            ctx.strokeStyle = `hsl(${200 - T * 1.5}, 85%, 60%)`;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(80, y);
+            ctx.lineTo(80 + vecLen, y);
+            ctx.stroke();
+
+            // Moving fluid particle
+            const px = 80 + ((offset * frac * 6) % 480);
+            ctx.fillStyle = '#fbbf24';
+            ctx.beginPath();
+            ctx.arc(px, y, 4, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          activeAnimFrame = requestAnimationFrame(animate);
+        }
+        animate();
+      } else if (type === 'mod3_manometer') {
+        ctrl.innerHTML = `
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span>فرق الضغط ΔP = P₁ - P₂: <span id="lblDp" class="text-sky-700 font-mono">15 kPa</span></span>
+            <span>ارتفاع الزئبق Δh: <span id="lblDh" class="text-amber-700 font-mono">0.12 m</span></span>
+          </div>
+          <input id="slDp" type="range" min="-30" max="45" value="15" class="w-full accent-sky-600">
+        `;
+        function drawMano() {
+          const dp = parseFloat(document.getElementById('slDp').value);
+          const dh = dp / (12.6 * 9.81);
+          document.getElementById('lblDp').textContent = `${dp} kPa`;
+          document.getElementById('lblDh').textContent = `${dh.toFixed(3)} m`;
+
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          const shift = dh * 140;
+
+          // U-tube background
+          ctx.strokeStyle = '#334155';
+          ctx.lineWidth = 26;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(220, 40);
+          ctx.lineTo(220, 190);
+          ctx.arc(320, 190, 100, Math.PI, 0, true);
+          ctx.lineTo(420, 40);
+          ctx.stroke();
+
+          // Mercury columns
+          ctx.strokeStyle = '#f59e0b';
+          ctx.lineWidth = 20;
+          ctx.beginPath();
+          ctx.moveTo(220, 130 + shift);
+          ctx.lineTo(220, 190);
+          ctx.arc(320, 190, 100, Math.PI, 0, true);
+          ctx.lineTo(420, 130 - shift);
+          ctx.stroke();
+
+          // Pressure labels
+          ctx.fillStyle = '#38bdf8';
+          ctx.font = 'bold 14px Inter';
+          ctx.fillText(`P₁`, 175, 45);
+          ctx.fillText(`P₂`, 450, 45);
+          ctx.fillStyle = '#fbbf24';
+          ctx.fillText(`Mercury (SG = 13.6) | Δh = ${dh.toFixed(3)} m`, 200, 25);
+
+          activeAnimFrame = requestAnimationFrame(drawMano);
+        }
+        drawMano();
+      } else if (type === 'mod4_bernoulli' || type === 'mod7_meters') {
+        ctrl.innerHTML = `
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span>نسبة تضيق العنق (Throat Ratio D₂/D₁): <span id="lblBeta" class="text-sky-700 font-mono">0.50</span></span>
+            <span>سرعة العنق v₂: <span id="lblV2" class="text-emerald-700 font-mono">4.0 m/s</span></span>
+          </div>
+          <input id="slBeta" type="range" min="35" max="80" value="50" class="w-full accent-sky-600">
+        `;
+        let t = 0;
+        function drawVenturi() {
+          const beta = parseFloat(document.getElementById('slBeta').value) / 100;
+          const v1 = 1.0;
+          const v2 = v1 / (beta * beta);
+          document.getElementById('lblBeta').textContent = beta.toFixed(2);
+          document.getElementById('lblV2').textContent = `${v2.toFixed(2)} m/s`;
+
+          t += 2;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          const halfH1 = 65;
+          const halfH2 = halfH1 * beta;
+          const cy = 145;
+
+          // Pipe walls
+          ctx.fillStyle = '#1e293b';
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(30, cy - halfH1);
+          ctx.lineTo(220, cy - halfH1);
+          ctx.lineTo(280, cy - halfH2);
+          ctx.lineTo(360, cy - halfH2);
+          ctx.lineTo(420, cy - halfH1);
+          ctx.lineTo(610, cy - halfH1);
+          ctx.lineTo(610, cy + halfH1);
+          ctx.lineTo(420, cy + halfH1);
+          ctx.lineTo(360, cy + halfH2);
+          ctx.lineTo(280, cy + halfH2);
+          ctx.lineTo(220, cy + halfH1);
+          ctx.lineTo(30, cy + halfH1);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          // Piezometer columns showing pressure drop
+          const hCol1 = 60;
+          const hCol2 = Math.max(8, 60 - (v2 * v2 - 1) * 3.5);
+          ctx.fillStyle = '#0ea5e9';
+          ctx.fillRect(140, cy - halfH1 - hCol1, 14, hCol1);
+          ctx.fillStyle = '#f43f5e';
+          ctx.fillRect(313, cy - halfH2 - hCol2, 14, hCol2);
+
+          ctx.fillStyle = '#fff';
+          ctx.font = 'bold 12px Inter';
+          ctx.fillText(`P₁ (High)`, 120, cy - halfH1 - hCol1 - 8);
+          ctx.fillText(`P₂ (Low)`, 295, cy - halfH2 - hCol2 - 8);
+
+          // Animated tracer particles accelerating in throat
+          for (let i = 0; i < 16; i++) {
+            let px = ((i * 38 + t * 1.8) % 560) + 40;
+            let localScale = 1;
+            if (px > 220 && px < 420) {
+              localScale = beta;
+              px = ((i * 38 + t * (1.8 + (1 - beta) * 2)) % 560) + 40;
+            }
+            const py = cy + ((i % 3) - 1) * 25 * localScale;
+            ctx.fillStyle = px > 260 && px < 380 ? '#fbbf24' : '#38bdf8';
+            ctx.beginPath();
+            ctx.arc(px, py, 4.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          activeAnimFrame = requestAnimationFrame(drawVenturi);
+        }
+        drawVenturi();
+      } else if (type === 'mod5_reynolds') {
+        ctrl.innerHTML = `
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span>رقم رينولدز (Reynolds Number): <span id="lblRe" class="text-sky-700 font-mono">1200</span></span>
+            <span id="lblRegime" class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Laminar (طباقي)</span>
+          </div>
+          <input id="slRe" type="range" min="500" max="6000" step="100" value="1200" class="w-full accent-sky-600">
+        `;
+        let phase = 0;
+        function drawReynolds() {
+          const re = parseInt(document.getElementById('slRe').value);
+          document.getElementById('lblRe').textContent = re;
+          const reg = document.getElementById('lblRegime');
+          if (re < 2100) {
+            reg.textContent = 'Laminar Flow (جريان طباقي)';
+            reg.className = 'px-2 py-0.5 rounded bg-emerald-100 text-emerald-800';
+          } else if (re <= 4000) {
+            reg.textContent = 'Transitional (انتقالي)';
+            reg.className = 'px-2 py-0.5 rounded bg-amber-100 text-amber-800';
+          } else {
+            reg.textContent = 'Turbulent Flow (جريان اضطرابي)';
+            reg.className = 'px-2 py-0.5 rounded bg-rose-100 text-rose-800';
+          }
+
+          phase += 0.15;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          // Pipe walls
+          ctx.strokeStyle = '#94a3b8';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(20, 55); ctx.lineTo(620, 55);
+          ctx.moveTo(20, 205); ctx.lineTo(620, 205);
+          ctx.stroke();
+
+          // Injector nozzle
+          ctx.fillStyle = '#ef4444';
+          ctx.fillRect(20, 126, 35, 8);
+
+          // Dye filament
+          ctx.strokeStyle = '#f43f5e';
+          ctx.lineWidth = re < 2100 ? 4 : 2.5;
+          ctx.beginPath();
+          ctx.moveTo(55, 130);
+          for (let x = 55; x < 610; x += 6) {
+            let y = 130;
+            if (re >= 2100 && re <= 4000) {
+              y += Math.sin(x * 0.08 - phase * 2) * 14;
+            } else if (re > 4000) {
+              y += (Math.sin(x * 0.15 - phase * 4) + Math.cos(x * 0.27 + phase * 3)) * 28 * ((x - 55) / 555);
+            }
+            ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+
+          activeAnimFrame = requestAnimationFrame(drawReynolds);
+        }
+        drawReynolds();
+      } else if (type === 'mod6_laval') {
+        ctrl.innerHTML = `
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span>نسبة الضغط الخلفي (Back Pressure Ratio P_b / P₀): <span id="lblPb" class="text-sky-700 font-mono">0.35</span></span>
+            <span id="lblShockState" class="text-amber-700">Supersonic Expansion (فوق صوتي)</span>
+          </div>
+          <input id="slPb" type="range" min="15" max="90" value="35" class="w-full accent-sky-600">
+        `;
+        let pulse = 0;
+        function drawLaval() {
+          const pb = parseFloat(document.getElementById('slPb').value) / 100;
+          document.getElementById('lblPb').textContent = pb.toFixed(2);
+          const lbl = document.getElementById('lblShockState');
+          pulse = (pulse + 3) % 60;
+
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          // Nozzle contour
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(40, 45); ctx.lineTo(220, 95); ctx.lineTo(560, 35);
+          ctx.moveTo(40, 215); ctx.lineTo(220, 165); ctx.lineTo(560, 225);
+          ctx.stroke();
+
+          // Throat line
+          ctx.strokeStyle = '#94a3b8';
+          ctx.setLineDash([5, 5]);
+          ctx.beginPath(); ctx.moveTo(220, 95); ctx.lineTo(220, 165); ctx.stroke();
+          ctx.setLineDash([]);
+
+          if (pb > 0.53 && pb < 0.85) {
+            // Normal shock inside diverging section
+            const shockX = 240 + (0.85 - pb) * 850;
+            const halfGap = 35 + ((shockX - 220) / 340) * 60;
+            ctx.strokeStyle = '#ef4444';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(shockX, 130 - halfGap);
+            ctx.lineTo(shockX, 130 + halfGap);
+            ctx.stroke();
+            lbl.textContent = 'Normal Shock Wave Inside Nozzle (موجة صدمية)';
+            ctx.fillStyle = '#ef4444';
+            ctx.font = 'bold 12px Inter';
+            ctx.fillText('SHOCK WAVE (Ma₁ > 1 → Ma₂ < 1)', shockX - 75, 25);
+          } else if (pb <= 0.53) {
+            lbl.textContent = 'Full Supersonic Flow (جريان فوق صوتي كامل Ma > 1)';
+            ctx.fillStyle = '#10b981';
+            ctx.font = 'bold 12px Inter';
+            ctx.fillText('Choked Throat (Ma = 1)  →  Supersonic Exit (Ma > 1)', 180, 25);
+          } else {
+            lbl.textContent = 'Subsonic Venturi Mode (دون صوتي Ma < 1)';
+          }
+
+          // Flow arrows
+          ctx.fillStyle = '#fbbf24';
+          for (let x = 60 + pulse; x < 540; x += 60) {
+            ctx.beginPath(); ctx.arc(x, 130, 3.5, 0, Math.PI * 2); ctx.fill();
+          }
+          activeAnimFrame = requestAnimationFrame(drawLaval);
+        }
+        drawLaval();
+      } else if (type === 'mod8_pump') {
+        ctrl.innerHTML = `
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span>مقاومة الشبكة (System Friction): <span id="lblSys" class="text-sky-700 font-mono">متوسطة</span></span>
+            <span>نقطة التشغيل: <span id="lblOpPt" class="text-emerald-700 font-mono">Q = 42 L/s, H = 28 m</span></span>
+          </div>
+          <input id="slSys" type="range" min="1" max="10" value="5" class="w-full accent-sky-600">
+        `;
+        function drawPumpCurve() {
+          const k = parseFloat(document.getElementById('slSys').value);
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          // Axes
+          ctx.strokeStyle = '#94a3b8';
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(60, 25); ctx.lineTo(60, 225); ctx.lineTo(590, 225); ctx.stroke();
+
+          // Pump curve H = 40 - 0.006 Q^2
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          for (let q = 0; q <= 75; q += 1) {
+            const h = 40 - 0.0065 * q * q;
+            const px = 60 + q * 6.5;
+            const py = 225 - h * 4.5;
+            if (q === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+
+          // System curve H = 10 + 0.002 * k * Q^2
+          const coeff = 0.0018 * k;
+          ctx.strokeStyle = '#f59e0b';
+          ctx.beginPath();
+          for (let q = 0; q <= 75; q += 1) {
+            const h = 10 + coeff * q * q;
+            if (h > 44) break;
+            const px = 60 + q * 6.5;
+            const py = 225 - h * 4.5;
+            if (q === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+
+          // Intersection Operating Point
+          const qOp = Math.sqrt(30 / (0.0065 + coeff));
+          const hOp = 40 - 0.0065 * qOp * qOp;
+          const ox = 60 + qOp * 6.5;
+          const oy = 225 - hOp * 4.5;
+
+          ctx.fillStyle = '#10b981';
+          ctx.beginPath(); ctx.arc(ox, oy, 7, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fff';
+          ctx.font = 'bold 12px Inter';
+          ctx.fillText(`Operating Point (${qOp.toFixed(1)} L/s, ${hOp.toFixed(1)} m)`, ox + 12, oy - 8);
+          document.getElementById('lblOpPt').textContent = `Q = ${qOp.toFixed(1)} L/s, H = ${hOp.toFixed(1)} m`;
+
+          activeAnimFrame = requestAnimationFrame(drawPumpCurve);
+        }
+        drawPumpCurve();
+      } else if (type === 'mod9_porous' || type === 'mod10_settling') {
+        ctrl.innerHTML = `
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span>قطر الدقيقة الصلبة d_p: <span id="lblDpPart" class="text-sky-700 font-mono">0.20 mm</span></span>
+            <span>السرعة النهائية النسبية: <span id="lblUt" class="text-emerald-700 font-mono">Medium</span></span>
+          </div>
+          <input id="slPart" type="range" min="1" max="10" value="4" class="w-full accent-sky-600">
+        `;
+        let py = 30;
+        function drawSettling() {
+          const sz = parseFloat(document.getElementById('slPart').value);
+          document.getElementById('lblDpPart').textContent = `${(sz * 0.05).toFixed(2)} mm`;
+          document.getElementById('lblUt').textContent = sz < 4 ? 'Slow (Stokes)' : sz < 8 ? 'Moderate' : 'Fast';
+
+          py += 0.25 * sz * sz * 0.18;
+          if (py > 235) py = 25;
+
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.fillStyle = '#0c4a6e';
+          ctx.fillRect(180, 15, 280, 230);
+
+          // Settling particle
+          ctx.fillStyle = '#fbbf24';
+          ctx.beginPath();
+          ctx.arc(320, py, 5 + sz * 1.6, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#fff';
+          ctx.font = 'bold 12px Inter';
+          ctx.fillText('Settling Column (u_t ∝ d_p²)', 235, 35);
+          activeAnimFrame = requestAnimationFrame(drawSettling);
+        }
+        drawSettling();
+      } else {
+        // Module 11 Boundary layer animation
+        ctrl.innerHTML = `
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span>سرعة التيار الحر U_∞: <span id="lblUinf" class="text-sky-700 font-mono">5.0 m/s</span></span>
+            <span>نمو الطبقة المتاخمة δ(x) ∝ √x</span>
+          </div>
+          <input id="slUinf" type="range" min="1" max="10" value="5" class="w-full accent-sky-600">
+        `;
+        let t = 0;
+        function drawBL() {
+          const u = parseFloat(document.getElementById('slUinf').value);
+          document.getElementById('lblUinf').textContent = `${u.toFixed(1)} m/s`;
+          t += u * 0.7;
+
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          // Plate
+          ctx.fillStyle = '#64748b';
+          ctx.fillRect(40, 215, 560, 14);
+
+          // Boundary layer curve
+          const scale = 1.6 / Math.sqrt(u);
+          ctx.strokeStyle = '#f43f5e';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(40, 215);
+          for (let dx = 0; dx <= 550; dx += 5) {
+            const delta = Math.sqrt(dx) * 4.5 * scale;
+            ctx.lineTo(40 + dx, 215 - delta);
+          }
+          ctx.stroke();
+
+          // Stream particles
+          for (let row = 0; row < 5; row++) {
+            const y = 50 + row * 38;
+            const px = 40 + ((t + row * 40) % 550);
+            ctx.fillStyle = '#38bdf8';
+            ctx.beginPath(); ctx.arc(px, y, 3.5, 0, Math.PI * 2); ctx.fill();
+          }
+
+          ctx.fillStyle = '#fff';
+          ctx.font = 'bold 12px Inter';
+          ctx.fillText('Prandtl Boundary Layer Edge δ(x)', 360, 75);
+          activeAnimFrame = requestAnimationFrame(drawBL);
+        }
+        drawBL();
+      }
+    }
+
+    // =========================================================================
+    // COMPREHENSIVE QUIZ BANK (ACROSS ALL 11 MODULES)
+    // =========================================================================
+    const QUIZ_BANK = [
+      {
+        mod: 1,
+        qAr: "ما هي الصيغة البُعدية للضغط (Pressure) في نظام الأبعاد الأساسية [M, L, T]؟",
+        qEn: "What is the dimensional formula for Pressure in [M, L, T]?",
+        options: ["[M L⁻¹ T⁻²]", "[M L T⁻²]", "[M L² T⁻²]", "[M L⁻³]"],
+        correct: 0,
+        explain: "الضغط = القوة / المساحة = [M L T⁻²] / [L²] = [M L⁻¹ T⁻²]."
+      },
+      {
+        mod: 2,
+        qAr: "أي من العبارات التالية تصف بدقة تأثير زيادة درجة الحرارة على لزوجة السوائل والغازات؟",
+        qEn: "How does increasing temperature affect the viscosity of liquids and gases?",
+        options: ["تقل لزوجة السوائل وتزداد لزوجة الغازات", "تزداد لزوجة السوائل وتقل لزوجة الغازات", "تقل لزوجة كليهما", "تزداد لزوجة كليهما"],
+        correct: 0,
+        explain: "في السوائل تضعف قوى التماسك الجزيئي بالحرارة فتقل اللزوجة، أما في الغازات فتزداد التصادمات الجزيئية فتزداد اللزوجة."
+      },
+      {
+        mod: 3,
+        qAr: "إذا كان الضغط الجوي المحلي $100\\text{ kPa}$ والضغط المقاس داخل إطار سيارة هو $220\\text{ kPa}$، فكم يبلغ الضغط المطلق ($P_{\\text{abs}}$)؟",
+        qEn: "If local atmospheric pressure is $100\\text{ kPa}$ and tire gauge pressure is $220\\text{ kPa}$, find absolute pressure.",
+        options: ["320 kPa", "120 kPa", "220 kPa", "100 kPa"],
+        correct: 0,
+        explain: "$P_{\\text{abs}} = P_{\\text{atm}} + P_{\\text{gauge}} = 100 + 220 = 320\\text{ kPa}$."
+      },
+      {
+        mod: 4,
+        qAr: "وفق معادلة برنولي في أنبوب أفقي مثالي، عندما يتضيق قطر الأنبوب وتزداد سرعة المائع فإن الضغط الاستاتيكي:",
+        qEn: "According to Bernoulli's equation in a horizontal pipe, when flow accelerates through a constriction, static pressure:",
+        options: ["ينخفض (Decreases)", "يرتفع (Increases)", "يبقى ثابتاً", "يصبح صفراً دائماً"],
+        correct: 0,
+        explain: "لأن مجموع طاقة الضغط والطاقة الحركية ثابت، فإن زيادة السرعة تحول جزءاً من طاقة الضغط إلى طاقة حركية فينخفض الضغط."
+      },
+      {
+        mod: 5,
+        qAr: "يُصنف الجريان داخل أنبوب دائري بأنه جريان طباقي (Laminar Flow) عندما يكون رقم رينولدز:",
+        qEn: "Flow inside a circular pipe is classified as Laminar when Reynolds number is:",
+        options: ["أقل من 2100 (Re < 2100)", "أكبر من 4000", "بين 2100 و 4000", "أكبر من 100,000"],
+        correct: 0,
+        explain: "القيمة الحرجة الدنيا لرقم رينولدز في الأنابيب هي 2100؛ تحتها تسود قوى اللزوجة ويكون الجريان طباقياً."
+      },
+      {
+        mod: 6,
+        qAr: "عندما يتحرك غاز بسرعة تفوق سرعة الصوت ($Ma > 1$) في منفث دي لافال، كيف يتسارع الغاز أكثر؟",
+        qEn: "When a gas moves at supersonic speed ($Ma > 1$) in a de Laval nozzle, how does it accelerate further?",
+        options: ["بتوسيع مساحة المقطع (Diverging section)", "بتضييق مساحة المقطع (Converging section)", "بثبات المقطع", "بإغلاق المنفث"],
+        correct: 0,
+        explain: "في الجريان فوق الصوتي ($Ma > 1$) تنقلب العلاقة الفيزيائية ويتطلب تسارع الغاز توسع المقطع."
+      },
+      {
+        mod: 7,
+        qAr: "أي من أجهزة قياس الجريان التالية يمتاز بأقل فقد دائم في الضغط وأعلى معامل تصريف ($C_d \\approx 0.98$)؟",
+        qEn: "Which flow meter has the lowest permanent pressure loss and highest discharge coefficient ($C_d \\approx 0.98$)?",
+        options: ["مقياس فنتشوري (Venturi Meter)", "المقياس الفوهي (Orifice Meter)", "الهدار المثلثي", "أنبوب التضيق المفاجئ"],
+        correct: 0,
+        explain: "مخروط التباعد التدريجي في مقياس فنتشوري يستعيد معظم طاقة الضغط دون دوامات."
+      },
+      {
+        mod: 8,
+        qAr: "لزيادة عمود الرفع (Head) لمضختي طرد مركزي متماثلتين عند نفس معدل التدفق، كيف يتم ربطهما؟",
+        qEn: "To double the pump head at the same flow rate using two identical centrifugal pumps, how should they be connected?",
+        options: ["على التوالي (In Series)", "على التوازي (In Parallel)", "بشكل منفصل", "عكس اتجاه الدوران"],
+        correct: 0,
+        explain: "الربط على التوالي يجمع أعمدة الرفع ($H_1 + H_2$)، بينما الربط على التوازي يجمع معدلات التدفق ($Q_1 + Q_2$)."
+      },
+      {
+        mod: 9,
+        qAr: "في معادلة كوزني-كارمان للجريان عبر الأوساط المسامية، يُعبّر الرمز $\\varepsilon$ عن:",
+        qEn: "In the Kozeny-Carman equation for porous media, the symbol $\\varepsilon$ represents:",
+        options: ["المسامية (Porosity - نسبة حجم الفراغات)", "لزوجة المائع", "قطر الأنبوب", "كثافة الحبيبات"],
+        correct: 0,
+        explain: "المسامية $\\varepsilon$ هي نسبة حجم الفراغات إلى الحجم الكلي للطبقة المسامية."
+      },
+      {
+        mod: 10,
+        qAr: "وفق قانون ستوكس للترسيب البطيء، تتناسب سرعة السقوط النهائية ($u_t$) للدقيقة الكروية مع قطرها ($d_p$) وفق العلاقة:",
+        qEn: "According to Stokes' law, terminal settling velocity ($u_t$) is proportional to particle diameter ($d_p$) as:",
+        options: ["تتناسب طردياً مع مربع القطر (d_p²)", "تتناسب طردياً مع القطر (d_p)", "تتناسب عكسياً مع القطر", "لا تعتمد على القطر"],
+        correct: 0,
+        explain: "من معادلة ستوكس $u_t = g d_p^2 (\\rho_p - \\rho_f) / (18\\mu)$، تتناسب السرعة مع مربع القطر."
+      },
+      {
+        mod: 11,
+        qAr: "عند الجدار الصلب الثابت ($y = 0$) في الطبقة المتاخمة لمائع لزج، تساوي سرعة المائع صفراً ويُسمى هذا بـ:",
+        qEn: "At a stationary solid wall ($y = 0$) in a viscous boundary layer, fluid velocity is zero due to the:",
+        options: ["شرط عدم الانزلاق (No-Slip Condition)", "قانون بويل", "ظاهرة التكهف", "مبدأ أرخميدس"],
+        correct: 0,
+        explain: "شرط عدم الانزلاق (No-Slip Condition) ينص على التزام المائع اللزج بسرعة الجدار الملامس له."
+      }
+    ];
+
+    function populateQuizFilter() {
+      const sel = document.getElementById('quizModuleFilter');
+      MODULES.forEach(m => {
+        const opt = document.createElement('option');
+        opt.value = m.id;
+        opt.textContent = `${m.titleAr} (${m.titleEn})`;
+        sel.appendChild(opt);
+      });
+    }
+
+    function renderQuizQuestions() {
+      const filter = document.getElementById('quizModuleFilter').value;
+      const list = document.getElementById('quizQuestionsList');
+      document.getElementById('quizResultBanner').classList.add('hidden');
+
+      const filtered = filter === 'all' ? QUIZ_BANK : QUIZ_BANK.filter(q => q.mod === parseInt(filter));
+      list.innerHTML = filtered.map((q, idx) => `
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200" id="qCard_${idx}">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800">الفصل ${q.mod}</span>
+            <span class="text-xs text-slate-400 font-mono">Q${idx + 1}</span>
+          </div>
+          <p class="font-bold text-slate-900 text-sm">${q.qAr}</p>
+          <p class="en-text text-xs text-slate-500 mt-1 mb-3">${q.qEn}</p>
+          <div class="grid sm:grid-cols-2 gap-2">
+            ${q.options.map((opt, oIdx) => `
+              <label class="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 hover:border-sky-400 cursor-pointer text-xs md:text-sm font-semibold">
+                <input type="radio" name="quiz_q_${idx}" value="${oIdx}" class="accent-sky-600">
+                <span>${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div id="qExplain_${idx}" class="hidden mt-3 p-3 rounded-lg text-xs font-semibold"></div>
+        </div>
+      `).join('');
+
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        window.MathJax.typesetPromise([list]);
+      }
+    }
+
+    function gradeQuiz() {
+      const filter = document.getElementById('quizModuleFilter').value;
+      const filtered = filter === 'all' ? QUIZ_BANK : QUIZ_BANK.filter(q => q.mod === parseInt(filter));
+      let score = 0;
+
+      filtered.forEach((q, idx) => {
+        const chosen = document.querySelector(`input[name="quiz_q_${idx}"]:checked`);
+        const expBox = document.getElementById(`qExplain_${idx}`);
+        expBox.classList.remove('hidden');
+
+        if (chosen && parseInt(chosen.value) === q.correct) {
+          score++;
+          expBox.className = 'mt-3 p-3 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-200';
+          expBox.innerHTML = `✅ إجابة صحيحة! — ${q.explain}`;
+        } else {
+          expBox.className = 'mt-3 p-3 rounded-lg text-xs font-semibold bg-rose-50 text-rose-900 border border-rose-200';
+          expBox.innerHTML = `❌ الإجابة الصحيحة هي: <strong>${q.options[q.correct]}</strong> — ${q.explain}`;
+        }
+      });
+
+      const pct = Math.round((score / filtered.length) * 100);
+      const banner = document.getElementById('quizResultBanner');
+      banner.classList.remove('hidden');
+      banner.textContent = `نتيجتك: ${score} من ${filtered.length} (${pct}%)`;
+      banner.className = pct >= 70
+        ? 'px-4 py-2.5 rounded-xl font-bold text-sm bg-emerald-100 text-emerald-900 border border-emerald-300'
+        : 'px-4 py-2.5 rounded-xl font-bold text-sm bg-amber-100 text-amber-900 border border-amber-300';
+
+      if (bestQuizScore === null || pct > parseInt(bestQuizScore)) {
+        bestQuizScore = pct;
+        localStorage.setItem('fm_best_score', pct);
+        updateProgressUI();
+      }
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        window.MathJax.typesetPromise([document.getElementById('quizQuestionsList')]);
+      }
+    }
+  </script>
+</body>
+</html>

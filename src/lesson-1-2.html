@@ -1,0 +1,215 @@
+<p class="eyebrow">Module 1 · Lesson 2</p>
+<h1>Empirical equations and dimensional homogeneity</h1>
+<p class="h1-ar">المعادلات التجريبية والتجانس البُعدي</p>
+<p class="source">Source: M. Taki Al-Kamil, <em>Fluid Mechanics – Arabic–English Bilingual Text</em>, 3rd ed. (2021), Chapter 1, §1.3 Empirical Equations, book pp. 6–7. The weir in the figure is treated fully in Chapter 7 (Fig. 7.12, weir types).</p>
+
+<div class="goals">
+  <div>
+    <h3>Learning goals</h3>
+    <ul>
+      <li>Tell a <b>rational</b> equation from an <b>empirical</b> one.</li>
+      <li>Check whether an equation is <b>dimensionally homogeneous</b>.</li>
+      <li>Find the hidden units of the constant in an empirical equation, and use it only in those units.</li>
+      <li>Show that the Reynolds number has no dimensions.</li>
+    </ul>
+    <div class="ar-block" style="margin-top:10px">
+      <ul>
+        <li>التمييز بين المعادلة <b>العقلية</b> والمعادلة <b>التجريبية</b>.</li>
+        <li>فحص <b>التجانس البُعدي</b> لأي معادلة.</li>
+        <li>إيجاد الوحدات المخفية في ثابت المعادلة التجريبية واستعمالها بهذه الوحدات فقط.</li>
+        <li>إثبات أن رقم رينولدز عديم الأبعاد.</li>
+      </ul>
+    </div>
+  </div>
+  <div>
+    <h3>Prerequisites</h3>
+    <ul>
+      <li>Lesson 1.1: dimensions M, L, T and how to find them.</li>
+      <li>Powers with fractions: H<sup>2.5</sup> = H² · √H.</li>
+    </ul>
+    <div class="ar-block" style="margin-top:10px">
+      <ul>
+        <li>الدرس 1.1: الأبعاد <span class="ltr">M, L, T</span> وطريقة استخراجها.</li>
+        <li>الأُسس الكسرية: <span class="ltr">H<sup>2.5</sup> = H² · √H</span>.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<h2>1. Rational equations <span class="ar">المعادلات العقلية</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>يسمّي الكتاب المعادلات المبنية على قوانين فيزيائية <b>المعادلات العقلية</b>. في هذه المعادلات تكون أبعاد كل الحدود متساوية. كل حدّ قد يكون كمية واحدة أو مجموعة كميات، لكن أبعاده تطابق أبعاد الحدود الأخرى.</p>
+    <p>المثال الذي يذكره الكتاب هو معادلة برنولي (سنشرحها بالتفصيل في الفصل الرابع). الحد الأول <span class="ltr">z</span> ارتفاع، أي بُعده طول <span class="ltr">L</span>، وعند التعويض نجد أن الحدّين الآخرين أبعادهما <span class="ltr">L</span> أيضاً. لذلك يمكن استعمالها في كل المسائل دون تحفّظ.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>The book calls equations built on physical laws <b>rational equations</b>. Every term in them has the same dimensions. A term can be one quantity or a group of quantities, but its dimensions match those of the other terms.</p>
+    <p>The book's example is the Bernoulli equation (Module 4 explains it). The first term z is a height, so its dimension is L. Substituting dimensions shows the other two terms are also L. That is why it can be used in any problem without special care.</p>
+  </div>
+</div>
+<div class="eq">z + P/(ρg) + u²/(2g) = c &nbsp;&nbsp;&nbsp; (book eq. 1.1)<br>
+[z] = L<br>
+[P/(ρg)] = (M L<sup>−1</sup> T<sup>−2</sup>) / (M L<sup>−3</sup> · L T<sup>−2</sup>) = (M L<sup>−1</sup> T<sup>−2</sup>) / (M L<sup>−2</sup> T<sup>−2</sup>) = L<br>
+[u²/(2g)] = (L T<sup>−1</sup>)² / (L T<sup>−2</sup>) = L<sup>2</sup> T<sup>−2</sup> / (L T<sup>−2</sup>) = L &nbsp;&nbsp;(the number 2 has no dimensions)<br>
+every term is a length ✓, so c is a length too</div>
+
+<h2>2. Dimensional homogeneity <span class="ar">التجانس البُعدي</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>تكون المعادلة <b>متجانسة بُعدياً</b> إذا كانت لكل حدودها المجموعة أو المطروحة أو المتساوية الأبعاد نفسها. القاعدة بسيطة: لا يمكنك جمع تفاح وبرتقال. لا يمكن جمع طول مع زمن، ولا مساواة ضغط بسرعة.</p>
+    <p>ونتيجة مهمة: المعادلة المتجانسة تعطي جواباً صحيحاً في <b>أي</b> نظام وحدات، بشرط أن تستعمل نظاماً واحداً متسقاً لكل الكميات.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>An equation is <b>dimensionally homogeneous</b> when all the terms that are added, subtracted or set equal have the same dimensions. You cannot add a length to a time, or set a pressure equal to a velocity.</p>
+    <p>An important result: a homogeneous equation gives the right answer in <b>any</b> unit system, as long as you use one consistent system for every quantity.</p>
+  </div>
+</div>
+<div class="note"><strong>Quick test · فحص سريع:</strong> s = u·t + ½·a·t² → [s] = L, [u·t] = L T<sup>−1</sup>·T = L, [a·t²] = L T<sup>−2</sup>·T² = L ✓ homogeneous. <span class="ar-inline">كل الحدود أطوال، إذن المعادلة متجانسة.</span></div>
+
+<h2>3. Empirical equations <span class="ar">المعادلات التجريبية</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>المعادلات المستنتجة من نتائج التجارب المختبرية تسمى <b>المعادلات التجريبية</b>. لا تستند إلى أسس فيزيائية، لذلك تُستعمل <b>بحذر</b> وضمن حدود الظروف التي أُجريت فيها التجارب. وأحياناً لا تكون حدودها متجانسة بُعدياً.</p>
+    <p>ومع ذلك فهي مهمة جداً في ميكانيك الموائع، لأن المعادلات العقلية لا تكفي لحل كل المسائل.</p>
+    <p>مثال من المختبر (الشكل أدناه): هدّار ذو فتحة على شكل <span class="ltr">V</span> بزاوية <span class="ltr">90°</span>. نقيس ارتفاع الماء <span class="ltr">H</span> فوق رأس الفتحة، ثم نحسب التصريف من القاعدة التجريبية <span class="ltr">Q = 1.38 H<sup>2.5</sup></span>. الثابت <span class="ltr">1.38</span> ليس رقماً مجرّداً، بل يحمل وحدات مخفية، لذلك تعمل القاعدة فقط إذا كانت <span class="ltr">H</span> بالمتر و<span class="ltr">Q</span> بـ <span class="ltr">m³/s</span>.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>Equations obtained from laboratory results are called <b>empirical equations</b>. They are not built on physical principles, so they must be used <b>with care</b> and only within the conditions of the experiments. Sometimes their terms are not dimensionally homogeneous.</p>
+    <p>Even so, they are very important in fluid mechanics, because rational equations alone cannot solve every problem.</p>
+    <p>A lab example (3D model below): a 90° V-notch weir. You measure the water height H above the bottom of the notch and get the flow from the empirical rule Q = 1.38 H<sup>2.5</sup>. The constant 1.38 is not a pure number: it carries hidden units, so the rule only works with H in metres and Q in m³/s.</p>
+  </div>
+</div>
+<div class="eq">Find the units of the constant K in Q = K·H<sup>2.5</sup>:<br>
+[Q] = L<sup>3</sup> T<sup>−1</sup>, &nbsp; [H<sup>2.5</sup>] = L<sup>2.5</sup><br>
+[K] = [Q] / [H<sup>2.5</sup>] = L<sup>3</sup> T<sup>−1</sup> / L<sup>2.5</sup> = L<sup>0.5</sup> T<sup>−1</sup> &nbsp;→ K = 1.38 m<sup>0.5</sup>/s<br><br>
+The rational weir formula hides the same thing inside √(2g):<br>
+Q = (8/15) · C<sub>d</sub> · √(2g) · tan(θ/2) · H<sup>2.5</sup><br>
+with θ = 90°, C<sub>d</sub> ≈ 0.585 (a typical lab value): (8/15)(0.585)(4.429 m<sup>0.5</sup>/s)(1) = 1.38 m<sup>0.5</sup>/s<br>
+[√g] = (L T<sup>−2</sup>)<sup>0.5</sup> = L<sup>0.5</sup> T<sup>−1</sup> ✓ the rational form is homogeneous</div>
+
+<!--MACHINE:weirk-->
+<div class="pair">
+  <div class="ar-block"><span class="tag">جرّب بنفسك</span>
+    <ol>
+      <li>عند <span class="ltr">24.7 L/s</span> يقرأ مقياس النقطة <span class="ltr">H = 0.200 m</span>. احسب <span class="ltr">1.38 × 0.2<sup>2.5</sup></span> بنفسك وقارن.</li>
+      <li>اضغط <b>Type H in cm</b>: نُدخل <span class="ltr">H = 20</span> بدل <span class="ltr">0.20</span>. بكم مرة يكبر الجواب؟ ولماذا يحدث هذا مع ثابت له وحدات خفية؟</li>
+      <li>اختر اللوح المستطيل: هنا تُستخدم المعادلة النظرية كاملة، وكل ثابت فيها له وحدات ظاهرة.</li>
+    </ol>
+  </div>
+  <div class="en-block"><span class="tag">Try it</span>
+    <ol>
+      <li>At 24.7 L/s the point gauge reads H = 0.200 m. Work out 1.38 × 0.2<sup>2.5</sup> yourself and compare.</li>
+      <li>Press <b>Type H in cm</b>: H is entered as 20 instead of 0.20. How many times bigger is the answer? Why does this happen with a constant that carries hidden units?</li>
+      <li>Choose the rectangular plate: now the full rational equation is used, and every constant in it shows its units.</li>
+    </ol>
+    <p class="text-sm" style="opacity:.75">C<sub>d</sub> = 0.585 as in this lesson; the flume size and the 300 mm crest height are assumed. The water sheet is drawn as a simple projectile; the streaks move at 1/2 of the real speed.</p>
+  </div>
+</div>
+
+<h2>4. Dimensionless groups <span class="ar">المجموعات عديمة الأبعاد</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>بعض المعادلات تتكوّن من حدود أو مجموعات <b>غير بُعدية</b>، أي أن المجموعة لا تملك أبعاداً. أشهرها <b>رقم رينولدز</b>. عند تعويض أبعاد الكثافة <span class="ltr">ρ</span> وقطر الأنبوب <span class="ltr">d</span> وسرعة الجريان <span class="ltr">u</span> مقسومة على اللزوجة <span class="ltr">μ</span>، تُختزل الأبعاد في البسط والمقام.</p>
+    <p>قيمة رقم رينولدز تحدد نمط جريان المائع في الأنبوب (سندرسه في الفصل الخامس). وبما أنه عديم الأبعاد، فقيمته <b>واحدة</b> في كل أنظمة الوحدات.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>Some equations are made of terms or groups with <b>no dimensions</b>. The best known is the <b>Reynolds number</b>. When you substitute the dimensions of density ρ, pipe diameter d and velocity u, divided by viscosity μ, they cancel top and bottom.</p>
+    <p>The value of the Reynolds number decides the type of flow in a pipe (Module 5). Because it has no dimensions, its value is the <b>same</b> in every unit system.</p>
+  </div>
+</div>
+<div class="eq">Re = ρ · d · u / μ &nbsp;&nbsp;&nbsp; with [μ] = M L<sup>−1</sup> T<sup>−1</sup> (book Table 1.2)<br>
+[Re] = (M L<sup>−3</sup>)(L)(L T<sup>−1</sup>) / (M L<sup>−1</sup> T<sup>−1</sup>) = M L<sup>−1</sup> T<sup>−1</sup> / M L<sup>−1</sup> T<sup>−1</sup> = 1 ✓ dimensionless</div>
+
+<h2>5. Vocabulary <span class="ar">المصطلحات</span></h2>
+<div class="scroll">
+<table>
+  <thead><tr><th>English</th><th class="ar">العربية</th><th>Simple meaning</th></tr></thead>
+  <tbody>
+    <tr><td>Rational equation</td><td class="ar">معادلة عقلية</td><td>Derived from physical laws; every term has the same dimensions.</td></tr>
+    <tr><td>Empirical equation</td><td class="ar">معادلة تجريبية</td><td>Fitted to lab data; valid only in its units and test range.</td></tr>
+    <tr><td>Dimensionally homogeneous</td><td class="ar">متجانسة بُعدياً</td><td>All added or equated terms have equal dimensions.</td></tr>
+    <tr><td>Term</td><td class="ar">حدّ</td><td>One part of an equation separated by + , − or =.</td></tr>
+    <tr><td>Constant</td><td class="ar">ثابت</td><td>A fixed number; in an empirical equation it may carry units.</td></tr>
+    <tr><td>Dimensionless group</td><td class="ar">مجموعة عديمة الأبعاد</td><td>A combination of quantities whose dimensions cancel, e.g. Re.</td></tr>
+    <tr><td>Reynolds number</td><td class="ar">رقم رينولدز</td><td>Re = ρdu/μ; tells laminar from turbulent pipe flow.</td></tr>
+    <tr><td>Weir</td><td class="ar">هدّار</td><td>A plate or wall that water flows over, used to measure flow.</td></tr>
+    <tr><td>Head (H)</td><td class="ar">عمود الماء / الارتفاع</td><td>Height of the water surface above the weir's crest or notch.</td></tr>
+    <tr><td>Discharge (Q)</td><td class="ar">التصريف</td><td>Volume flow rate, m³/s.</td></tr>
+    <tr><td>Discharge coefficient (C<sub>d</sub>)</td><td class="ar">معامل التصريف</td><td>Measured correction factor, actual ÷ ideal flow.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>6. Worked example <span class="ar">مثال محلول</span></h2>
+<div class="q problem">
+  <p><b>Problem.</b> The hook gauge on the weir reads <b>H = 12 cm</b>. (a) Find Q with Q = 1.38 H<sup>2.5</sup>. (b) What goes wrong if you put H = 12 into the formula? (c) Rewrite the constant for the fps system (H in ft, Q in ft³/s) and check it gives the same flow. (d) Water (ρ = 1000 kg/m³, μ = 0.001 Pa·s) leaves the tank in a 5 cm pipe at 2 m/s. Find Re in SI and again in cgs.</p>
+  <p class="ar-block small"><b>المسألة.</b> يقرأ مقياس الخطّاف <span class="ltr">H = 12 cm</span>. (أ) احسب <span class="ltr">Q</span> من <span class="ltr">Q = 1.38 H<sup>2.5</sup></span>. (ب) ما الخطأ إذا عوّضت <span class="ltr">H = 12</span>؟ (ج) اكتب الثابت بنظام <span class="ltr">fps</span> وتأكد أنه يعطي التصريف نفسه. (د) ماء يخرج في أنبوب قطره <span class="ltr">5 cm</span> بسرعة <span class="ltr">2 m/s</span>: احسب <span class="ltr">Re</span> بنظام SI ثم بنظام cgs.</p>
+</div>
+
+<div class="step"><div class="n">1</div><div class="body">
+  <b>(a) Use the units the constant was made for.</b> <span class="ar-inline">استعمل الوحدات التي صُمّم لها الثابت.</span>
+  <div class="eq">H = 12 cm = 0.12 m<br>
+  H<sup>2.5</sup> = H² · √H = 0.0144 × 0.34641 = 4.988 × 10<sup>−3</sup> m<sup>2.5</sup><br>
+  Q = 1.38 m<sup>0.5</sup>/s × 4.988 × 10<sup>−3</sup> m<sup>2.5</sup> = 6.88 × 10<sup>−3</sup> m³/s = 6.88 L/s</div>
+</div></div>
+
+<div class="step"><div class="n">2</div><div class="body">
+  <b>(b) The unit trap.</b> <span class="ar-inline">فخّ الوحدات.</span>
+  <div class="eq">Q = 1.38 × 12<sup>2.5</sup> = 1.38 × 498.8 = 688 "m³/s" ✗<br>
+  ratio = 688 / 0.00688 = 10<sup>5</sup> = 100<sup>2.5</sup> (the cm→m factor, raised to the power 2.5)</div>
+  <div class="note"><strong>Watch out · انتبه:</strong> an empirical constant only works in its own units. A homogeneous equation would have warned you, because the units would not cancel. <span class="ar-inline">الثابت التجريبي يعمل بوحداته فقط.</span></div>
+</div></div>
+
+<div class="step"><div class="n">3</div><div class="body">
+  <b>(c) Carry the hidden units over to fps.</b> <span class="ar-inline">انقل الوحدات المخفية إلى نظام fps.</span>
+  <div class="eq">K = 1.38 m<sup>0.5</sup>/s × (1 ft / 0.3048 m)<sup>0.5</sup> = 1.38 / 0.5521 = 2.50 ft<sup>0.5</sup>/s<br>
+  H = 0.12 m / 0.3048 = 0.3937 ft → H<sup>2.5</sup> = 0.15500 × 0.62746 = 0.09726 ft<sup>2.5</sup><br>
+  Q = 2.50 × 0.09726 = 0.2431 ft³/s × 0.028317 m³/ft³ = 6.88 × 10<sup>−3</sup> m³/s ✓ same flow</div>
+</div></div>
+
+<div class="step"><div class="n">4</div><div class="body">
+  <b>(d) A dimensionless number does not care about units.</b> <span class="ar-inline">الرقم عديم الأبعاد لا يتأثر بالوحدات.</span>
+  <div class="eq">SI: &nbsp;Re = (1000 kg/m³)(0.05 m)(2 m/s) / (0.001 kg/(m·s)) = 100 000<br>
+  cgs: Re = (1 g/cm³)(5 cm)(200 cm/s) / (0.01 g/(cm·s)) = 100 000 ✓<br>
+  (0.001 Pa·s = 0.01 poise = 0.01 g/(cm·s))</div>
+</div></div>
+
+<div class="pair">
+  <div class="ar-block"><span class="tag">الخلاصة</span><p>التصريف <span class="ltr">6.88 L/s</span> في كل الأنظمة، بشرط تحويل الثابت التجريبي معها. أما رقم رينولدز <span class="ltr">100 000</span> فلا يحتاج أي تحويل لأنه عديم الأبعاد.</p></div>
+  <div class="en-block"><span class="tag">Result</span><p>Q = 6.88 L/s in every system, as long as the empirical constant is converted with it. Re = 100 000 needs no conversion at all, because it has no dimensions.</p></div>
+</div>
+
+<h2>7. Practice <span class="ar">تمارين</span></h2>
+<p>Try each one on paper first. Solutions are added after you have sent your attempt to your tutor. <span class="ar-inline">حاول على الورق أولاً؛ تُضاف الحلول بعد أن ترسل محاولتك.</span></p>
+
+<div class="q"><span class="lvl">Q1 · easy · سهل</span>
+  <p>Which are dimensionally homogeneous? (a) P = ρ·g·h &nbsp; (b) u = s + t &nbsp; (c) F = m·u/t. Show the dimensions of each term.</p>
+  <p class="ar-block small">أيّ المعادلات متجانسة بُعدياً؟ (أ) <span class="ltr">P = ρ·g·h</span> (ب) <span class="ltr">u = s + t</span> (ج) <span class="ltr">F = m·u/t</span>. اكتب أبعاد كل حد.</p>
+  <textarea id="l12-a1" aria-label="Your answer to Q1" placeholder="Your answer · جوابك"></textarea>
+</div>
+
+<div class="q"><span class="lvl">Q2 · medium · متوسط</span>
+  <p>(Book problem 1.3) Show that Re = ρud/μ has no dimensions. Then find Re for oil with ρ = 900 kg/m³ and μ = 0.09 Pa·s flowing at 1.5 m/s in a 10 cm pipe.</p>
+  <p class="ar-block small">(مسألة الكتاب 1.3) أثبت أن <span class="ltr">Re = ρud/μ</span> عديم الأبعاد، ثم احسب <span class="ltr">Re</span> لزيت كثافته <span class="ltr">900 kg/m³</span> ولزوجته <span class="ltr">0.09 Pa·s</span> يجري بسرعة <span class="ltr">1.5 m/s</span> في أنبوب قطره <span class="ltr">10 cm</span>.</p>
+  <textarea id="l12-a2" aria-label="Your answer to Q2" placeholder="Your answer · جوابك"></textarea>
+</div>
+
+<div class="q"><span class="lvl">Q3 · medium · متوسط</span>
+  <p>A pipe-friction formula is written h<sub>f</sub> = 0.0826 · f · L · Q² / D⁵, with h<sub>f</sub>, L and D in m, Q in m³/s and f dimensionless. Find the units of 0.0826. Can you see which physical constant it hides? (Hint: compute 8/(π²g).)</p>
+  <p class="ar-block small">معادلة احتكاك: <span class="ltr">h<sub>f</sub> = 0.0826 · f · L · Q² / D⁵</span> حيث <span class="ltr">f</span> عديم الأبعاد. أوجد وحدات الثابت <span class="ltr">0.0826</span>. أي ثابت فيزيائي يختبئ فيه؟ (تلميح: احسب <span class="ltr">8/(π²g)</span>.)</p>
+  <textarea id="l12-a3" aria-label="Your answer to Q3" placeholder="Your answer · جوابك"></textarea>
+</div>
+
+<div class="q"><span class="lvl">Q4 · harder · أصعب</span>
+  <p>Rewrite the weir rule so that H is in <b>cm</b> and Q comes out in <b>L/s</b>: Q = K′·H<sup>2.5</sup>. Find K′, then check it with H = 12 cm.</p>
+  <p class="ar-block small">أعد كتابة قاعدة الهدّار بحيث تكون <span class="ltr">H</span> بالسنتيمتر و<span class="ltr">Q</span> باللتر في الثانية: <span class="ltr">Q = K′·H<sup>2.5</sup></span>. أوجد <span class="ltr">K′</span> وتحقق منه عند <span class="ltr">H = 12 cm</span>.</p>
+  <textarea id="l12-a4" aria-label="Your answer to Q4" placeholder="Your answer · جوابك"></textarea>
+</div>
+
+<h2>8. Understanding check <span class="ar">اختبر فهمك</span></h2>
+<ol>
+  <li>Why may an empirical equation only be used inside the range of its experiments? <span class="ar-inline">لماذا تُستعمل المعادلة التجريبية ضمن حدود تجاربها فقط؟</span></li>
+  <li>Bernoulli's equation works in SI and in fps without changing any number. Why? <span class="ar-inline">لماذا تعمل معادلة برنولي في SI و fps دون تغيير أي رقم؟</span></li>
+  <li>Review from Lesson 1.1: what are the dimensions of pressure? <span class="ar-inline">مراجعة: ما أبعاد الضغط؟</span></li>
+</ol>
+<p class="source" style="margin-top:20px">Next lesson: systems of units, cgs, SI, fps and the engineering system (§1.4). · الدرس التالي: أنظمة الوحدات.</p>

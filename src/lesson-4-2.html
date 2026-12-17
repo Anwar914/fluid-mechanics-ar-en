@@ -1,0 +1,81 @@
+<p class="eyebrow">Module 4 · Lesson 2</p>
+<h1>Gas processes</h1>
+<p class="h1-ar">عمليات تغير حالة الغاز</p>
+<p class="source">Source: Al-Kamil, <em>Fluid Mechanics</em>, 3rd ed., §4.4 Change of State Gas Processes: isothermal (p. 169), isobaric and isochoric (p. 170), adiabatic and isentropic (p. 171), polytropic (p. 172).</p>
+
+<div class="goals">
+  <div><h3>Learning goals</h3><ul>
+    <li>Recognise the six standard processes and their P–v relations.</li>
+    <li>Calculate the end state and the boundary work of each process.</li>
+    <li>See them all as special cases of Pvⁿ = constant.</li></ul>
+    <div class="ar-block" style="margin-top:10px"><ul><li>التعرف على العمليات الست وعلاقاتها.</li><li>حساب الحالة النهائية والشغل.</li><li>رؤيتها كحالات خاصة من <span class="ltr">Pvⁿ = ثابت</span>.</li></ul></div></div>
+  <div><h3>Prerequisites</h3><ul><li>Lesson 4.1 (ideal gas, first law, γ).</li></ul><div class="ar-block" style="margin-top:10px"><ul><li>الدرس 4.1.</li></ul></div></div>
+</div>
+
+<h2>1. One family: Pvⁿ = constant <span class="ar">عائلة واحدة</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p><b>الأيزوثيرمية</b>: درجة الحرارة ثابتة (<span class="ltr">n = 1</span>، <span class="ltr">Pv = ثابت</span>). <b>الأيزوبارية</b>: الضغط ثابت (<span class="ltr">n = 0</span>). <b>الأيزوكورية</b>: الحجم ثابت (<span class="ltr">n → ∞</span>) فلا شغل حدودي. <b>الأديباتية</b>: بلا تبادل حراري مع المحيط. إذا كانت أيضاً عكوسية فهي <b>أيسنتروبية</b> (أنتروبي ثابت) و<span class="ltr">n = γ</span>. <b>البوليتروبية</b>: الحالة العامة بأي <span class="ltr">n</span>، تصف الضواغط والمحركات الحقيقية.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p><b>Isothermal</b>: constant temperature (n = 1, Pv = const). <b>Isobaric</b>: constant pressure (n = 0). <b>Isochoric</b>: constant volume (n → ∞), so no boundary work. <b>Adiabatic</b>: no heat exchanged with the surroundings; if it is also reversible it is <b>isentropic</b> (constant entropy) and n = γ. <b>Polytropic</b>: the general case with any n, describing real compressors and engines.</p>
+  </div>
+</div>
+<div class="scroll"><table>
+  <thead><tr><th>Process</th><th class="ar">العملية</th><th>n</th><th>Relation</th><th>Work W = ∫P dv (per kg)</th></tr></thead>
+  <tbody>
+    <tr><td>Isobaric</td><td class="ar">ثابت الضغط</td><td class="num">0</td><td>v/T = const</td><td>P(v₂ − v₁)</td></tr>
+    <tr><td>Isothermal</td><td class="ar">ثابت الحرارة</td><td class="num">1</td><td>Pv = const</td><td>RT ln(v₂/v₁) = RT ln(P₁/P₂)</td></tr>
+    <tr><td>Isentropic</td><td class="ar">ثابت الأنتروبي</td><td class="num">γ</td><td>Pv<sup>γ</sup> = const, T₂/T₁ = (P₂/P₁)<sup>(γ−1)/γ</sup></td><td>(P₁v₁ − P₂v₂)/(γ − 1)</td></tr>
+    <tr><td>Polytropic</td><td class="ar">بوليتروبية</td><td class="num">n</td><td>Pvⁿ = const</td><td>(P₁v₁ − P₂v₂)/(n − 1)</td></tr>
+    <tr><td>Isochoric</td><td class="ar">ثابت الحجم</td><td class="num">∞</td><td>P/T = const</td><td>0</td></tr>
+  </tbody></table></div>
+
+<div class="calc" data-spec='{"title":"Compress air with Pvⁿ = const","titleAr":"ضغط الهواء بعملية بوليتروبية","inputs":[{"k":"P1","label":"P₁","unit":"kPa abs","v":100,"min":50,"max":500,"step":1,"d":0},{"k":"T1","label":"T₁","unit":"°C","v":20,"min":-20,"max":200,"step":1,"d":0},{"k":"r","label":"pressure ratio P₂/P₁","unit":"","v":5,"min":1.1,"max":20,"step":0.1,"d":1},{"k":"n","label":"exponent n","unit":"","v":1.4,"min":1.0,"max":1.6,"step":0.01,"d":2}],"out":[{"label":"T₂","unit":"°C","f":"(T1+273.15)*pow(r,(n-1)/n)-273.15","bar":600},{"label":"v₂/v₁","unit":"","f":"pow(r,-1/n)"},{"label":"work on gas","unit":"kJ/kg","f":"n==1?287*(T1+273.15)*log(r)/1000:287*(T1+273.15)*(pow(r,(n-1)/n)-1)/(n-1)/1000"},{"label":"process","unit":"","f":"n<1.02?\"≈ isothermal\":abs(n-1.4)<0.01?\"isentropic (air)\":\"polytropic\""}],"note":"n = 1 gives the least work and no temperature rise: that is why compressors are cooled between stages (Module 8)."}'></div>
+
+<!--MACHINE:piston-->
+<div class="pair">
+  <div class="ar-block"><span class="tag">جرّب بنفسك</span>
+    <ol>
+      <li>عند <span class="ltr">n = 1.4</span> و<span class="ltr">500 kPa</span>: <span class="ltr">T₂ = 191 °C</span> و<span class="ltr">w = 122.8 kJ/kg</span>، كما في المثال المحلول (ب).</li>
+      <li>اضبط <span class="ltr">n = 1.0</span>: هل تبقى الحرارة <span class="ltr">20 °C</span>؟ وكم يصبح الشغل؟</li>
+      <li>أي العمليتين تحتاج حجماً نهائياً أصغر؟ قارن موضع المكبس.</li>
+      <li>اضغط <b>Compress to 50 bar in one stage, no cooling</b>: لماذا تستعمل الضواغط عدة مراحل؟</li>
+    </ol>
+  </div>
+  <div class="en-block"><span class="tag">Try it</span>
+    <ol>
+      <li>At n = 1.4 and 500 kPa: T₂ = 191 °C and w = 122.8 kJ/kg, as in worked example (b).</li>
+      <li>Set n = 1.0: does the temperature stay at 20 °C? What is the work now?</li>
+      <li>Which process ends at the smaller volume? Compare the piston positions.</li>
+      <li>Press <b>Compress to 50 bar in one stage, no cooling</b>: why do compressors use several stages?</li>
+    </ol>
+    <p class="text-sm" style="opacity:.75">Assumed: cylinder size and the oil autoignition temperature (about 300 °C). The jacket flow is shown as setting n directly. The work shown is closed-system boundary work.</p>
+  </div>
+</div>
+
+<h2>2. Vocabulary <span class="ar">المصطلحات</span></h2>
+<div class="scroll"><table><thead><tr><th>English</th><th class="ar">العربية</th><th>Simple meaning</th></tr></thead><tbody>
+  <tr><td>Isothermal</td><td class="ar">أيزوثيرمي (ثابت الحرارة)</td><td>T constant.</td></tr>
+  <tr><td>Isobaric</td><td class="ar">أيزوباري (ثابت الضغط)</td><td>P constant.</td></tr>
+  <tr><td>Isochoric</td><td class="ar">أيزوكوري (ثابت الحجم)</td><td>v constant.</td></tr>
+  <tr><td>Adiabatic</td><td class="ar">أديباتي (كاظم للحرارة)</td><td>No heat transfer.</td></tr>
+  <tr><td>Isentropic</td><td class="ar">أيسنتروبي</td><td>Adiabatic and reversible; s constant.</td></tr>
+  <tr><td>Polytropic exponent n</td><td class="ar">الأُس البوليتروبي</td><td>The n in Pvⁿ = const.</td></tr>
+</tbody></table></div>
+
+<h2>3. Worked example <span class="ar">مثال محلول</span></h2>
+<div class="q problem"><p><b>Problem.</b> Air at 100 kPa and 20 °C is compressed to 500 kPa (a) isothermally, (b) isentropically. Find T₂ and the work per kg in each case.</p>
+<p class="ar-block small"><b>المسألة.</b> يُضغط الهواء من <span class="ltr">100</span> إلى <span class="ltr">500 kPa</span> أيزوثيرمياً ثم أيسنتروبياً: احسب الحرارة النهائية والشغل.</p></div>
+<div class="step"><div class="n">1</div><div class="body"><b>(a) Isothermal.</b><div class="eq">T₂ = 20 °C &nbsp;&nbsp; w = RT ln(P₂/P₁) = 287 × 293.15 × ln 5 = 135 400 J/kg = 135.4 kJ/kg</div></div></div>
+<div class="step"><div class="n">2</div><div class="body"><b>(b) Isentropic.</b><div class="eq">T₂ = 293.15 × 5<sup>0.4/1.4</sup> = 293.15 × 1.584 = 464.3 K = 191 °C<br>w = R(T₂ − T₁)/(γ − 1) = 287 × 171.2 / 0.4 = 122 800 J/kg = 122.8 kJ/kg</div></div></div>
+<div class="note"><strong>Careful · انتبه:</strong> these are closed-system boundary works ∫P dv. For a flowing gas through a compressor (shaft work ∫v dP), the isentropic value is γ times larger (172 kJ/kg here) while the isothermal value is the same; Module 8 uses the flow form. <span class="ar-inline">في الضواغط نستعمل شغل الجريان.</span></div>
+
+<h2>4. Practice <span class="ar">تمارين</span></h2>
+<div class="q"><span class="lvl">Q1 · easy · سهل</span><p>A rigid tank of air at 300 K and 200 kPa is heated to 450 K. Find the final pressure. Which process is this?</p><p class="ar-block small">خزان صلب يُسخَّن: احسب الضغط النهائي واذكر نوع العملية.</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q2 · medium · متوسط</span><p>Air expands isentropically from 800 kPa, 400 °C to 100 kPa. Find T₂.</p><p class="ar-block small">يتمدد الهواء أيسنتروبياً: احسب الحرارة النهائية.</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q3 · harder · أصعب</span><p>A polytropic compression with n = 1.25 goes from 1 bar, 300 K to 8 bar. Find T₂, the work per kg and, using the first law, the heat removed per kg.</p><p class="ar-block small">عملية بوليتروبية: احسب الحرارة النهائية والشغل والحرارة المطرودة.</p><textarea></textarea></div>
+
+<h2>5. Understanding check <span class="ar">اختبر فهمك</span></h2>
+<ol><li>Is every adiabatic process isentropic? <span class="ar-inline">هل كل عملية أديباتية أيسنتروبية؟</span></li>
+<li>On a P–v diagram, which curve is steeper through the same point: isothermal or isentropic? <span class="ar-inline">أيهما أشد انحداراً: الأيزوثيرمي أم الأيسنتروبي؟</span></li></ol>

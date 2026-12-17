@@ -1,0 +1,95 @@
+<p class="eyebrow">Module 9 · Lesson 1</p>
+<h1>Darcy's law, porosity and specific surface</h1>
+<p class="h1-ar">قانون دارسي والمسامية والمساحة النوعية</p>
+<p class="source">Source: Al-Kamil, <em>Fluid Mechanics</em>, 3rd ed., §9.1 Introduction (p. 457), §9.2 Darcy's Law, §9.3 porosity and specific surface (pp. 457–460).</p>
+
+<div class="goals">
+  <div><h3>Learning goals</h3><ul>
+    <li>State Darcy's law for slow flow through a porous bed.</li>
+    <li>Define porosity, superficial and interstitial velocity.</li>
+    <li>Calculate the specific surface of particles and of the bed.</li></ul>
+    <div class="ar-block" style="margin-top:10px"><ul><li>نص قانون دارسي للجريان البطيء عبر الطبقات المسامية.</li><li>تعريف المسامية والسرعة السطحية والبينية.</li><li>حساب المساحة النوعية للدقائق والطبقة.</li></ul></div></div>
+  <div><h3>Prerequisites</h3><ul><li>Laminar flow and Hagen–Poiseuille (5.1, 5.4).</li></ul><div class="ar-block" style="margin-top:10px"><ul><li>الدرسان 5.1 و5.4.</li></ul></div></div>
+</div>
+
+<h2>1. Where porous flow matters <span class="ar">أين يهمنا الجريان المسامي</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>يجري المائع عبر <b>وسط مسامي</b> (طبقة من حبيبات أو ألياف) في المرشحات الرملية، وأعمدة الامتزاز والتقطير المحشوة، والمفاعلات ذات الحفاز، والمياه الجوفية ومكامن النفط. المائع يتعرج في قنوات صغيرة بين الحبيبات، فالمقاومة كبيرة.</p>
+    <p>لاحظ <b>دارسي</b> (1830) في تجاربه على المرشحات الرملية أن السرعة المتوسطة تتناسب طردياً مع هبوط الضغط لكل وحدة طول. هذا يشبه الجريان الطباقي في الأنابيب، لأن القنوات صغيرة جداً والسرعة بطيئة.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>Fluid flows through a <b>porous medium</b> (a bed of grains or fibres) in sand filters, packed absorption and distillation columns, catalyst reactors, groundwater and oil reservoirs. It winds through tiny channels between the grains, so the resistance is large.</p>
+    <p><b>Darcy</b> (1830), testing sand filters, found the mean velocity proportional to the pressure drop per unit length. It resembles laminar pipe flow, because the channels are tiny and the flow slow.</p>
+  </div>
+</div>
+<div class="eq">Darcy: u<sub>c</sub> = K · (−ΔP) / l &nbsp;&nbsp; (K = B/μ, with B the permeability of the bed, m²)</div>
+
+<h2>2. Porosity and velocity <span class="ar">المسامية والسرعة</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p><b>المسامية</b> <span class="ltr">e</span> نسبة حجم الفراغات إلى الحجم الكلي للطبقة (عادة <span class="ltr">0.35–0.5</span> للحبيبات المتقاربة). <b>السرعة السطحية</b> <span class="ltr">u<sub>c</sub> = Q/A</span> نحسبها على مساحة العمود الفارغ كله. لكن المائع يمر فقط في الفراغات، فسرعته الحقيقية بين الحبيبات (<b>السرعة البينية</b>) أكبر: <span class="ltr">u₁ = u<sub>c</sub>/e</span>.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p><b>Porosity</b> e is the fraction of the bed volume that is empty space (typically 0.35–0.5 for packed grains). The <b>superficial velocity</b> u<sub>c</sub> = Q/A is based on the whole empty column area. But fluid only passes through the voids, so its true speed between grains (<b>interstitial velocity</b>) is larger: u₁ = u<sub>c</sub>/e.</p>
+  </div>
+</div>
+
+<h2>3. Specific surface <span class="ar">المساحة النوعية</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>المقاومة تأتي من احتكاك المائع بسطوح الحبيبات، لذلك تهمنا <b>المساحة النوعية للدقيقة</b> <span class="ltr">S</span>: سطحها مقسوماً على حجمها. للكرة <span class="ltr">S = 6/d</span>. و<b>المساحة النوعية للطبقة</b> <span class="ltr">S<sub>B</sub> = S(1 − e)</span> لكل وحدة حجم من الطبقة. الحبيبات الأصغر لها مساحة نوعية أكبر بكثير، فمقاومتها أكبر.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>The resistance comes from friction on the grain surfaces, so what matters is the <b>specific surface of a particle</b> S: its surface over its volume. For a sphere S = 6/d. The <b>specific surface of the bed</b> is S<sub>B</sub> = S(1 − e) per unit bed volume. Smaller grains have far more specific surface, so far more resistance.</p>
+  </div>
+</div>
+<div class="eq">e = V<sub>voids</sub>/V<sub>bed</sub> &nbsp;&nbsp; u₁ = u<sub>c</sub>/e &nbsp;&nbsp; sphere: S = πd²/(πd³/6) = 6/d &nbsp;&nbsp; cube of side a: S = 6/a &nbsp;&nbsp; S<sub>B</sub> = S(1 − e)</div>
+
+<div class="calc" data-spec='{"title":"Bed of spheres: velocities and surface","titleAr":"طبقة من الكرات","inputs":[{"k":"Q","label":"flow Q","unit":"L/min","v":30,"min":0.1,"max":500,"step":0.1,"d":1},{"k":"D","label":"column D","unit":"cm","v":20,"min":2,"max":200,"step":1,"d":0},{"k":"e","label":"porosity e","unit":"","v":0.4,"min":0.25,"max":0.9,"step":0.01,"d":2},{"k":"d","label":"grain d","unit":"mm","v":2,"min":0.05,"max":20,"step":0.05,"d":2}],"out":[{"label":"superficial u_c","unit":"mm/s","f":"Q/60000/(PI*pow(D/100,2)/4)*1000"},{"label":"interstitial u₁","unit":"mm/s","f":"Q/60000/(PI*pow(D/100,2)/4)*1000/e"},{"label":"particle S = 6/d","unit":"m²/m³","f":"6/(d/1000)"},{"label":"bed S_B","unit":"m²/m³","f":"6/(d/1000)*(1-e)","bar":60000},{"label":"surface in 1 L of bed","unit":"m²","f":"6/(d/1000)*(1-e)/1000"}],"note":"Halve the grain size and the surface doubles: one litre of fine sand hides more surface area than a large room floor."}'></div>
+
+<!--MACHINE:bed-->
+<div class="pair">
+  <div class="ar-block"><span class="tag">جرّب بنفسك</span>
+    <ol>
+      <li>عند <span class="ltr">30 L/min</span>: <span class="ltr">u_c = 15.9 mm/s</span> و<span class="ltr">u₁ = 39.8 mm/s</span> و<span class="ltr">S_B = 1800 m²/m³</span>، كما في المثال المحلول.</li>
+      <li>غيّر المسامية <span class="ltr">e</span>: لماذا تتغير <span class="ltr">u₁</span> ولا تتغير <span class="ltr">u_c</span>؟</li>
+      <li>ضاعف التدفق. ماذا يحدث للسرعتين؟</li>
+      <li>اضغط <b>Crush the beads to 0.5 mm</b>: ماذا يحدث للمساحة النوعية ولهبوط الضغط؟</li>
+    </ol>
+  </div>
+  <div class="en-block"><span class="tag">Try it</span>
+    <ol>
+      <li>At 30 L/min: u_c = 15.9 mm/s, u₁ = 39.8 mm/s and S_B = 1800 m²/m³, as in the worked example.</li>
+      <li>Change the porosity e: why does u₁ change while u_c does not?</li>
+      <li>Double the flow. What happens to both velocities?</li>
+      <li>Press <b>Crush the beads to 0.5 mm</b>: what happens to the specific surface and the pressure drop?</li>
+    </ol>
+    <p class="text-sm" style="opacity:.75">Assumed: column, stand and a 0.5 m bed; beads drawn larger than real and packed at random. The pressure drop in the break uses Kozeny with K″ = 5 (lesson 9.2).</p>
+  </div>
+</div>
+
+<h2>4. Vocabulary <span class="ar">المصطلحات</span></h2>
+<div class="scroll"><table><thead><tr><th>English</th><th class="ar">العربية</th><th>Simple meaning</th></tr></thead><tbody>
+  <tr><td>Porous medium / packed bed</td><td class="ar">وسط مسامي / طبقة محشوة</td><td>Grains or fibres with voids.</td></tr>
+  <tr><td>Porosity (voidage) e</td><td class="ar">المسامية (نسبة الفراغ)</td><td>Void volume ÷ bed volume.</td></tr>
+  <tr><td>Superficial velocity</td><td class="ar">السرعة السطحية</td><td>Q ÷ empty column area.</td></tr>
+  <tr><td>Interstitial velocity</td><td class="ar">السرعة البينية</td><td>Real speed in the voids, u<sub>c</sub>/e.</td></tr>
+  <tr><td>Permeability</td><td class="ar">النفاذية</td><td>Ease of flow through the bed, m².</td></tr>
+  <tr><td>Specific surface</td><td class="ar">المساحة النوعية</td><td>Surface per volume, m²/m³.</td></tr>
+</tbody></table></div>
+
+<h2>5. Worked example <span class="ar">مثال محلول</span></h2>
+<div class="q problem"><p><b>Problem.</b> Water flows at 30 L/min down a 20 cm column of 2 mm glass spheres (e = 0.4). Find u<sub>c</sub>, u₁, S and S<sub>B</sub>.</p>
+<p class="ar-block small"><b>المسألة.</b> ماء بمعدل <span class="ltr">30 L/min</span> في عمود قطره <span class="ltr">20 cm</span> فيه كرات <span class="ltr">2 mm</span>: احسب السرعتين والمساحتين النوعيتين.</p></div>
+<div class="step"><div class="n">1</div><div class="body"><b>Velocities.</b><div class="eq">A = π(0.2)²/4 = 0.0314 m², &nbsp; Q = 5 × 10<sup>−4</sup> m³/s → u<sub>c</sub> = 0.0159 m/s = 15.9 mm/s, &nbsp; u₁ = 15.9/0.4 = 39.8 mm/s</div></div></div>
+<div class="step"><div class="n">2</div><div class="body"><b>Surfaces.</b><div class="eq">S = 6/0.002 = 3000 m²/m³ &nbsp;&nbsp; S<sub>B</sub> = 3000 × 0.6 = 1800 m²/m³</div></div></div>
+
+<h2>6. Practice <span class="ar">تمارين</span></h2>
+<div class="q"><span class="lvl">Q1 · easy · سهل</span><p>A 2 L bed holds 1.24 L of solid grains. Find e.</p><p class="ar-block small">طبقة حجمها <span class="ltr">2 L</span> فيها <span class="ltr">1.24 L</span> حبيبات: احسب المسامية.</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q2 · medium · متوسط</span><p>Find S for a cylinder of diameter d and length d. Compare with a sphere of the same diameter.</p><p class="ar-block small">احسب المساحة النوعية لأسطوانة قطرها يساوي طولها وقارنها بالكرة.</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q3 · harder · أصعب</span><p>Show that Darcy's law has the same form as Hagen–Poiseuille if the bed is pictured as many parallel tiny tubes.</p><p class="ar-block small">بيّن التشابه بين قانون دارسي ومعادلة هاغن–بوازوي.</p><textarea></textarea></div>
+
+<h2>7. Understanding check <span class="ar">اختبر فهمك</span></h2>
+<ol><li>Why is the interstitial velocity larger than the superficial one? <span class="ar-inline">لماذا السرعة البينية أكبر؟</span></li>
+<li>Why do fine sands filter better but need more pressure? <span class="ar-inline">لماذا يرشّح الرمل الناعم أفضل لكنه يحتاج ضغطاً أكبر؟</span></li></ol>

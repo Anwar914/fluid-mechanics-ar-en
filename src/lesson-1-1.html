@@ -1,0 +1,293 @@
+<p class="eyebrow">Module 1 · Lesson 1</p>
+<h1>Quantities, units and dimensions</h1>
+<p class="h1-ar">الكميات والوحدات والأبعاد</p>
+<p class="source">Source: M. Taki Al-Kamil, <em>Fluid Mechanics – Arabic–English Bilingual Text</em>, 3rd ed. (2021), Chapter 1, §1.1 Introduction and §1.2 Dimensions, book pp. 2–5.</p>
+
+<div class="goals">
+  <div>
+    <h3>Learning goals</h3>
+    <ul>
+      <li>Tell the difference between a <b>unit</b> and a <b>dimension</b>.</li>
+      <li>Name the base dimensions L, M, T, θ and their SI units.</li>
+      <li>Build the dimensions of a derived quantity from its defining equation.</li>
+      <li>Use dimensions to check a calculation.</li>
+    </ul>
+    <div class="ar-block" style="margin-top:10px">
+      <ul>
+        <li>التمييز بين <b>الوحدة</b> و<b>البُعد</b>.</li>
+        <li>معرفة الأبعاد الأساسية <span class="ltr">L, M, T, θ</span> ووحداتها.</li>
+        <li>استخراج أبعاد أي كمية مشتقة من معادلة تعريفها.</li>
+        <li>استخدام الأبعاد لفحص صحة الحل.</li>
+      </ul>
+    </div>
+  </div>
+  <div>
+    <h3>Prerequisites</h3>
+    <ul>
+      <li>Powers of ten and negative exponents (10<sup>−3</sup>, s<sup>−2</sup>).</li>
+      <li>Newton's second law, F = m·a.</li>
+      <li>Area and volume of simple shapes.</li>
+    </ul>
+    <div class="ar-block" style="margin-top:10px">
+      <ul>
+        <li>قوى العدد عشرة والأُسس السالبة.</li>
+        <li>قانون نيوتن الثاني <span class="ltr">F = m·a</span>.</li>
+        <li>مساحة وحجم الأشكال البسيطة.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<h2>1. Why units matter <span class="ar">لماذا نحتاج الوحدات؟</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>لو قال لك أحدهم: «سرعة الماء في الأنبوب 2»، فهذه المعلومة ناقصة. هل هي 2 متر في الثانية؟ أم 2 كيلومتر في الساعة؟ الفرق بينهما كبير جداً. لذلك كل <b>كمية فيزيائية</b> تتكوّن من جزأين: <b>رقم</b> و<b>وحدة</b>.</p>
+    <p>المشكلة أن العالم يستخدم أنظمة وحدات مختلفة: الكيلوغرام في مكان والباوند في مكان آخر، والمتر هنا والياردة هناك. يعتمد الكتاب <b>النظام الدولي للوحدات (SI)</b>، لكن المهندس يحتاج أن يعرف الأنظمة الأخرى أيضاً، لأن بعض الأجهزة القديمة في المصانع ما زالت تقرأ بالفهرنهايت أو بالـ psi.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>If someone says "the water velocity is 2", the information is incomplete. Is it 2 metres per second or 2 kilometres per hour? Every <b>physical quantity</b> has two parts: a <b>number</b> and a <b>unit</b>.</p>
+    <p>Different countries use different unit systems (kilogram vs. pound, metre vs. yard). The textbook uses the <b>International System of Units (SI)</b>, but engineers must also know other systems because some plant instruments still read in °F or psi.</p>
+  </div>
+</div>
+<div class="eq">physical quantity = number × unit &nbsp;&nbsp;&nbsp; e.g. &nbsp; u = 2 × (m/s) = 2 m/s</div>
+
+<h2>2. Unit vs. dimension <span class="ar">الوحدة مقابل البُعد</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p><b>البُعد</b> هو «نوع» الكمية أو طبيعتها الفيزيائية: هل هي طول؟ كتلة؟ زمن؟ أما <b>الوحدة</b> فهي المقياس الذي نقيس به ذلك النوع.</p>
+    <p>مثال: المسافة بين بيتك والجامعة لها بُعد واحد فقط وهو <b>الطول [L]</b>، لكن يمكنك أن تقيسها بوحدات كثيرة: متر، كيلومتر، ميل، قدم. الوحدات تتغيّر، والبُعد يبقى ثابتاً.</p>
+    <p>تذكّر هذه القاعدة: <b>البُعد واحد، والوحدات كثيرة</b>.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>A <b>dimension</b> is the physical <i>kind</i> of a quantity: length, mass, time… A <b>unit</b> is the agreed scale we use to measure that kind.</p>
+    <p>The distance from your home to the university has one dimension, <b>length [L]</b>, but you can express it in metres, kilometres, miles or feet. Units change; the dimension stays the same.</p>
+    <p>Rule to remember: <b>one dimension, many units</b>.</p>
+  </div>
+</div>
+
+<h2>3. Base and derived quantities <span class="ar">الكميات الأساسية والمشتقة</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>بعض الكميات لا نعرّفها بكميات أخرى، بل نعتبرها <b>كميات أساسية</b>: الطول والكتلة والزمن ودرجة الحرارة. يرمز الكتاب لأبعادها بـ <span class="ltr">[L] و[M] و[T] و[θ]</span>.</p>
+    <p>أما <b>الكميات المشتقة</b> فهي تُبنى من الأساسية. يضرب الكتاب مثال سرعة الماء في أنبوب: السرعة = طول الأنبوب ÷ الزمن الذي يستغرقه الماء لقطعه. إذن السرعة كمية مشتقة، والطول والزمن كميتان أساسيتان.</p>
+    <p>ملاحظة من الكتاب: أحياناً تُستخدم <b>القوة [F]</b> بُعداً أساسياً بدلاً من الكتلة، لأن قانون نيوتن <span class="ltr">F = m·a</span> يربط بينهما. فإمّا أن نختار <span class="ltr">M, L, T</span> أو <span class="ltr">F, L, T</span>.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p><b>Base quantities</b> are not defined from other quantities: length, mass, time and temperature. Their dimensions are written <b>[L], [M], [T], [θ]</b>.</p>
+    <p><b>Derived quantities</b> are built from base ones. The book's example: the velocity of water in a pipe = pipe length ÷ time taken. So velocity is derived; length and time are base quantities.</p>
+    <p>Note from the book: force <b>[F]</b> is sometimes used as a base dimension instead of mass, because Newton's law F = m·a links them. You pick either the set M, L, T or the set F, L, T.</p>
+  </div>
+</div>
+
+<div class="scroll">
+<table>
+  <caption>SI base units used in this course (the SI has seven base units; ampere, mole and candela come later or not at all).</caption>
+  <thead><tr><th>Quantity</th><th class="ar">الكمية</th><th>Dimension</th><th>SI unit</th><th>Symbol</th></tr></thead>
+  <tbody>
+    <tr><td>Length</td><td class="ar">الطول</td><td class="num">[L]</td><td>metre</td><td class="num">m</td></tr>
+    <tr><td>Mass</td><td class="ar">الكتلة</td><td class="num">[M]</td><td>kilogram</td><td class="num">kg</td></tr>
+    <tr><td>Time</td><td class="ar">الزمن</td><td class="num">[T]</td><td>second</td><td class="num">s</td></tr>
+    <tr><td>Temperature</td><td class="ar">درجة الحرارة</td><td class="num">[θ]</td><td>kelvin</td><td class="num">K</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>4. How to find the dimensions of anything <span class="ar">كيف نستخرج أبعاد أي كمية</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>الطريقة دائماً ثلاث خطوات:</p>
+    <p>١) اكتب <b>معادلة التعريف</b> للكمية (مثلاً: الكثافة = الكتلة ÷ الحجم).<br>
+    ٢) ضع مكان كل كمية <b>أبعادها</b> بين قوسين مربّعين.<br>
+    ٣) <b>بسّط</b> باستخدام قوانين الأُسس: عند القسمة نطرح الأُسس، وعند الضرب نجمعها.</p>
+    <p>الأقواس المربعة <span class="ltr">[ ]</span> تعني «أبعاد». فالرمز <span class="ltr">[u]</span> يُقرأ: «أبعاد السرعة».</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>Always three steps: (1) write the <b>defining equation</b>; (2) replace each quantity by its <b>dimensions</b> in square brackets; (3) <b>simplify</b> with exponent rules: divide → subtract exponents, multiply → add exponents.</p>
+    <p>Square brackets mean "dimensions of". [u] is read "the dimensions of velocity".</p>
+  </div>
+</div>
+
+<div class="eq">
+velocity &nbsp;&nbsp;&nbsp;&nbsp; u = distance / time &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ [u] = L / T = L T<sup>−1</sup><br>
+acceleration a = velocity / time &nbsp;&nbsp;&nbsp;→ [a] = L T<sup>−1</sup> / T = L T<sup>−2</sup><br>
+density &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ρ = mass / volume &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ [ρ] = M / L<sup>3</sup> = M L<sup>−3</sup><br>
+force &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; F = m · a &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ [F] = M · L T<sup>−2</sup> = M L T<sup>−2</sup><br>
+pressure &nbsp;&nbsp;&nbsp;&nbsp; P = force / area &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ [P] = M L T<sup>−2</sup> / L<sup>2</sup> = M L<sup>−1</sup> T<sup>−2</sup>
+</div>
+
+<figure>
+  <div class="scroll" style="margin:0">
+  <svg viewBox="0 0 920 230" width="100%" style="min-width:680px;display:block" role="img" aria-label="Chain of derived quantities: length divided by time gives velocity, divided by time gives acceleration, times mass gives force, divided by area gives pressure.">
+    <defs>
+      <marker id="l11-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--l-accent)"/></marker>
+      <marker id="l11-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--l-warm)"/></marker>
+    </defs>
+    <g font-size="15">
+      <g transform="translate(20,30)"><rect width="140" height="84" rx="8" fill="var(--l-accent-soft)" stroke="var(--l-accent)"/>
+        <text x="70" y="26" text-anchor="middle" font-weight="600">Length</text><text x="70" y="48" text-anchor="middle" class="arf muted" font-size="14">الطول</text><text x="70" y="72" text-anchor="middle" class="mono">L</text></g>
+      <g transform="translate(205,30)"><rect width="140" height="84" rx="8" fill="var(--l-surface)" stroke="var(--l-line)"/>
+        <text x="70" y="26" text-anchor="middle" font-weight="600">Velocity</text><text x="70" y="48" text-anchor="middle" class="arf muted" font-size="14">السرعة</text><text x="70" y="72" text-anchor="middle" class="mono">L T⁻¹</text></g>
+      <g transform="translate(390,30)"><rect width="140" height="84" rx="8" fill="var(--l-surface)" stroke="var(--l-line)"/>
+        <text x="70" y="26" text-anchor="middle" font-weight="600">Acceleration</text><text x="70" y="48" text-anchor="middle" class="arf muted" font-size="14">التعجيل</text><text x="70" y="72" text-anchor="middle" class="mono">L T⁻²</text></g>
+      <g transform="translate(575,30)"><rect width="140" height="84" rx="8" fill="var(--l-surface)" stroke="var(--l-line)"/>
+        <text x="70" y="26" text-anchor="middle" font-weight="600">Force</text><text x="70" y="48" text-anchor="middle" class="arf muted" font-size="14">القوة</text><text x="70" y="72" text-anchor="middle" class="mono">M L T⁻²</text></g>
+      <g transform="translate(760,30)"><rect width="140" height="84" rx="8" fill="var(--l-surface)" stroke="var(--l-line)"/>
+        <text x="70" y="26" text-anchor="middle" font-weight="600">Pressure</text><text x="70" y="48" text-anchor="middle" class="arf muted" font-size="14">الضغط</text><text x="70" y="72" text-anchor="middle" class="mono">M L⁻¹ T⁻²</text></g>
+    </g>
+    <g stroke="var(--l-accent)" stroke-width="2" fill="none" marker-end="url(#l11-ah)">
+      <line x1="160" y1="72" x2="203" y2="72"/><line x1="345" y1="72" x2="388" y2="72"/><line x1="530" y1="72" x2="573" y2="72"/><line x1="715" y1="72" x2="758" y2="72"/>
+    </g>
+    <g font-size="14">
+      <g transform="translate(205,165)"><rect width="140" height="48" rx="8" fill="var(--l-warm-soft)" stroke="var(--l-warm)"/><text x="70" y="21" text-anchor="middle" font-weight="600">÷ Time  T</text><text x="70" y="39" text-anchor="middle" class="arf muted" font-size="13">÷ الزمن</text></g>
+      <g transform="translate(390,165)"><rect width="140" height="48" rx="8" fill="var(--l-warm-soft)" stroke="var(--l-warm)"/><text x="70" y="21" text-anchor="middle" font-weight="600">÷ Time  T</text><text x="70" y="39" text-anchor="middle" class="arf muted" font-size="13">÷ الزمن</text></g>
+      <g transform="translate(575,165)"><rect width="140" height="48" rx="8" fill="var(--l-warm-soft)" stroke="var(--l-warm)"/><text x="70" y="21" text-anchor="middle" font-weight="600">× Mass  M</text><text x="70" y="39" text-anchor="middle" class="arf muted" font-size="13">× الكتلة</text></g>
+      <g transform="translate(760,165)"><rect width="140" height="48" rx="8" fill="var(--l-warm-soft)" stroke="var(--l-warm)"/><text x="70" y="21" text-anchor="middle" font-weight="600">÷ Area  L²</text><text x="70" y="39" text-anchor="middle" class="arf muted" font-size="13">÷ المساحة</text></g>
+    </g>
+    <g stroke="var(--l-warm)" stroke-width="2" fill="none" marker-end="url(#l11-ah2)" stroke-dasharray="4 3">
+      <line x1="182" y1="165" x2="182" y2="76"/><line x1="367" y1="165" x2="367" y2="76"/><line x1="552" y1="165" x2="552" y2="76"/><line x1="737" y1="165" x2="737" y2="76"/>
+    </g>
+  </svg>
+  </div>
+  <figcaption>Each step applies one operation to the previous quantity. Pressure, the main quantity of fluid statics, is just length worked through four operations.
+    <span class="ar">كل خطوة تُطبّق عملية واحدة على الكمية السابقة. فالضغط، وهو أهم كمية في سكون الموائع، ما هو إلا الطول بعد أربع عمليات.</span></figcaption>
+</figure>
+
+<h3>Dimension "recipe" table <span class="ar-inline">· جدول الأُسس</span></h3>
+<p>Each cell is the exponent of that base dimension. Blue = positive, amber = negative.</p>
+<div class="scroll">
+<table>
+  <thead><tr><th>Quantity</th><th class="ar">الكمية</th><th>Defining equation</th><th class="c">M</th><th class="c">L</th><th class="c">T</th><th>SI unit</th></tr></thead>
+  <tbody>
+    <tr><td>Area</td><td class="ar">المساحة</td><td>A = length²</td><td class="num e0">0</td><td class="num e1">2</td><td class="num e0">0</td><td>m²</td></tr>
+    <tr><td>Volume</td><td class="ar">الحجم</td><td>V = length³</td><td class="num e0">0</td><td class="num e1">3</td><td class="num e0">0</td><td>m³</td></tr>
+    <tr><td>Velocity</td><td class="ar">السرعة</td><td>u = L / t</td><td class="num e0">0</td><td class="num e1">1</td><td class="num eneg">−1</td><td>m/s</td></tr>
+    <tr><td>Acceleration</td><td class="ar">التعجيل</td><td>a = u / t</td><td class="num e0">0</td><td class="num e1">1</td><td class="num eneg">−2</td><td>m/s²</td></tr>
+    <tr><td>Volumetric flow rate</td><td class="ar">معدل الجريان الحجمي</td><td>Q = V / t</td><td class="num e0">0</td><td class="num e1">3</td><td class="num eneg">−1</td><td>m³/s</td></tr>
+    <tr><td>Density</td><td class="ar">الكثافة</td><td>ρ = m / V</td><td class="num e1">1</td><td class="num eneg">−3</td><td class="num e0">0</td><td>kg/m³</td></tr>
+    <tr><td>Force</td><td class="ar">القوة</td><td>F = m·a</td><td class="num e1">1</td><td class="num e1">1</td><td class="num eneg">−2</td><td>N = kg·m/s²</td></tr>
+    <tr><td>Pressure</td><td class="ar">الضغط</td><td>P = F / A</td><td class="num e1">1</td><td class="num eneg">−1</td><td class="num eneg">−2</td><td>Pa = N/m²</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>5. See it move: the book's pipe example <span class="ar">مثال الأنبوب متحركاً</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>في الكتاب (ص 4) صورة لأنبوب طوله <span class="ltr">2 m</span> والماء فيه يجري بسرعة <span class="ltr">2 m/s</span>، والمطلوب حساب الزمن. في المنضدة أدناه تُحقن الصبغة في الماء، وبوابتان ضوئيتان بينهما <span class="ltr">2.00 m</span> تشغّلان ساعة الإيقاف وتوقفانها، ومقبض الصمام يحدد السرعة. حرّك مؤشر السرعة في النموذج ثلاثي الأبعاد لتغيير <span class="ltr">u</span>، ولاحظ كيف يتغير الزمن <span class="ltr">t</span> بحيث يبقى <span class="ltr">x = u·t</span>. لاحظ أن أبعاد الطرفين واحدة: <span class="ltr">L = (L T⁻¹)(T)</span>.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>The book (p. 4) shows a 2 m pipe with water at 2 m/s and asks for the time. On the bench below, a syringe drops dye into the water, two light gates 2.00 m apart start and stop a stopwatch, and the valve knob sets the speed. Move the speed slider in the 3D model to change u, and watch t change so that x = u·t always holds. Both sides have the same dimensions: L = (L T⁻¹)(T).</p>
+  </div>
+</div>
+<!--MACHINE:flowrig-->
+<div class="pair">
+  <div class="ar-block"><span class="tag">جرّب بنفسك</span>
+    <ol>
+      <li>عند <span class="ltr">u = 2.00 m/s</span> انتظر حتى تمر الصبغة بالبوابتين: تقرأ الساعة <span class="ltr">1.00 s</span>، وهي إجابة سؤال الكتاب.</li>
+      <li>غيّر السرعة إلى <span class="ltr">4 m/s</span> ثم إلى <span class="ltr">0.5 m/s</span>. احسب <span class="ltr">t = L/u</span> بنفسك قبل أن تنظر إلى الساعة.</li>
+      <li>اضغط <b>Mix the units</b>: كُتب الطول <span class="ltr">200</span> (بالسنتيمتر) والسرعة بـ <span class="ltr">m/s</span>. لماذا يعطي الحساب <span class="ltr">100</span> بينما تقرأ الساعة <span class="ltr">1.00 s</span>؟</li>
+    </ol>
+  </div>
+  <div class="en-block"><span class="tag">Try it</span>
+    <ol>
+      <li>At u = 2.00 m/s, wait for the dye to pass both gates: the stopwatch reads 1.00 s, the answer to the book's question.</li>
+      <li>Change the speed to 4 m/s, then to 0.5 m/s. Work out t = L/u yourself before you look at the stopwatch.</li>
+      <li>Press <b>Mix the units</b>: the length is typed as 200 (centimetres) with the speed in m/s. Why does the formula give 100 while the stopwatch reads 1.00 s?</li>
+    </ol>
+    <p class="text-sm" style="opacity:.75">The 2 m length and 2 m/s speed are the book's (p. 4). The bench, pipe size, gates and tank are assumed. The streaks follow a typical turbulent velocity profile, so the pipe centre runs a little faster than the dye front. Motion is at real speed.</p>
+  </div>
+</div>
+<p class="storyboard">Storyboard (what the bench shows at 2 m/s): t = 0 s, x = 0 m at gate 1 → t = 0.25 s, x = 0.5 m → t = 0.5 s, x = 1.0 m → t = 1.0 s, x = 2.0 m at gate 2, and the clock stops. Answer to the book's question: t = L / u = 2 m ÷ 2 m/s = 1 s.
+  <span class="ar">عند ‎2 m/s‎: تمر الصبغة بالبوابة الأولى عند ‎0 s‎، وتصل إلى ‎1 m‎ عند ‎0.5 s‎، وإلى البوابة الثانية ‎(2 m)‎ عند ‎1 s‎ فتتوقف الساعة. الزمن = الطول ÷ السرعة = ‎1 s‎.</span></p>
+
+<h2>6. Vocabulary <span class="ar">المصطلحات</span></h2>
+<div class="scroll">
+<table>
+  <thead><tr><th>English</th><th class="ar">العربية</th><th>Simple meaning</th></tr></thead>
+  <tbody>
+    <tr><td>Physical quantity</td><td class="ar">كمية فيزيائية</td><td>Something we can measure: number × unit.</td></tr>
+    <tr><td>Unit</td><td class="ar">وحدة</td><td>The agreed scale of measurement (m, kg, s).</td></tr>
+    <tr><td>Dimension</td><td class="ar">بُعد</td><td>The physical kind of a quantity (length, mass, time).</td></tr>
+    <tr><td>Base quantity</td><td class="ar">كمية أساسية</td><td>Not defined from others: L, M, T, θ.</td></tr>
+    <tr><td>Derived quantity</td><td class="ar">كمية مشتقة</td><td>Built from base quantities: velocity, force, pressure.</td></tr>
+    <tr><td>Dimensional expression</td><td class="ar">الصيغة البُعدية</td><td>A quantity written with L, M, T exponents, e.g. M L⁻³.</td></tr>
+    <tr><td>Acceleration</td><td class="ar">التعجيل (التسارع)</td><td>Rate of change of velocity, m/s².</td></tr>
+    <tr><td>Density</td><td class="ar">الكثافة</td><td>Mass per unit volume, kg/m³.</td></tr>
+    <tr><td>Pressure</td><td class="ar">الضغط</td><td>Force per unit area, Pa = N/m².</td></tr>
+    <tr><td>Dimensionally homogeneous</td><td class="ar">متجانس بُعدياً</td><td>Every term of an equation has the same dimensions.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>7. Worked example <span class="ar">مثال محلول</span></h2>
+<div class="q problem">
+  <p><b>Problem.</b> In a lab, a dye spot travels <b>150 cm</b> along a pipe in <b>0.75 s</b>. A sample of the liquid with volume <b>250 mL</b> has a mass of <b>230 g</b>. Find (a) the flow velocity in m/s, (b) the liquid density in kg/m³, (c) the weight of the sample in N. Check the dimensions of each answer.</p>
+  <p class="ar-block small"><b>المسألة.</b> في المختبر قطعت نقطة صبغة مسافة <span class="ltr">150 cm</span> داخل أنبوب خلال <span class="ltr">0.75 s</span>. عيّنة من السائل حجمها <span class="ltr">250 mL</span> وكتلتها <span class="ltr">230 g</span>. احسب: (أ) سرعة الجريان بوحدة <span class="ltr">m/s</span>، (ب) كثافة السائل بوحدة <span class="ltr">kg/m³</span>، (ج) وزن العيّنة بالنيوتن. وتحقّق من أبعاد كل جواب.</p>
+</div>
+
+<div class="step"><div class="n">1</div><div class="body">
+  <b>Convert everything to SI first.</b> <span class="ar-inline">حوّل كل شيء إلى النظام الدولي أولاً.</span>
+  <div class="eq">L = 150 cm × (1 m / 100 cm) = 1.50 m<br>
+  m = 230 g × (1 kg / 1000 g) = 0.230 kg<br>
+  V = 250 mL × (1 cm³ / 1 mL) × (1 m / 100 cm)³ = 250 × 10<sup>−6</sup> m³ = 2.50 × 10<sup>−4</sup> m³</div>
+  <div class="note"><strong>Watch out · انتبه:</strong> 1 m = 100 cm, but 1 m³ = 100³ cm³ = 10⁶ cm³. Cube the factor, not just the number. <span class="ar-inline">عند تحويل الحجم نرفع معامل التحويل للقوة الثالثة.</span></div>
+</div></div>
+
+<div class="step"><div class="n">2</div><div class="body">
+  <b>(a) Velocity</b> <span class="ar-inline">السرعة</span>
+  <div class="eq">u = L / t = 1.50 m / 0.75 s = 2.0 m/s<br>
+  check: [u] = L / T = L T<sup>−1</sup> ✓ (m/s is length per time)</div>
+</div></div>
+
+<div class="step"><div class="n">3</div><div class="body">
+  <b>(b) Density</b> <span class="ar-inline">الكثافة</span>
+  <div class="eq">ρ = m / V = 0.230 kg / 2.50 × 10<sup>−4</sup> m³ = 920 kg/m³<br>
+  check: [ρ] = M / L³ = M L<sup>−3</sup> ✓</div>
+  <p>Sense check: 920 kg/m³ is a little lighter than water (≈ 1000 kg/m³), typical for an oil. <span class="ar-inline">قيمة منطقية: أخف قليلاً من الماء، مثل الزيت.</span></p>
+</div></div>
+
+<div class="step"><div class="n">4</div><div class="body">
+  <b>(c) Weight</b>, using g = 9.81 m/s² <span class="ar-inline">الوزن</span>
+  <div class="eq">W = m · g = 0.230 kg × 9.81 m/s² = 2.26 kg·m/s² = 2.26 N<br>
+  check: [W] = M · L T<sup>−2</sup> = M L T<sup>−2</sup> ✓ (same as force)</div>
+</div></div>
+
+<div class="pair">
+  <div class="ar-block"><span class="tag">الخلاصة</span><p>السرعة <span class="ltr">2.0 m/s</span>، الكثافة <span class="ltr">920 kg/m³</span>، الوزن <span class="ltr">2.26 N</span>. لاحظ أن التحويل إلى SI في البداية جعل الوحدات النهائية تخرج صحيحة تلقائياً.</p></div>
+  <div class="en-block"><span class="tag">Result</span><p>u = 2.0 m/s, ρ = 920 kg/m³, W = 2.26 N. Converting to SI at the start made every final unit come out right automatically.</p></div>
+</div>
+
+<h2>8. Practice <span class="ar">تمارين</span></h2>
+<p>Try each one on paper first. Solutions are added after you have sent your attempt to your tutor. <span class="ar-inline">حاول على الورق أولاً؛ تُضاف الحلول بعد أن ترسل محاولتك.</span></p>
+
+<div class="q"><span class="lvl">Q1 · easy · سهل</span>
+  <p>Sort into <b>base</b> or <b>derived</b>: mass, velocity, time, area, temperature, density.</p>
+  <p class="ar-block small">صنّف إلى كمية <b>أساسية</b> أو <b>مشتقة</b>: الكتلة، السرعة، الزمن، المساحة، درجة الحرارة، الكثافة.</p>
+  <textarea id="l11-a1" aria-label="Your answer to Q1" placeholder="Your answer · جوابك"></textarea>
+</div>
+
+<div class="q"><span class="lvl">Q2 · medium · متوسط</span>
+  <p>Find the dimensions in M, L, T of: (a) volumetric flow rate Q (volume per time); (b) specific weight γ = ρ·g (weight per unit volume). Show the steps.</p>
+  <p class="ar-block small">استخرج الأبعاد بدلالة <span class="ltr">M, L, T</span> لـ: (أ) معدل الجريان الحجمي <span class="ltr">Q</span>؛ (ب) الوزن النوعي <span class="ltr">γ = ρ·g</span>. اكتب الخطوات.</p>
+  <textarea id="l11-a2" aria-label="Your answer to Q2" placeholder="Your answer · جوابك"></textarea>
+</div>
+
+<div class="q"><span class="lvl">Q3 · medium, numerical · متوسط، حسابي</span>
+  <p>A container holds <b>2.5 L</b> of glycerin with mass <b>3.15 kg</b>. Find the density in kg/m³ (1 L = 10⁻³ m³), then its weight in N (g = 9.81 m/s²).</p>
+  <p class="ar-block small">وعاء فيه <span class="ltr">2.5 L</span> من الغليسرين كتلتها <span class="ltr">3.15 kg</span>. احسب الكثافة بوحدة <span class="ltr">kg/m³</span>، ثم الوزن بالنيوتن.</p>
+  <textarea id="l11-a3" aria-label="Your answer to Q3" placeholder="Your answer · جوابك"></textarea>
+</div>
+
+<div class="q"><span class="lvl">Q4 · harder · أصعب</span>
+  <p>Suppose you use <b>F, L, T</b> as base dimensions instead of M, L, T. (a) Use F = m·a to write the dimensions of <b>mass</b> in F, L, T. (b) Write the dimensions of <b>pressure</b> and of <b>density</b> in F, L, T.</p>
+  <p class="ar-block small">لو اخترنا <span class="ltr">F, L, T</span> أبعاداً أساسية بدل <span class="ltr">M, L, T</span>: (أ) استخدم <span class="ltr">F = m·a</span> لكتابة أبعاد <b>الكتلة</b>. (ب) اكتب أبعاد <b>الضغط</b> و<b>الكثافة</b> بدلالة <span class="ltr">F, L, T</span>.</p>
+  <textarea id="l11-a4" aria-label="Your answer to Q4" placeholder="Your answer · جوابك"></textarea>
+</div>
+
+<h2>9. Understanding check <span class="ar">اختبر فهمك</span></h2>
+<ol>
+  <li>In your own words: what is the difference between a unit and a dimension? <span class="ar-inline">بكلماتك: ما الفرق بين الوحدة والبُعد؟</span></li>
+  <li>Is "kg" a dimension or a unit? <span class="ar-inline">هل «kg» بُعد أم وحدة؟</span></li>
+  <li>Why is "3 m + 2 s" meaningless? <span class="ar-inline">لماذا لا معنى لعبارة «3 m + 2 s»؟</span></li>
+</ol>
+<p class="source" style="margin-top:20px">Next lesson: empirical equations and dimensional homogeneity (§1.3). · الدرس التالي: المعادلات التجريبية والتجانس البُعدي.</p>

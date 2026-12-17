@@ -1,0 +1,106 @@
+<p class="eyebrow">Module 1 · Lesson 5</p>
+<h1>Dimensional analysis</h1>
+<p class="h1-ar">التحليل البُعدي</p>
+<p class="source">Source: Al-Kamil, <em>Fluid Mechanics</em>, 3rd ed., §1.9 Dimensional Analysis, book pp. 15–21; problems 1.3–1.6, pp. 23–24.</p>
+
+<div class="goals">
+  <div><h3>Learning goals</h3><ul>
+    <li>Find the form of a physical law from a list of the quantities it depends on.</li>
+    <li>Solve the exponent equations for M, L and T (Rayleigh's method).</li>
+    <li>Know what Buckingham's Π theorem says: n quantities, m dimensions → n − m groups.</li></ul>
+    <div class="ar-block" style="margin-top:10px"><ul>
+    <li>إيجاد صيغة علاقة فيزيائية من قائمة الكميات التي تعتمد عليها.</li>
+    <li>حل معادلات الأُسس للأبعاد <span class="ltr">M, L, T</span>.</li>
+    <li>فهم نظرية باكنغهام Π.</li></ul></div></div>
+  <div><h3>Prerequisites</h3><ul><li>Dimensions of velocity, force, power, viscosity (Lessons 1.1, 1.4).</li><li>Solving three simple linear equations.</li></ul>
+  <div class="ar-block" style="margin-top:10px"><ul><li>أبعاد الكميات المشتقة وحل ثلاث معادلات خطية بسيطة.</li></ul></div></div>
+</div>
+
+<h2>1. The idea <span class="ar">الفكرة</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p><b>التحليل البُعدي</b> طريقة لإيجاد علاقة بين متغيرات فيزيائية باستعمال أبعادها فقط. إذا عرفنا من التجربة أن كمية ما تعتمد على كميات أخرى، نفترض أنها تساوي ثابتاً مضروباً في هذه الكميات مرفوعة لأسس مجهولة. ولأن المعادلة يجب أن تكون <b>متجانسة بُعدياً</b>، يجب أن يتساوى أسّ كل من <span class="ltr">M</span> و<span class="ltr">L</span> و<span class="ltr">T</span> في الطرفين. هذه المساواة تعطي معادلات نحلّها لإيجاد الأسس.</p>
+    <p>لا يعطي التحليل البُعدي قيمة الثابت <span class="ltr">K</span>؛ نحصل عليه من التجربة أو من النظرية.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p><b>Dimensional analysis</b> finds a relationship between physical variables using only their dimensions. If experiments tell us a quantity depends on some others, we assume it equals a constant times those quantities raised to unknown powers. Because the equation must be <b>dimensionally homogeneous</b>, the power of M, of L and of T must be the same on both sides. That gives equations we solve for the powers.</p>
+    <p>Dimensional analysis does not give the constant K; that comes from experiment or theory.</p>
+  </div>
+</div>
+
+<div class="diagram">
+<svg viewBox="0 0 640 150" role="img" aria-label="Four steps of the method: list the variables, assume a power product, match exponents of M, L and T, solve and write the law.">
+  <g fill="#e0f2fe" stroke="#0369a1">
+    <rect x="10" y="30" width="140" height="80" rx="10"/><rect x="170" y="30" width="140" height="80" rx="10"/>
+    <rect x="330" y="30" width="140" height="80" rx="10"/><rect x="490" y="30" width="140" height="80" rx="10"/></g>
+  <g stroke="#0369a1" stroke-width="2"><line x1="150" y1="70" x2="168" y2="70"/><line x1="310" y1="70" x2="328" y2="70"/><line x1="470" y1="70" x2="488" y2="70"/></g>
+  <g text-anchor="middle">
+    <text x="80" y="55" font-weight="700">1 · List</text><text x="80" y="75" class="m">P = f(Q, h, ρg)</text><text x="80" y="97" class="ar">١ · اكتب المتغيرات</text>
+    <text x="240" y="55" font-weight="700">2 · Assume</text><text x="240" y="75" class="m">P = K Qᵃ hᵇ (ρg)ᶜ</text><text x="240" y="97" class="ar">٢ · افترض الأسس</text>
+    <text x="400" y="55" font-weight="700">3 · Match</text><text x="400" y="75" class="m">M, L, T exponents</text><text x="400" y="97" class="ar">٣ · ساوِ الأسس</text>
+    <text x="560" y="55" font-weight="700">4 · Solve</text><text x="560" y="75" class="m">P = K ρ g Q h</text><text x="560" y="97" class="ar">٤ · حُلّ واكتب القانون</text>
+  </g>
+</svg>
+<p class="cap">Rayleigh's method in four steps, on the book's pump problem (1.5).<span class="ar">طريقة رايلي في أربع خطوات على مسألة المضخة في الكتاب.</span></p>
+</div>
+
+<h2>2. Buckingham's Π theorem <span class="ar">نظرية باكنغهام</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span><p>إذا كانت الظاهرة تعتمد على <span class="ltr">n</span> متغيراً تحتوي <span class="ltr">m</span> بُعداً أساسياً، يمكن كتابتها بدلالة <span class="ltr">n − m</span> مجموعة عديمة الأبعاد (مجموعات Π). هذا يقلل عدد التجارب كثيراً: بدلاً من تغيير كل متغير على حدة، نغيّر المجموعات فقط. رقم رينولدز مثال على مجموعة Π.</p></div>
+  <div class="en-block"><span class="tag">In English</span><p>If a phenomenon involves n variables containing m base dimensions, it can be written with n − m dimensionless groups (Π groups). This cuts the number of experiments sharply: instead of varying every variable, you vary the groups. The Reynolds number is one such Π group.</p></div>
+</div>
+<div class="eq">Example: pipe pressure drop per length ΔP/L depends on ρ, u, d, μ → n = 5 variables, m = 3 (M, L, T)<br>
+→ 5 − 3 = 2 groups: &nbsp; (ΔP/L)·d / (ρu²) = φ(Re), &nbsp; Re = ρud/μ &nbsp;&nbsp;(this is the friction-factor law of Module 5)</div>
+
+<div class="calc" data-spec='{"title":"Pump power from the derived law P = K·ρ·g·Q·h (K = 1 from physics)","titleAr":"قدرة المضخة من العلاقة المشتقة","inputs":[{"k":"Q","label":"flow Q","unit":"L/s","v":20,"min":1,"max":200,"step":1,"d":0},{"k":"h","label":"head h","unit":"m","v":30,"min":1,"max":150,"step":1,"d":0},{"k":"r","label":"density ρ","unit":"kg/m³","v":1000,"min":700,"max":1600,"step":10,"d":0}],"out":[{"label":"P","unit":"kW","f":"r*9.81*Q/1000*h/1000","bar":300},{"label":"P","unit":"hp","f":"r*9.81*Q/1000*h/745.7"}],"note":"Double Q or double h and P doubles: exactly the powers (1, 1) that dimensional analysis found. Losses inside a real pump are covered in Module 8."}'></div>
+
+<h2>3. Vocabulary <span class="ar">المصطلحات</span></h2>
+<div class="scroll"><table><thead><tr><th>English</th><th class="ar">العربية</th><th>Simple meaning</th></tr></thead><tbody>
+  <tr><td>Dimensional analysis</td><td class="ar">التحليل البُعدي</td><td>Finding the form of a law from dimensions.</td></tr>
+  <tr><td>Exponent / power</td><td class="ar">أُس</td><td>The number a variable is raised to.</td></tr>
+  <tr><td>Rayleigh's method</td><td class="ar">طريقة رايلي</td><td>Assume a power product and match exponents.</td></tr>
+  <tr><td>Π group</td><td class="ar">مجموعة باي</td><td>A dimensionless combination of variables.</td></tr>
+  <tr><td>Proportionality constant</td><td class="ar">ثابت التناسب</td><td>K, found by experiment or theory.</td></tr>
+</tbody></table></div>
+
+<h2>4. Worked example <span class="ar">مثال محلول</span></h2>
+<div class="q problem"><p><b>Problem (book problem 1.4).</b> The resistance R to a sphere falling slowly through a fluid depends on its velocity u, the fluid viscosity μ and the sphere's diameter d. Find the relationship.</p>
+<p class="ar-block small"><b>المسألة (1.4 في الكتاب).</b> مقاومة سقوط كرة <span class="ltr">R</span> تعتمد على السرعة <span class="ltr">u</span> واللزوجة <span class="ltr">μ</span> والقطر <span class="ltr">d</span>. أوجد العلاقة.</p></div>
+<div class="step"><div class="n">1</div><div class="body"><b>Assume a power product and write dimensions.</b>
+<div class="eq">R = K · μ<sup>a</sup> · d<sup>b</sup> · u<sup>c</sup><br>
+M L T<sup>−2</sup> = (M L<sup>−1</sup> T<sup>−1</sup>)<sup>a</sup> (L)<sup>b</sup> (L T<sup>−1</sup>)<sup>c</sup></div></div></div>
+<div class="step"><div class="n">2</div><div class="body"><b>Match each base dimension.</b> <span class="ar-inline">ساوِ أُس كل بُعد.</span>
+<div class="eq">M: &nbsp;1 = a<br>T: −2 = −a − c &nbsp;→ c = 1<br>L: &nbsp;1 = −a + b + c &nbsp;→ b = 1</div></div></div>
+<div class="step"><div class="n">3</div><div class="body"><b>Write the law.</b>
+<div class="eq">R = K · μ · d · u &nbsp;&nbsp; (theory, Module 10: Stokes' law R = 3π μ d u, so K = 3π)</div>
+<p>The book writes the answer with the radius r instead of d (R = Kμru); the form is the same, only K changes.</p></div></div>
+
+<!--MACHINE:fallball-->
+<div class="pair">
+  <div class="ar-block"><span class="tag">جرّب بنفسك</span>
+    <ol>
+      <li>كرة فولاذية <span class="ltr">d = 4 mm</span> في الجليسرين. اقرأ <span class="ltr">R</span> و<span class="ltr">u</span>، ثم احسب <span class="ltr">K = R / (μ d u)</span> بنفسك. هل يقترب من <span class="ltr">3π = 9.42</span>؟</li>
+      <li>غيّر القطر من <span class="ltr">2 mm</span> إلى <span class="ltr">4 mm</span>. التحليل البعدي مع الوزن يتنبأ بأن <span class="ltr">u</span> تتضاعف أربع مرات (<span class="ltr">u ∝ d²</span>). هل يحدث ذلك؟</li>
+      <li>اضغط <b>Swap glycerol for water</b>: ما قيمة <span class="ltr">Re</span> الآن؟ ولماذا لم يعد <span class="ltr">K = 3π</span>؟</li>
+    </ol>
+  </div>
+  <div class="en-block"><span class="tag">Try it</span>
+    <ol>
+      <li>A 4 mm steel ball in glycerol. Read R and u, then work out K = R / (μ d u) yourself. Is it close to 3π = 9.42?</li>
+      <li>Change d from 2 mm to 4 mm. Dimensional analysis with the weight predicts u becomes 4 times larger (u ∝ d²). Does it?</li>
+      <li>Press <b>Swap glycerol for water</b>: what is Re now? Why is K no longer 3π?</li>
+    </ol>
+    <p class="text-sm" style="opacity:.75">Glycerol at 20 °C (ρ = 1,260 kg/m³, μ = 1.41 Pa·s), steel ρ = 7,800 kg/m³. At terminal speed R equals weight minus buoyancy. The drag follows the standard sphere curve, which reduces to Stokes' law when Re ≪ 1; wall effects are ignored. Stokes' law itself is in Module 10; here only the form R = K μ d u comes from this lesson.</p>
+  </div>
+</div>
+
+<h2>5. Practice <span class="ar">تمارين</span></h2>
+<div class="q"><span class="lvl">Q1 · medium · متوسط</span><p>(Book problem 1.5) The power of a pump P depends on Q, the head h and the density ρ (and g). Derive P = KQρgh step by step using the variables Q, h and ρg.</p><p class="ar-block small">(مسألة 1.5) اشتق قانون قدرة المضخة خطوة بخطوة.</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q2 · harder · أصعب</span><p>(Book problem 1.6) The rise h of a liquid in a capillary tube depends on the radius r, surface tension σ (dimensions M T⁻²), density ρ and g. Show that h/r = K·σ/(ρ g r²) is a possible form.</p><p class="ar-block small">(مسألة 1.6) ارتفاع السائل في الأنبوب الشعري. أثبت الصيغة.</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q3 · harder · أصعب</span><p>The period T of a pendulum may depend on its length L, the mass m and g. Use dimensional analysis to show that the mass cannot appear.</p><p class="ar-block small">زمن دورة البندول: أثبت أن الكتلة لا تظهر في العلاقة.</p><textarea></textarea></div>
+
+<h2>6. Module 1 review <span class="ar">مراجعة الفصل الأول</span></h2>
+<ol><li>Give the dimensions of viscosity and kinematic viscosity. <span class="ar-inline">أبعاد اللزوجة واللزوجة الكينماتية؟</span></li>
+<li>Convert 2 bar to psi and to m of water. <span class="ar-inline">حوّل <span class="ltr">2 bar</span>.</span></li>
+<li>Why can't dimensional analysis find K? <span class="ar-inline">لماذا لا يعطي التحليل البُعدي قيمة الثابت؟</span></li>
+<li>Use the Quiz tab (الاختبارات والتقدم) and choose Module 1 for the chapter quiz. <span class="ar-inline">استعمل تبويب الاختبارات لاختبار الفصل.</span></li></ol>

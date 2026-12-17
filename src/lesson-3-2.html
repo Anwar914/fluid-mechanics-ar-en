@@ -1,0 +1,113 @@
+<p class="eyebrow">Module 3 · Lesson 2</p>
+<h1>Manometers, barometer and Bourdon gauge</h1>
+<p class="h1-ar">المانومترات والبارومتر ومقياس بوردن</p>
+<p class="source">Source: Al-Kamil, <em>Fluid Mechanics</em>, 3rd ed., §3.6 The Manometer: piezometer (p. 70), simple (p. 71), differential (p. 72), inverted (p. 73), inclined (p. 74); §3.7 Barometer (p. 75); §3.8 Bourdon Gauge (p. 76).</p>
+
+<div class="goals">
+  <div><h3>Learning goals</h3><ul>
+    <li>Write a manometer equation by "walking" through the fluids from one end to the other.</li>
+    <li>Use piezometers, U-tube, differential, inverted and inclined manometers.</li>
+    <li>Explain how a barometer and a Bourdon gauge work.</li></ul>
+    <div class="ar-block" style="margin-top:10px"><ul><li>كتابة معادلة المانومتر بالمرور عبر الموائع من طرف إلى آخر.</li><li>استعمال أنواع المانومترات.</li><li>شرح عمل البارومتر ومقياس بوردن.</li></ul></div></div>
+  <div><h3>Prerequisites</h3><ul><li>Lesson 3.1: P = P₀ + ρgh; equal pressure on a level in a connected liquid.</li></ul><div class="ar-block" style="margin-top:10px"><ul><li>الدرس 3.1.</li></ul></div></div>
+</div>
+
+<h2>1. The walking rule <span class="ar">قاعدة المرور</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>المانومتر أنبوب فيه سائل أو أكثر، نقيس به الضغط بارتفاع عمود السائل. لكتابة معادلته: ابدأ من نقطة ضغطها معروف أو مطلوب، وتحرك عبر الأنبوب: <b>انزل</b> مسافة <span class="ltr">h</span> في سائل فأضف <span class="ltr">ρgh</span>، و<b>اصعد</b> فاطرح <span class="ltr">ρgh</span>، حتى تصل إلى الطرف الآخر. والحركة الأفقية في السائل نفسه لا تغيّر الضغط.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>A manometer is a tube holding one or more liquids; it measures pressure by the height of a liquid column. To write its equation, start at a point whose pressure is known (or wanted) and walk through the tube: going <b>down</b> a height h in a liquid, <b>add</b> ρgh; going <b>up</b>, <b>subtract</b> ρgh, until you reach the other end. Moving sideways in the same liquid changes nothing.</p>
+  </div>
+</div>
+
+<div class="diagram">
+<svg viewBox="0 0 640 240" role="img" aria-label="Three manometers. A piezometer: a vertical tube on a pipe, liquid rises to height h. A U-tube on a pipe of water with mercury in the bend, readings h1 and h2. A differential manometer between pipes A and B with mercury deflection x.">
+  <!-- piezometer -->
+  <rect x="20" y="170" width="150" height="30" fill="#e0f2fe" stroke="#0369a1"/><rect x="88" y="60" width="14" height="110" fill="none" stroke="#0f172a"/>
+  <rect x="89" y="90" width="12" height="80" fill="#e0f2fe"/><text x="108" y="130" class="m">h</text><text x="30" y="222">Piezometer · البيزومتر</text>
+  <text x="40" y="190" class="m">A</text>
+  <!-- U tube -->
+  <rect x="200" y="170" width="90" height="30" fill="#e0f2fe" stroke="#0369a1"/>
+  <path d="M260 170 V210 H330 V80" fill="none" stroke="#0f172a" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M260 170 V196" stroke="#e0f2fe" stroke-width="9"/>
+  <path d="M260 196 V210 H330 V130" fill="none" stroke="#b45309" stroke-width="9" stroke-linejoin="round"/>
+  <line x1="250" y1="196" x2="350" y2="196" stroke="#0369a1" stroke-dasharray="4 3"/>
+  <text x="216" y="190" class="m">A</text><text x="338" y="166" class="m">h₂ (Hg)</text><text x="200" y="222">Simple U-tube · المانومتر البسيط</text>
+  <!-- differential -->
+  <rect x="400" y="40" width="70" height="26" fill="#e0f2fe" stroke="#0369a1"/><rect x="540" y="60" width="70" height="26" fill="#e0f2fe" stroke="#0369a1"/>
+  <path d="M430 66 V200 H580 V86" fill="none" stroke="#0f172a" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M430 66 V170" stroke="#e0f2fe" stroke-width="9"/><path d="M580 86 V140" stroke="#e0f2fe" stroke-width="9"/>
+  <path d="M430 170 V200 H580 V140" fill="none" stroke="#b45309" stroke-width="9" stroke-linejoin="round"/>
+  <line x1="420" y1="170" x2="600" y2="170" stroke="#0369a1" stroke-dasharray="4 3"/>
+  <g stroke="#0f172a"><line x1="600" y1="140" x2="600" y2="170"/></g><text x="606" y="160" class="m">x</text>
+  <text x="408" y="58" class="m">A</text><text x="548" y="78" class="m">B</text><text x="400" y="222">Differential · التبايني</text>
+</svg>
+<p class="cap">The dashed line is the level where both legs hold the same liquid at the same height: the pressures there are equal.<span class="ar">الخط المتقطع: نفس السائل ونفس المستوى، فالضغطان متساويان.</span></p>
+</div>
+<div class="eq">Piezometer: P<sub>A</sub> = ρ g h<br>
+Simple U-tube (water pipe, mercury): P<sub>A</sub> + ρ<sub>w</sub> g h₁ − ρ<sub>Hg</sub> g h₂ = 0 (gauge) → P<sub>A</sub> = ρ<sub>Hg</sub> g h₂ − ρ<sub>w</sub> g h₁<br>
+Differential, same liquid in both pipes at equal heights: P<sub>A</sub> − P<sub>B</sub> = (ρ<sub>m</sub> − ρ) g x<br>
+Inclined manometer: vertical rise = L sin θ, so ΔP = ρ g L sin θ (a long L for a small ΔP: better resolution)</div>
+
+<h2>2. Inverted manometer, barometer, Bourdon gauge <span class="ar">المانومتر المقلوب والبارومتر ومقياس بوردن</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p><b>المانومتر المقلوب</b> أنبوب U مقلوب فيه سائل خفيف (هواء أو زيت) في الأعلى، يُستعمل لقياس فروق ضغط صغيرة بين نقطتين في سائل. <b>البارومتر</b> أنبوب زجاجي مغلق من الأعلى ومقلوب في حوض زئبق؛ فوق الزئبق فراغ تقريباً (ضغط بخار الزئبق صغير جداً)، فيوازن عمود الزئبق الضغط الجوي: <span class="ltr">P<sub>atm</sub> = ρ<sub>Hg</sub> g h</span> (<span class="ltr">760 mm</span> عند مستوى البحر). <b>مقياس بوردن</b> أنبوب معدني منحني مقطعه بيضوي؛ عندما يزداد الضغط داخله يحاول أن يستقيم، فتحرك نهايته مؤشراً عبر مسننات. يقرأ الضغط المقاس.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>The <b>inverted manometer</b> is an upside-down U-tube with a light fluid (air or oil) at the top, for small pressure differences between two points in a liquid. The <b>barometer</b> is a glass tube closed at the top and inverted in a mercury bath; above the mercury is almost a vacuum (mercury's vapour pressure is tiny), so the mercury column balances the atmosphere: P<sub>atm</sub> = ρ<sub>Hg</sub> g h (760 mm at sea level). The <b>Bourdon gauge</b> is a curved metal tube of oval section; when the pressure inside rises it tries to straighten, and its tip drives a pointer through gears. It reads gauge pressure.</p>
+  </div>
+</div>
+
+<div class="calc" data-spec='{"title":"Differential manometer between two water pipes","titleAr":"مانومتر تبايني بين أنبوبين","inputs":[{"k":"x","label":"deflection x","unit":"mm","v":150,"min":0,"max":600,"step":1,"d":0},{"k":"sm","label":"gauge liquid SG","unit":"","v":13.6,"min":0.8,"max":13.6,"step":0.01,"d":2},{"k":"sf","label":"pipe liquid SG","unit":"","v":1.0,"min":0.0012,"max":1.6,"step":0.0001,"d":4},{"k":"th","label":"tube angle θ","unit":"°","v":90,"min":5,"max":90,"step":1,"d":0}],"out":[{"label":"vertical x·sinθ","unit":"mm","f":"x*sin(th*PI/180)"},{"label":"P_A − P_B","unit":"kPa","f":"(sm-sf)*1000*9.81*x/1000*sin(th*PI/180)/1000","bar":80},{"label":"as water head","unit":"m","f":"(sm-sf)*x/1000*sin(th*PI/180)"}],"note":"Set θ below 90° for an inclined manometer: the same pressure difference gives a longer reading along the tube. Set the pipe SG to 0.0012 for air in the pipes."}'></div>
+
+<!--MACHINE:manometer-->
+<div class="pair">
+  <div class="ar-block"><span class="tag">جرّب بنفسك</span>
+    <ol>
+      <li>عند <span class="ltr">P_A = 38.1 kPa</span> يكون <span class="ltr">h₁ = 0.20 m</span> و<span class="ltr">h₂ = 0.30 m</span>، كما في المثال المحلول. اقرأهما على المسطرة.</li>
+      <li>امشِ من A إلى الطرف المفتوح: أين تجمع وأين تطرح؟</li>
+      <li>حرّك المنزلق إلى <span class="ltr">0 kPa</span>. لماذا لا يكون الزئبق مستوياً تماماً؟</li>
+      <li>اضغط <b>Fill the U-tube with water</b>: كم يجب أن يكون طول الأنبوب؟</li>
+    </ol>
+  </div>
+  <div class="en-block"><span class="tag">Try it</span>
+    <ol>
+      <li>At P_A = 38.1 kPa, h₁ = 0.20 m and h₂ = 0.30 m, as in the worked example. Read them off the scale.</li>
+      <li>Walk from A to the open end: where do you add and where do you subtract?</li>
+      <li>Move the slider to 0 kPa. Why is the mercury not exactly level?</li>
+      <li>Press <b>Fill the U-tube with water</b>: how tall would the tube have to be?</li>
+    </ol>
+    <p class="text-sm" style="opacity:.75">Assumed: board, valve and pipe sizes. The columns are computed from the walking rule at every pressure.</p>
+  </div>
+</div>
+
+<h2>3. Vocabulary <span class="ar">المصطلحات</span></h2>
+<div class="scroll"><table><thead><tr><th>English</th><th class="ar">العربية</th><th>Simple meaning</th></tr></thead><tbody>
+  <tr><td>Piezometer</td><td class="ar">البيزومتر</td><td>A simple open tube on a pipe or tank.</td></tr>
+  <tr><td>U-tube manometer</td><td class="ar">مانومتر على شكل U</td><td>A bent tube with a heavy gauge liquid.</td></tr>
+  <tr><td>Differential manometer</td><td class="ar">المانومتر التبايني</td><td>Measures P<sub>A</sub> − P<sub>B</sub>.</td></tr>
+  <tr><td>Inverted / inclined manometer</td><td class="ar">المقلوب / المائل</td><td>For small differences / better resolution.</td></tr>
+  <tr><td>Barometer</td><td class="ar">البارومتر</td><td>Measures atmospheric pressure.</td></tr>
+  <tr><td>Bourdon gauge</td><td class="ar">مقياس بوردن</td><td>Mechanical dial gauge, reads gauge pressure.</td></tr>
+  <tr><td>Gauge liquid</td><td class="ar">سائل المانومتر</td><td>The heavy liquid in the bend (often mercury).</td></tr>
+</tbody></table></div>
+
+<h2>4. Worked example <span class="ar">مثال محلول</span></h2>
+<div class="q problem"><p><b>Problem.</b> A U-tube mercury manometer is connected to a water pipe at A. The centre of the pipe is h₁ = 0.20 m above the mercury surface in the left leg, and the mercury in the right (open) leg stands h₂ = 0.30 m above that surface. Find the gauge pressure at A.</p>
+<p class="ar-block small"><b>المسألة.</b> مانومتر زئبقي متصل بأنبوب ماء: مركز الأنبوب أعلى من سطح الزئبق في الذراع اليسرى بـ<span class="ltr">0.20 m</span>، والزئبق في الذراع المفتوحة أعلى بـ<span class="ltr">0.30 m</span>. احسب الضغط المقاس عند A.</p></div>
+<div class="step"><div class="n">1</div><div class="body"><b>Walk from A to the open end.</b> <span class="ar-inline">امشِ من A إلى الطرف المفتوح.</span>
+<div class="eq">P<sub>A</sub> + ρ<sub>w</sub> g (0.20) − ρ<sub>Hg</sub> g (0.30) = P<sub>atm</sub> = 0 (gauge)</div></div></div>
+<div class="step"><div class="n">2</div><div class="body"><b>Solve.</b>
+<div class="eq">P<sub>A</sub> = 13 600 × 9.81 × 0.30 − 1000 × 9.81 × 0.20 = 40 025 − 1962 = 38 063 Pa ≈ 38.1 kPa (gauge)</div></div></div>
+
+<h2>5. Practice <span class="ar">تمارين</span></h2>
+<div class="q"><span class="lvl">Q1 · easy · سهل</span><p>What height of water would a barometer need for an atmosphere of 101.3 kPa? Why is mercury used instead?</p><p class="ar-block small">ما طول عمود الماء في بارومتر مائي؟ ولماذا نستعمل الزئبق؟</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q2 · medium · متوسط</span><p>(Book problem 3.11 type) A differential mercury manometer between two water pipes A and B (same level) shows x = 250 mm. Find P<sub>A</sub> − P<sub>B</sub>.</p><p class="ar-block small">مانومتر تبايني بين أنبوبي ماء يقرأ <span class="ltr">250 mm</span>: احسب فرق الضغط.</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q3 · harder · أصعب</span><p>An inclined manometer with oil (SG 0.8) at 15° reads 120 mm along the tube on an air duct. Find the pressure difference in Pa. Why not use a vertical tube here?</p><p class="ar-block small">مانومتر مائل بزاوية <span class="ltr">15°</span> فيه زيت يقرأ <span class="ltr">120 mm</span>: احسب الفرق.</p><textarea></textarea></div>
+
+<h2>6. Understanding check <span class="ar">اختبر فهمك</span></h2>
+<ol><li>Why do the pressures match only on a level where both legs hold the <i>same</i> liquid? <span class="ar-inline">لماذا يتساوى الضغط فقط في المستوى الذي فيه السائل نفسه؟</span></li>
+<li>Does a Bourdon gauge read absolute or gauge pressure? <span class="ar-inline">هل يقرأ مقياس بوردن الضغط المطلق أم المقاس؟</span></li></ol>

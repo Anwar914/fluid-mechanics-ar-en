@@ -1,0 +1,88 @@
+<p class="eyebrow">Module 11 · Lesson 3</p>
+<h1>Turbulence: shear stress, mixing length and velocity distribution</h1>
+<p class="h1-ar">الاضطراب: إجهاد القص وطول الامتزاج وتوزيع السرعة</p>
+<p class="source">Source: Al-Kamil, <em>Fluid Mechanics</em>, 3rd ed., §11.10 The Nature of Turbulence (p. 566), Turbulent Shear Stress (p. 568), Mixing Length Theory (p. 569), Universal Velocity Distribution (p. 573), Empirical Velocity Distribution – Blasius (p. 575), Blasius Solution of the Turbulent Boundary Layer (p. 576).</p>
+
+<div class="goals">
+  <div><h3>Learning goals</h3><ul>
+    <li>Split a turbulent velocity into a mean and a fluctuation, and explain the Reynolds (turbulent) stress.</li>
+    <li>Use Prandtl's mixing-length model.</li>
+    <li>Use wall units u⁺ and y⁺ and the universal velocity profile.</li></ul>
+    <div class="ar-block" style="margin-top:10px"><ul><li>تقسيم السرعة الاضطرابية إلى متوسط وتذبذب وشرح إجهاد رينولدز.</li><li>استعمال نموذج طول الامتزاج لبرانتل.</li><li>استعمال وحدات الجدار وتوزيع السرعة العام.</li></ul></div></div>
+  <div><h3>Prerequisites</h3><ul><li>Lessons 5.4 (1/7 law), 11.1–11.2.</li></ul><div class="ar-block" style="margin-top:10px"><ul><li>الدروس 5.4 و11.1–11.2.</li></ul></div></div>
+</div>
+
+<h2>1. The nature of turbulence <span class="ar">طبيعة الاضطراب</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>في الجريان الاضطرابي تتذبذب السرعة عند نقطة ثابتة بشكل عشوائي حول قيمة متوسطة. نكتب <span class="ltr">u = ū + u′</span>: <span class="ltr">ū</span> المتوسط الزمني و<span class="ltr">u′</span> التذبذب (متوسطه صفر). الدوامات تنقل كتلاً من المائع بين الطبقات، فتنقل معها زخماً، وهذا يولّد إجهاداً إضافياً أكبر بكثير من الإجهاد اللزج يسمى <b>إجهاد رينولدز</b> (الإجهاد الاضطرابي).</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>In turbulent flow the velocity at a fixed point fluctuates randomly about a mean. We write u = ū + u′: ū is the time average and u′ the fluctuation (whose average is zero). Eddies carry lumps of fluid between layers and their momentum with them, which creates an extra stress, far larger than the viscous one, called the <b>Reynolds stress</b> (turbulent stress).</p>
+  </div>
+</div>
+<div class="eq">u = ū + u′ &nbsp;&nbsp; τ = μ dū/dy + (−ρ <span style="text-decoration:overline">u′v′</span>) &nbsp;&nbsp; eddy viscosity: −ρ<span style="text-decoration:overline">u′v′</span> = ρ ε dū/dy</div>
+
+<h2>2. Prandtl's mixing length <span class="ar">طول الامتزاج لبرانتل</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>افترض برانتل أن كتلة المائع تقطع مسافة متوسطة <span class="ltr">l</span> (طول الامتزاج) قبل أن تختلط بالطبقة الجديدة، وأن تذبذبات السرعة تتناسب مع <span class="ltr">l dū/dy</span>. قرب الجدار يتناسب <span class="ltr">l</span> مع البعد عن الجدار: <span class="ltr">l = κy</span>، حيث <span class="ltr">κ ≈ 0.4</span> (ثابت فون كارمان). هذا يعطي <b>القانون اللوغاريتمي</b> للسرعة قرب الجدار.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>Prandtl assumed a fluid lump travels an average distance l (the mixing length) before it mixes into a new layer, and that the velocity fluctuations scale with l dū/dy. Near a wall l grows with distance from it: l = κy, with κ ≈ 0.4 (von Kármán's constant). This leads to the <b>logarithmic law</b> for the velocity near the wall.</p>
+  </div>
+</div>
+<div class="eq">τ<sub>t</sub> = ρ l² (dū/dy)² &nbsp;&nbsp; l = κ y, κ ≈ 0.4<br>
+wall units: u* = √(τ<sub>w</sub>/ρ) (friction velocity), &nbsp; u⁺ = ū/u*, &nbsp; y⁺ = y u*/ν<br>
+universal profile: viscous sublayer u⁺ = y⁺ (y⁺ &lt; 5); buffer u⁺ = 5.0 ln y⁺ − 3.05 (5–30); turbulent core u⁺ = 2.5 ln y⁺ + 5.5 (y⁺ &gt; 30)<br>
+Blasius empirical (1/7 law): ū/u<sub>max</sub> = (y/R)<sup>1/7</sup> for smooth pipes up to Re ≈ 10⁵</div>
+
+<div class="calc" data-spec='{"title":"Universal velocity profile near a smooth pipe wall","titleAr":"توزيع السرعة العام قرب جدار أملس","inputs":[{"k":"U","label":"mean pipe speed","unit":"m/s","v":2,"min":0.2,"max":10,"step":0.1,"d":1},{"k":"D","label":"pipe D","unit":"mm","v":50,"min":10,"max":500,"step":1,"d":0},{"k":"nu","label":"ν","unit":"mm²/s","v":1,"min":0.1,"max":20,"step":0.1,"d":1},{"k":"y","label":"distance from wall y","unit":"mm","v":0.5,"min":0.001,"max":25,"step":0.001,"d":3}],"out":[{"label":"Re","unit":"","f":"U*D/1000/(nu*1e-6)"},{"label":"friction velocity u*","unit":"m/s","f":"U*sqrt(0.079*pow(U*D/1000/(nu*1e-6),-0.25)/2)"},{"label":"y⁺","unit":"","f":"y/1000*U*sqrt(0.079*pow(U*D/1000/(nu*1e-6),-0.25)/2)/(nu*1e-6)"},{"label":"zone","unit":"","f":"(function(){const yp=y/1000*U*sqrt(0.079*pow(U*D/1000/(nu*1e-6),-0.25)/2)/(nu*1e-6);return yp<5?\"viscous sublayer\":yp<30?\"buffer layer\":\"turbulent core\"})()"},{"label":"local ū","unit":"m/s","f":"(function(){const us=U*sqrt(0.079*pow(U*D/1000/(nu*1e-6),-0.25)/2),yp=y/1000*us/(nu*1e-6);const up=yp<5?yp:yp<30?5*log(yp)-3.05:2.5*log(yp)+5.5;return up*us})()","bar":12}],"note":"u* uses the Blasius smooth-pipe friction factor f = 0.079 Re^−0.25 (Fanning), τ_w = f ρU²/2. Slide y from 0.001 mm upward: the viscous sublayer is often thinner than a hair."}'></div>
+
+<!--MACHINE:turbulent-->
+<div class="pair">
+  <div class="ar-block"><span class="tag">جرّب بنفسك</span>
+    <ol>
+      <li>عند <span class="ltr">y = 2 mm</span>: <span class="ltr">y⁺ = 188</span> و<span class="ltr">u⁺ = 18.6</span> و<span class="ltr">u = 1.75 m/s</span>، كما في المثال المحلول.</li>
+      <li>حرّك النقطة إلى أقل من <span class="ltr">0.05 mm</span>: لماذا يصبح <span class="ltr">u⁺ = y⁺</span> هنا؟</li>
+      <li>لاحظ شكل التوزيع: لماذا هو مسطح في الوسط وحاد عند الجدار؟</li>
+      <li>اضغط <b>Roughen the wall</b>: لماذا يزيد إجهاد الجدار رغم أن متوسط السرعة لم يتغير؟</li>
+    </ol>
+  </div>
+  <div class="en-block"><span class="tag">Try it</span>
+    <ol>
+      <li>At y = 2 mm: y⁺ = 188, u⁺ = 18.6 and u = 1.75 m/s, as in the worked example.</li>
+      <li>Move the point below 0.05 mm: why is u⁺ = y⁺ there?</li>
+      <li>Look at the profile: why is it flat in the middle and steep at the wall?</li>
+      <li>Press <b>Roughen the wall</b>: why does the wall stress rise although the mean speed is unchanged?</li>
+    </ol>
+    <p class="text-sm" style="opacity:.75">Assumed: the stands and a 0.5 mm wall roughness for the break. The pipe is drawn 6× wider; the moving dots only suggest the eddies. The model gives u* = 0.0943 m/s where the book rounds to 0.0942.</p>
+  </div>
+</div>
+
+<h2>3. Vocabulary <span class="ar">المصطلحات</span></h2>
+<div class="scroll"><table><thead><tr><th>English</th><th class="ar">العربية</th><th>Simple meaning</th></tr></thead><tbody>
+  <tr><td>Fluctuation u′</td><td class="ar">التذبذب</td><td>Random part of the velocity.</td></tr>
+  <tr><td>Time-averaged velocity ū</td><td class="ar">السرعة المتوسطة زمنياً</td><td>Mean over time at a point.</td></tr>
+  <tr><td>Reynolds stress</td><td class="ar">إجهاد رينولدز</td><td>Stress from turbulent momentum transport.</td></tr>
+  <tr><td>Eddy viscosity</td><td class="ar">اللزوجة الدوامية</td><td>Turbulent "viscosity" ε.</td></tr>
+  <tr><td>Mixing length</td><td class="ar">طول الامتزاج</td><td>Distance an eddy travels before mixing.</td></tr>
+  <tr><td>Friction velocity u*</td><td class="ar">سرعة الاحتكاك</td><td>√(τ<sub>w</sub>/ρ).</td></tr>
+  <tr><td>Viscous sublayer</td><td class="ar">الطبقة اللزجة الفرعية</td><td>Thin wall layer where u⁺ = y⁺.</td></tr>
+</tbody></table></div>
+
+<h2>4. Worked example <span class="ar">مثال محلول</span></h2>
+<div class="q problem"><p><b>Problem.</b> Water (ν = 10⁻⁶ m²/s) flows at 2 m/s in a 50 mm smooth pipe. Find u*, the thickness of the viscous sublayer (y⁺ = 5), and the velocity 2 mm from the wall.</p>
+<p class="ar-block small"><b>المسألة.</b> ماء بسرعة <span class="ltr">2 m/s</span> في أنبوب أملس <span class="ltr">50 mm</span>: احسب سرعة الاحتكاك وسمك الطبقة اللزجة والسرعة على بعد <span class="ltr">2 mm</span>.</p></div>
+<div class="step"><div class="n">1</div><div class="body"><b>Friction velocity.</b><div class="eq">Re = 2 × 0.05/10<sup>−6</sup> = 10⁵ → f = 0.079 × (10⁵)<sup>−0.25</sup> = 0.00444<br>τ<sub>w</sub> = f ρ U²/2 = 0.00444 × 1000 × 4 / 2 = 8.88 Pa → u* = √(8.88/1000) = 0.0942 m/s</div></div></div>
+<div class="step"><div class="n">2</div><div class="body"><b>Sublayer.</b><div class="eq">y = 5 ν / u* = 5 × 10<sup>−6</sup>/0.0942 = 5.3 × 10<sup>−5</sup> m = 0.053 mm</div></div></div>
+<div class="step"><div class="n">3</div><div class="body"><b>Velocity at 2 mm.</b><div class="eq">y⁺ = 0.002 × 0.0942/10<sup>−6</sup> = 188 (core) → u⁺ = 2.5 ln 188 + 5.5 = 18.6 → ū = 18.6 × 0.0942 = 1.75 m/s</div></div></div>
+
+<h2>5. Practice <span class="ar">تمارين</span></h2>
+<div class="q"><span class="lvl">Q1 · easy · سهل</span><p>A velocity record at a point reads 2.1, 1.8, 2.3, 1.9, 1.9 m/s. Find ū and the fluctuation u′ for each reading.</p><p class="ar-block small">احسب المتوسط والتذبذبات.</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q2 · medium · متوسط</span><p>Show that with τ = ρ(κy)²(dū/dy)² and τ ≈ τ<sub>w</sub> near the wall, integrating gives ū/u* = (1/κ) ln y + C.</p><p class="ar-block small">اشتق القانون اللوغاريتمي.</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q3 · harder · أصعب</span><p>Why does a rough pipe wall stop mattering to the friction factor when the roughness is hidden inside the viscous sublayer? Link to the Moody chart's "smooth pipe" curve.</p><p class="ar-block small">لماذا لا تؤثر الخشونة إذا كانت داخل الطبقة اللزجة؟</p><textarea></textarea></div>
+
+<h2>6. Course review <span class="ar">مراجعة المقرر</span></h2>
+<ol><li>Trace one idea through the course: the Reynolds number in Modules 1, 5, 10 and 11. <span class="ar-inline">تتبّع رقم رينولدز عبر الفصول.</span></li>
+<li>Take the Module 11 quiz, then the full mixed quiz (all modules) in the Quiz tab. <span class="ar-inline">قم باختبار الفصل ثم الاختبار الشامل.</span></li></ol>

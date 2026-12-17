@@ -1,0 +1,104 @@
+<p class="eyebrow">Module 2 · Lesson 2</p>
+<h1>Density and viscosity</h1>
+<p class="h1-ar">الكثافة واللزوجة</p>
+<p class="source">Source: Al-Kamil, <em>Fluid Mechanics</em>, 3rd ed., §2.6 Density, Specific Gravity, Relative Density and Specific Volume (p. 31), §2.7 Viscosity (p. 32), §2.8 Kinematic Viscosity (p. 35), §2.9 Temperature Effect on Viscosity (p. 36).</p>
+
+<div class="goals">
+  <div><h3>Learning goals</h3><ul>
+    <li>Use density, specific weight, specific gravity and specific volume.</li>
+    <li>Apply Newton's law of viscosity τ = μ du/dy.</li>
+    <li>Convert between dynamic and kinematic viscosity, and predict how temperature changes them.</li></ul>
+    <div class="ar-block" style="margin-top:10px"><ul><li>استعمال الكثافة والوزن النوعي والكثافة النسبية والحجم النوعي.</li><li>تطبيق قانون نيوتن للزوجة.</li><li>التحويل بين اللزوجة الديناميكية والكينماتية وتأثير الحرارة.</li></ul></div></div>
+  <div><h3>Prerequisites</h3><ul><li>Lesson 2.1 (shear stress, velocity gradient).</li></ul><div class="ar-block" style="margin-top:10px"><ul><li>الدرس 2.1.</li></ul></div></div>
+</div>
+
+<h2>1. The density family <span class="ar">عائلة الكثافة</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p><b>الكثافة</b> <span class="ltr">ρ</span> هي الكتلة في وحدة الحجم (<span class="ltr">kg/m³</span>). <b>الوزن النوعي</b> <span class="ltr">γ = ρg</span> هو الوزن في وحدة الحجم (<span class="ltr">N/m³</span>). <b>الكثافة النسبية</b> (الثقل النوعي) <span class="ltr">SG</span> هي نسبة كثافة المادة إلى كثافة الماء عند <span class="ltr">4 °C</span> (<span class="ltr">1000 kg/m³</span>)، وهي عدد بلا وحدات. أما <b>الحجم النوعي</b> <span class="ltr">v = 1/ρ</span> فهو الحجم الذي تشغله وحدة الكتلة.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p><b>Density</b> ρ is mass per unit volume (kg/m³). <b>Specific weight</b> γ = ρg is weight per unit volume (N/m³). <b>Specific gravity</b> (relative density) SG is the ratio of a substance's density to that of water at 4 °C (1000 kg/m³); it has no units. <b>Specific volume</b> v = 1/ρ is the volume taken by unit mass.</p>
+  </div>
+</div>
+<div class="eq">ρ = m / V &nbsp;&nbsp; γ = ρ g &nbsp;&nbsp; SG = ρ / ρ<sub>water</sub> &nbsp;&nbsp; v = 1 / ρ<br>
+water: ρ = 1000 kg/m³, γ = 9810 N/m³ &nbsp;&nbsp; mercury: SG = 13.6 &nbsp;&nbsp; air (20 °C, 1 atm): ρ ≈ 1.2 kg/m³</div>
+
+<h2>2. Viscosity <span class="ar">اللزوجة</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p><b>اللزوجة</b> هي مقاومة المائع للجريان، أي «احتكاكه الداخلي». في كثير من الموائع (الماء والهواء والزيوت) يتناسب إجهاد القص طردياً مع تدرج السرعة؛ ثابت التناسب هو <b>اللزوجة الديناميكية</b> <span class="ltr">μ</span>. هذا هو <b>قانون نيوتن للزوجة</b>، والموائع التي تطيعه تسمى <b>نيوتونية</b>.</p>
+    <p>وحدة <span class="ltr">μ</span> في SI هي <span class="ltr">Pa·s = N·s/m²</span>، وفي cgs <b>البويز</b> (<span class="ltr">1 P = 0.1 Pa·s</span>). أما <b>اللزوجة الكينماتية</b> <span class="ltr">ν = μ/ρ</span> فوحدتها <span class="ltr">m²/s</span> أو <b>الستوك</b> (<span class="ltr">1 St = 10⁻⁴ m²/s</span>).</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p><b>Viscosity</b> is a fluid's resistance to flow, its "internal friction". In many fluids (water, air, oils) the shear stress is proportional to the velocity gradient; the constant is the <b>dynamic viscosity</b> μ. This is <b>Newton's law of viscosity</b>, and fluids that obey it are called <b>Newtonian</b>.</p>
+    <p>The SI unit of μ is Pa·s = N·s/m²; the cgs unit is the <b>poise</b> (1 P = 0.1 Pa·s). <b>Kinematic viscosity</b> ν = μ/ρ is in m²/s or <b>stokes</b> (1 St = 10⁻⁴ m²/s).</p>
+  </div>
+</div>
+<div class="eq">τ = μ · du/dy &nbsp;&nbsp;&nbsp; thin film between plates: τ = μ U / y, &nbsp; F = τ A<br>
+ν = μ / ρ &nbsp;&nbsp; water 20 °C: μ = 1.0 × 10<sup>−3</sup> Pa·s (1 cP), ν = 1.0 × 10<sup>−6</sup> m²/s</div>
+
+<div class="calc" data-spec='{"title":"Plate sliding on an oil film","titleAr":"لوح ينزلق فوق طبقة زيت","inputs":[{"k":"mu","label":"μ","unit":"Pa·s","v":0.3,"min":0.001,"max":1.5,"step":0.001,"d":3},{"k":"U","label":"speed U","unit":"m/s","v":1.5,"min":0.1,"max":5,"step":0.1,"d":1},{"k":"y","label":"film y","unit":"mm","v":1.0,"min":0.1,"max":5,"step":0.1,"d":1},{"k":"A","label":"area A","unit":"m²","v":0.4,"min":0.05,"max":2,"step":0.05,"d":2}],"out":[{"label":"du/dy","unit":"1/s","f":"U/(y/1000)"},{"label":"τ","unit":"Pa","f":"mu*U/(y/1000)"},{"label":"F","unit":"N","f":"mu*U/(y/1000)*A","bar":2000},{"label":"power F·U","unit":"W","f":"mu*U*U/(y/1000)*A"}],"note":"Halve the film thickness and the force doubles: the gradient U/y doubles. This is why bearings are designed with a controlled oil gap."}'></div>
+
+<h2>3. Temperature and viscosity <span class="ar">تأثير درجة الحرارة</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>عند رفع درجة الحرارة <b>تقل لزوجة السوائل</b> لأن قوى التماسك بين الجزيئات تضعف، بينما <b>تزداد لزوجة الغازات</b> لأن الجزيئات تتحرك أسرع وتتبادل الزخم بين الطبقات أكثر. حرّك المنزلق أدناه وراقب الاتجاهين المتعاكسين.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>As temperature rises, <b>liquid viscosity falls</b> because the cohesive forces between molecules weaken, while <b>gas viscosity rises</b> because faster molecules carry more momentum between layers. Move the slider and watch the two go opposite ways.</p>
+  </div>
+</div>
+<div class="calc" data-spec='{"title":"Water vs air: viscosity with temperature","titleAr":"لزوجة الماء والهواء مع الحرارة","inputs":[{"k":"T","label":"temperature","unit":"°C","v":20,"min":0,"max":100,"step":1,"d":0}],"out":[{"label":"μ water","unit":"mPa·s","f":"2.414e-2*pow(10,247.8/(T+273.15-140))","bar":1.8},{"label":"ν water","unit":"mm²/s","f":"2.414e-2*pow(10,247.8/(T+273.15-140))/(1000-0.0036*pow(T-4,2)-0.00002*pow(T-4,3))*1000"},{"label":"μ air","unit":"μPa·s","f":"17.16*pow((T+273.15)/273.15,1.5)*(273.15+110.4)/(T+273.15+110.4)","bar":22},{"label":"ν air (1 atm)","unit":"mm²/s","f":"17.16*pow((T+273.15)/273.15,1.5)*(273.15+110.4)/(T+273.15+110.4)/(101325/(287*(T+273.15)))"}],"note":"Water: Vogel-type fit μ = 2.414×10⁻⁵·10^(247.8/(T−140)) Pa·s (T in K). Air: Sutherland law. Both are standard correlations, accurate to about 1–2 % here."}'></div>
+
+<!--MACHINE:journal-->
+<div class="pair">
+  <div class="ar-block"><span class="tag">جرّب بنفسك</span>
+    <ol>
+      <li>عند <span class="ltr">20 °C</span> يطابق الزيت المثال المحلول: <span class="ltr">μ = νρ = 0.1056 Pa·s</span>، و<span class="ltr">F = 39.6 N</span>. تحقق من الرقمين.</li>
+      <li>سخّن الزيت إلى <span class="ltr">60 °C</span>: كيف تتغير اللزوجة والقوة؟ وما علاقة ذلك بالقسم 3؟</li>
+      <li>اقرأ خلية الحمل تحت ذراع العزم، واحسب منها <span class="ltr">F = F<sub>cell</sub> × 0.2 / 0.05</span>.</li>
+      <li>اضغط <b>Use ν instead of μ</b>: بكم مرة يصغر الجواب؟ ولماذا العدد هو بالضبط <span class="ltr">ρ</span>؟</li>
+    </ol>
+  </div>
+  <div class="en-block"><span class="tag">Try it</span>
+    <ol>
+      <li>At 20 °C the oil is the worked example: μ = νρ = 0.1056 Pa·s and F = 39.6 N. Check both numbers.</li>
+      <li>Warm the oil to 60 °C: how do viscosity and force change? How does this link to section 3?</li>
+      <li>Read the load cell under the torque arm and work back: F = F<sub>cell</sub> × 0.2 / 0.05.</li>
+      <li>Press <b>Use ν instead of μ</b>: by what factor is the answer too small? Why is that factor exactly ρ?</li>
+    </ol>
+    <p class="text-sm" style="opacity:.75">The example's ν is taken at 20 °C (the lesson gives no temperature). The shaft size (Ø 100 mm, sleeve 477 mm so that A = 0.15 m²), the torque arm and the temperature law μ(T) (Andrade form, B = 3,500 K, typical mineral oil) are assumed. Shaft spin is shown 1:10.</p>
+  </div>
+</div>
+
+<h2>4. Vocabulary <span class="ar">المصطلحات</span></h2>
+<div class="scroll"><table><thead><tr><th>English</th><th class="ar">العربية</th><th>Simple meaning</th></tr></thead><tbody>
+  <tr><td>Density ρ</td><td class="ar">الكثافة</td><td>Mass per volume, kg/m³.</td></tr>
+  <tr><td>Specific weight γ</td><td class="ar">الوزن النوعي</td><td>Weight per volume, N/m³.</td></tr>
+  <tr><td>Specific gravity SG</td><td class="ar">الثقل النوعي / الكثافة النسبية</td><td>ρ/ρ<sub>water</sub>, no units.</td></tr>
+  <tr><td>Specific volume v</td><td class="ar">الحجم النوعي</td><td>1/ρ, m³/kg.</td></tr>
+  <tr><td>Dynamic viscosity μ</td><td class="ar">اللزوجة الديناميكية</td><td>τ/(du/dy), Pa·s.</td></tr>
+  <tr><td>Kinematic viscosity ν</td><td class="ar">اللزوجة الكينماتية</td><td>μ/ρ, m²/s.</td></tr>
+  <tr><td>Newtonian fluid</td><td class="ar">مائع نيوتوني</td><td>τ is proportional to du/dy.</td></tr>
+  <tr><td>Poise, stoke</td><td class="ar">بويز، ستوك</td><td>cgs units of μ and ν.</td></tr>
+</tbody></table></div>
+
+<h2>5. Worked example <span class="ar">مثال محلول</span></h2>
+<div class="q problem"><p><b>Problem.</b> An oil has SG = 0.88 and ν = 1.2 × 10⁻⁴ m²/s. Find ρ, γ, v and μ (in Pa·s and poise). A shaft sleeve 0.15 m² rides on a 0.8 mm film of this oil at 2 m/s: what force is needed?</p>
+<p class="ar-block small"><b>المسألة.</b> زيت كثافته النسبية <span class="ltr">0.88</span> ولزوجته الكينماتية <span class="ltr">1.2 × 10⁻⁴ m²/s</span>: احسب <span class="ltr">ρ, γ, v, μ</span>، ثم القوة اللازمة لتحريك جلبة مساحتها <span class="ltr">0.15 m²</span> فوق طبقة <span class="ltr">0.8 mm</span> بسرعة <span class="ltr">2 m/s</span>.</p></div>
+<div class="step"><div class="n">1</div><div class="body"><b>Density family.</b>
+<div class="eq">ρ = SG × 1000 = 880 kg/m³ &nbsp; γ = 880 × 9.81 = 8633 N/m³ &nbsp; v = 1/880 = 1.136 × 10<sup>−3</sup> m³/kg</div></div></div>
+<div class="step"><div class="n">2</div><div class="body"><b>Dynamic viscosity.</b>
+<div class="eq">μ = ν ρ = 1.2 × 10<sup>−4</sup> × 880 = 0.1056 Pa·s = 1.056 P</div></div></div>
+<div class="step"><div class="n">3</div><div class="body"><b>Film force.</b>
+<div class="eq">τ = μ U / y = 0.1056 × 2 / 0.0008 = 264 Pa &nbsp;→ &nbsp;F = τ A = 264 × 0.15 = 39.6 N</div></div></div>
+
+<h2>6. Practice <span class="ar">تمارين</span></h2>
+<div class="q"><span class="lvl">Q1 · easy · سهل</span><p>5 L of a liquid weighs 40 N. Find ρ, γ and SG.</p><p class="ar-block small"><span class="ltr">5 L</span> من سائل وزنها <span class="ltr">40 N</span>: احسب <span class="ltr">ρ, γ, SG</span>.</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q2 · medium · متوسط</span><p>Glycerin at 20 °C has μ = 1.49 Pa·s and ρ = 1260 kg/m³. Find ν in m²/s and in stokes. Is it about 1000× more viscous than water?</p><p class="ar-block small">احسب اللزوجة الكينماتية للغليسرين وقارنها بالماء.</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q3 · harder · أصعب</span><p>(Book problem type 2.5) The velocity in a film is u = 4y − y² (u in m/s, y in m, 0 ≤ y ≤ 0.02). With μ = 0.5 Pa·s, find τ at the wall (y = 0) and at y = 0.02 m.</p><p class="ar-block small">توزيع السرعة <span class="ltr">u = 4y − y²</span>: احسب إجهاد القص عند الجدار وعند <span class="ltr">y = 0.02 m</span>.</p><textarea></textarea></div>
+
+<h2>7. Understanding check <span class="ar">اختبر فهمك</span></h2>
+<ol><li>Why does engine oil feel thinner when the engine is hot? <span class="ar-inline">لماذا يصبح زيت المحرك أخف عند السخونة؟</span></li>
+<li>Which has the larger kinematic viscosity at 20 °C, water or air? Use the calculator. <span class="ar-inline">أيهما أكبر لزوجة كينماتية: الماء أم الهواء؟</span></li></ol>

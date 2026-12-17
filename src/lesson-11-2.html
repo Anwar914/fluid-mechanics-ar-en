@@ -1,0 +1,78 @@
+<p class="eyebrow">Module 11 · Lesson 2</p>
+<h1>The boundary layer: Blasius and von Kármán</h1>
+<p class="h1-ar">الطبقة المتاخمة: حل بلاسيوس وتحليل فون كارمان</p>
+<p class="source">Source: Al-Kamil, <em>Fluid Mechanics</em>, 3rd ed., §11.5 Boundary Layer (p. 554), §11.6 Boundary Layer Equations (p. 555), §11.7 Blasius Solution (p. 556), §11.8 Von Kármán Analysis (p. 559), §11.9 Von Kármán Solution (p. 562).</p>
+
+<div class="goals">
+  <div><h3>Learning goals</h3><ul>
+    <li>Explain Prandtl's idea: viscosity matters only in a thin layer near the wall.</li>
+    <li>Use Blasius' results for a laminar boundary layer on a flat plate.</li>
+    <li>Use von Kármán's momentum-integral method, and the turbulent boundary-layer results.</li></ul>
+    <div class="ar-block" style="margin-top:10px"><ul><li>شرح فكرة برانتل.</li><li>استعمال نتائج بلاسيوس للطبقة المتاخمة الطباقية.</li><li>استعمال طريقة فون كارمان ونتائج الطبقة الاضطرابية.</li></ul></div></div>
+  <div><h3>Prerequisites</h3><ul><li>Lesson 11.1; boundary layer in pipes (5.1); drag (10.1).</li></ul><div class="ar-block" style="margin-top:10px"><ul><li>الدروس 11.1 و5.1 و10.1.</li></ul></div></div>
+</div>
+
+<h2>1. Prandtl's boundary layer <span class="ar">طبقة برانتل المتاخمة</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>اقترح برانتل (1904) تقسيم الجريان حول جسم إلى منطقتين: <b>طبقة متاخمة</b> رقيقة جداً قرب الجدار تتغير فيها السرعة من صفر (عدم الانزلاق) إلى سرعة التيار الحر، وتكون فيها اللزوجة مهمة؛ و<b>جريان خارجي</b> يمكن معاملته كعديم اللزوجة (أويلر وبرنولي). نعرّف سمك الطبقة <span class="ltr">δ</span> بالارتفاع الذي تصل فيه السرعة إلى 99 % من سرعة التيار الحر. على صفيحة مستوية تبدأ الطبقة طباقية، ثم تتحول إلى اضطرابية عند <span class="ltr">Re<sub>x</sub> ≈ 5 × 10⁵</span>.</p>
+    <p>داخل الطبقة الرقيقة يمكن إهمال بعض حدود نافير–ستوكس، فنحصل على <b>معادلات الطبقة المتاخمة</b> الأبسط. حلّها <b>بلاسيوس</b> بدقة للصفيحة المستوية، وقدّم <b>فون كارمان</b> طريقة تقريبية بتكامل معادلة الزخم عبر الطبقة مع افتراض شكل لتوزيع السرعة.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>Prandtl (1904) split the flow around a body into two regions: a very thin <b>boundary layer</b> near the wall where the velocity rises from zero (no slip) to the free-stream speed and viscosity matters, and an <b>outer flow</b> that can be treated as inviscid (Euler, Bernoulli). The thickness δ is where the velocity reaches 99 % of the free stream. On a flat plate the layer starts laminar and turns turbulent near Re<sub>x</sub> ≈ 5 × 10⁵.</p>
+    <p>Inside the thin layer some Navier–Stokes terms can be dropped, leaving the simpler <b>boundary-layer equations</b>. <b>Blasius</b> solved them exactly for a flat plate; <b>von Kármán</b> gave an approximate method that integrates the momentum equation across the layer with an assumed velocity profile.</p>
+  </div>
+</div>
+<div class="eq">Re<sub>x</sub> = U x/ν &nbsp;&nbsp; laminar (Blasius): δ = 5.0 x/√Re<sub>x</sub>, &nbsp; local c<sub>f</sub> = 0.664/√Re<sub>x</sub>, &nbsp; plate average C<sub>f</sub> = 1.328/√Re<sub>L</sub><br>
+von Kármán with a cubic profile: δ = 4.64 x/√Re<sub>x</sub> (close to Blasius)<br>
+turbulent (1/7 law, from the leading edge): δ = 0.37 x/Re<sub>x</sub><sup>0.2</sup>, &nbsp; C<sub>f</sub> = 0.074/Re<sub>L</sub><sup>0.2</sup> &nbsp;&nbsp; drag per side F = C<sub>f</sub> (½ρU²) b L</div>
+
+<div class="calc" data-spec='{"title":"Flat-plate boundary layer","titleAr":"الطبقة المتاخمة على صفيحة مستوية","inputs":[{"k":"U","label":"free stream U","unit":"m/s","v":3,"min":0.1,"max":60,"step":0.1,"d":1},{"k":"x","label":"distance x","unit":"m","v":0.5,"min":0.01,"max":10,"step":0.01,"d":2},{"k":"nu","label":"ν","unit":"mm²/s","v":15,"min":0.1,"max":100,"step":0.1,"d":1},{"k":"r","label":"ρ","unit":"kg/m³","v":1.2,"min":0.5,"max":1500,"step":0.1,"d":1}],"out":[{"label":"Re_x","unit":"","f":"U*x/(nu*1e-6)"},{"label":"state","unit":"","f":"U*x/(nu*1e-6)<5e5?\"laminar\":\"turbulent\""},{"label":"δ","unit":"mm","f":"(U*x/(nu*1e-6)<5e5?5*x/sqrt(U*x/(nu*1e-6)):0.37*x/pow(U*x/(nu*1e-6),0.2))*1000","bar":200},{"label":"plate drag per side, per m width","unit":"N","f":"(U*x/(nu*1e-6)<5e5?1.328/sqrt(U*x/(nu*1e-6)):0.074/pow(U*x/(nu*1e-6),0.2))*0.5*r*U*U*x"}],"note":"Air by default (ν = 15 mm²/s). Use ν = 1 and ρ = 1000 for water. For a turbulent result the whole plate is treated as turbulent from the leading edge (a common simplification)."}'></div>
+
+<!--MACHINE:blayer-->
+<div class="pair">
+  <div class="ar-block"><span class="tag">جرّب بنفسك</span>
+    <ol>
+      <li>عند <span class="ltr">3 m/s</span>: <span class="ltr">Re_x = 1.0×10⁵</span> و<span class="ltr">δ = 7.9 mm</span> عند <span class="ltr">0.5 m</span>، كما في المثال المحلول.</li>
+      <li>نقطة التحول عند <span class="ltr">x_cr = 2.5 m</span>. زِد السرعة: لماذا تقترب نقطة التحول من الحافة الأمامية؟</li>
+      <li>ضاعف السرعة: بأي نسبة يقل <span class="ltr">δ</span>؟</li>
+      <li>اضغط <b>Add a trip wire</b>: لماذا تصبح الطبقة أسمك والمقاومة أكبر؟</li>
+    </ol>
+  </div>
+  <div class="en-block"><span class="tag">Try it</span>
+    <ol>
+      <li>At 3 m/s: Re_x = 1.0×10⁵ and δ = 7.9 mm at 0.5 m, as in the worked example.</li>
+      <li>Transition sits at x_cr = 2.5 m. Raise the speed: why does it move towards the leading edge?</li>
+      <li>Double the speed: by what factor does δ shrink?</li>
+      <li>Press <b>Add a trip wire</b>: why is the layer thicker and the drag higher?</li>
+    </ol>
+    <p class="text-sm" style="opacity:.75">Assumed: the tunnel and the 3 m × 1 m plate. δ is drawn 10× thicker. Turbulent parts use δ = 0.37x/Re^0.2 from the leading edge; the drag shown is for the first 0.5 m, one side, 1 m wide.</p>
+  </div>
+</div>
+
+<h2>2. Vocabulary <span class="ar">المصطلحات</span></h2>
+<div class="scroll"><table><thead><tr><th>English</th><th class="ar">العربية</th><th>Simple meaning</th></tr></thead><tbody>
+  <tr><td>Boundary layer thickness δ</td><td class="ar">سمك الطبقة المتاخمة</td><td>Where u = 0.99 U.</td></tr>
+  <tr><td>Free stream</td><td class="ar">التيار الحر</td><td>Flow outside the boundary layer.</td></tr>
+  <tr><td>Leading edge</td><td class="ar">الحافة الأمامية</td><td>Where the plate starts.</td></tr>
+  <tr><td>Skin-friction coefficient c<sub>f</sub></td><td class="ar">معامل احتكاك السطح</td><td>τ<sub>w</sub>/(½ρU²).</td></tr>
+  <tr><td>Blasius solution</td><td class="ar">حل بلاسيوس</td><td>Exact laminar flat-plate solution.</td></tr>
+  <tr><td>Momentum integral (von Kármán)</td><td class="ar">تكامل الزخم (فون كارمان)</td><td>Approximate method with an assumed profile.</td></tr>
+  <tr><td>Transition</td><td class="ar">التحول</td><td>Laminar to turbulent, Re<sub>x</sub> ≈ 5×10⁵.</td></tr>
+</tbody></table></div>
+
+<h2>3. Worked example <span class="ar">مثال محلول</span></h2>
+<div class="q problem"><p><b>Problem.</b> Air (ν = 1.5 × 10⁻⁵ m²/s, ρ = 1.2 kg/m³) flows at 3 m/s along a flat plate. Find δ at x = 0.5 m, the distance where transition starts, and the drag on one side of the first 0.5 m (width 1 m).</p>
+<p class="ar-block small"><b>المسألة.</b> هواء بسرعة <span class="ltr">3 m/s</span> على صفيحة: احسب السمك عند <span class="ltr">0.5 m</span> ومكان التحول وقوة الجر.</p></div>
+<div class="step"><div class="n">1</div><div class="body"><b>Reynolds number.</b><div class="eq">Re<sub>x</sub> = 3 × 0.5 / 1.5×10<sup>−5</sup> = 1.0 × 10⁵ → laminar</div></div></div>
+<div class="step"><div class="n">2</div><div class="body"><b>Thickness (Blasius).</b><div class="eq">δ = 5.0 × 0.5 / √10⁵ = 2.5 / 316.2 = 7.9 mm</div></div></div>
+<div class="step"><div class="n">3</div><div class="body"><b>Transition and drag.</b><div class="eq">x<sub>cr</sub> = 5×10⁵ × 1.5×10<sup>−5</sup>/3 = 2.5 m<br>C<sub>f</sub> = 1.328/316.2 = 0.0042 → F = 0.0042 × 0.5 × 1.2 × 9 × 0.5 × 1 = 0.0113 N</div></div></div>
+
+<h2>4. Practice <span class="ar">تمارين</span></h2>
+<div class="q"><span class="lvl">Q1 · easy · سهل</span><p>If x increases fourfold in a laminar layer, how does δ change? And c<sub>f</sub>?</p><p class="ar-block small">كيف يتغير السمك ومعامل الاحتكاك إذا زادت المسافة أربع مرات؟</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q2 · medium · متوسط</span><p>Water (ν = 10⁻⁶ m²/s) flows at 0.5 m/s past a 1 m plate. Is the layer laminar at the end? Find δ there and the drag per side per metre width.</p><p class="ar-block small">ماء على صفيحة طولها <span class="ltr">1 m</span>: احسب السمك والجر.</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q3 · harder · أصعب</span><p>Use von Kármán's momentum integral with the linear profile u/U = y/δ to find δ(x). Compare the constant with Blasius' 5.0.</p><p class="ar-block small">استعمل طريقة فون كارمان مع توزيع خطي وقارن بنتيجة بلاسيوس.</p><textarea></textarea></div>
+
+<h2>5. Understanding check <span class="ar">اختبر فهمك</span></h2>
+<ol><li>Why can we use Bernoulli outside the boundary layer but not inside it? <span class="ar-inline">لماذا نستعمل برنولي خارج الطبقة لا داخلها؟</span></li>
+<li>Why does a turbulent boundary layer grow faster than a laminar one? <span class="ar-inline">لماذا تنمو الطبقة الاضطرابية أسرع؟</span></li></ol>

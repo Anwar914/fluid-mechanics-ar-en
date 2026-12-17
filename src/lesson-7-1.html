@@ -1,0 +1,107 @@
+<p class="eyebrow">Module 7 · Lesson 1</p>
+<h1>Pitot tube, orifice meter and Venturi meter</h1>
+<p class="h1-ar">أنبوب بيتوت والمقياس الفوهي ومقياس فنتشوري</p>
+<p class="source">Source: Al-Kamil, <em>Fluid Mechanics</em>, 3rd ed., §7.1 Introduction (p. 367), Pitot tube (§7.2), §7.3 Orifice Meter (p. 372), §7.4 Venturi Meter (p. 378).</p>
+
+<div class="goals">
+  <div><h3>Learning goals</h3><ul>
+    <li>Measure local velocity with a Pitot-static tube.</li>
+    <li>Derive the flow equation of a differential-pressure meter from Bernoulli and continuity.</li>
+    <li>Compare the orifice and Venturi meters (C<sub>d</sub>, permanent loss, cost).</li></ul>
+    <div class="ar-block" style="margin-top:10px"><ul><li>قياس السرعة الموضعية بأنبوب بيتوت.</li><li>اشتقاق معادلة مقاييس فرق الضغط.</li><li>المقارنة بين المقياس الفوهي ومقياس فنتشوري.</li></ul></div></div>
+  <div><h3>Prerequisites</h3><ul><li>Bernoulli and continuity (4.3–4.4); manometers (3.2).</li></ul><div class="ar-block" style="margin-top:10px"><ul><li>الدروس 4.3–4.4 و3.2.</li></ul></div></div>
+</div>
+
+<h2>1. Pitot tube <span class="ar">أنبوب بيتوت</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>أنبوب بيتوت أنبوب صغير فتحته مواجهة للجريان. يتوقف المائع عند فتحته (<b>نقطة الركود</b>)، فيقيس <b>الضغط الكلي</b> (الركودي). وفتحات جانبية موازية للجريان تقيس <b>الضغط الساكن</b>. الفرق بينهما هو الضغط الديناميكي <span class="ltr">½ρu²</span>، ومنه نحسب السرعة <b>عند نقطة واحدة</b>. لإيجاد التصريف نقيس عند عدة نقاط عبر المقطع.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>A Pitot tube is a small tube whose opening faces the flow. The fluid stops at the opening (the <b>stagnation point</b>), so it reads the <b>total</b> (stagnation) pressure. Side holes parallel to the flow read the <b>static</b> pressure. Their difference is the dynamic pressure ½ρu², which gives the velocity <b>at one point</b>. For the flow rate, traverse several points across the section.</p>
+  </div>
+</div>
+<div class="eq">u = C √(2 (P₀ − P)/ρ) &nbsp;&nbsp; with a manometer of liquid ρ<sub>m</sub>: u = C √(2 g Δh (ρ<sub>m</sub> − ρ)/ρ), &nbsp; C ≈ 0.98–1</div>
+
+<!--MACHINE:pitot-->
+<div class="pair">
+  <div class="ar-block"><span class="tag">جرّب بنفسك</span>
+    <ol>
+      <li>على المحور وبسرعة <span class="ltr">25.6 m/s</span> يقرأ المانومتر <span class="ltr">40 mm</span> ماء: هذه أرقام التمرين Q1 أدناه. حاول حله قبل أن تنظر.</li>
+      <li>حرّك المجس نحو الجدار (<span class="ltr">y/R = 0.8</span>): لماذا تقل السرعة؟ قارن بالسرعة المتوسطة <span class="ltr">V</span> المكتوبة عند منحنى السرعة.</li>
+      <li>ضاعف سرعة المروحة: كم تتوقع أن تصبح قراءة المانومتر؟ (<span class="ltr">Δh ∝ u²</span>)</li>
+      <li>اضغط <b>Yaw the probe</b>: المجس مائل <span class="ltr">35°</span> عن اتجاه الجريان فيقرأ سرعة أقل من الحقيقية.</li>
+    </ol>
+  </div>
+  <div class="en-block"><span class="tag">Try it</span>
+    <ol>
+      <li>On the axis at 25.6 m/s the manometer reads 40 mm of water: these are the numbers of practice question Q1 below. Try Q1 before you look.</li>
+      <li>Move the probe towards the wall (y/R = 0.8): why does the speed fall? Compare with the mean velocity V shown at the profile.</li>
+      <li>Double the fan speed: predict the new reading first (Δh ∝ u²).</li>
+      <li>Press <b>Yaw the probe</b>: the probe is turned 35° to the flow and reads too low.</li>
+    </ol>
+    <p class="text-sm" style="opacity:.75">The 1/7 power-law profile and the cos² yaw error are simplified models; the duct and fan sizes are assumed. The streaks move at 1/40 of the real speed, the fan at 1/30.</p>
+  </div>
+</div>
+
+<h2>2. Orifice and Venturi meters <span class="ar">المقياس الفوهي ومقياس فنتشوري</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>كلا المقياسين يضيّق الجريان، فتزداد السرعة وينخفض الضغط (برنولي)، ونقيس فرق الضغط بين المقطع الأصلي والمقطع الضيق. بتطبيق برنولي والاتصال نحصل على التصريف النظري، ونضربه في <b>معامل التصريف</b> <span class="ltr">C<sub>d</sub></span>.</p>
+    <p><b>المقياس الفوهي</b> قرص رقيق بثقب حاد الحافة: رخيص وسهل التركيب، لكن الجريان ينفصل بعده ويكوّن دوامات، فمعامل تصريفه منخفض (<span class="ltr">≈ 0.61</span>) ويسبب <b>فقداً دائماً</b> كبيراً في الضغط. <b>مقياس فنتشوري</b> مخروط متقارب ثم عنق ثم مخروط متباعد طويل: يستعيد معظم الضغط، فمعامله عالٍ (<span class="ltr">≈ 0.98</span>) وفقده صغير، لكنه أغلى وأطول.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>Both meters narrow the flow, so the velocity rises and the pressure falls (Bernoulli); we measure the pressure difference between the pipe and the narrow section. Bernoulli plus continuity gives the ideal flow, which we multiply by the <b>discharge coefficient</b> C<sub>d</sub>.</p>
+    <p>The <b>orifice meter</b> is a thin plate with a sharp-edged hole: cheap and easy to fit, but the flow separates after it and forms eddies, so C<sub>d</sub> is low (≈ 0.61) and the <b>permanent pressure loss</b> is large. The <b>Venturi meter</b> has a converging cone, a throat and a long diverging cone: it recovers most of the pressure, so C<sub>d</sub> is high (≈ 0.98) and the loss is small, but it is longer and costlier.</p>
+  </div>
+</div>
+<div class="eq">Q = C<sub>d</sub> A₂ √(2 ΔP / (ρ (1 − β⁴))), &nbsp; β = d₂/d₁ &nbsp;&nbsp; with a manometer: ΔP = (ρ<sub>m</sub> − ρ) g Δh</div>
+
+<div class="calc" data-spec='{"title":"Orifice vs Venturi on the same pipe","titleAr":"المقياس الفوهي مقابل فنتشوري","inputs":[{"k":"d1","label":"pipe d₁","unit":"mm","v":150,"min":25,"max":600,"step":5,"d":0},{"k":"d2","label":"throat/orifice d₂","unit":"mm","v":75,"min":10,"max":450,"step":1,"d":0},{"k":"dh","label":"Hg manometer Δh","unit":"mm","v":200,"min":1,"max":800,"step":1,"d":0}],"out":[{"label":"β","unit":"","f":"d2/d1","d":3},{"label":"ΔP (water over Hg)","unit":"kPa","f":"12600*9.81*dh/1000/1000"},{"label":"Q Venturi (Cd 0.98)","unit":"L/s","f":"0.98*PI*pow(d2/1000,2)/4*sqrt(2*12600*9.81*dh/1000/(1000*(1-pow(d2/d1,4))))*1000","bar":300},{"label":"Q orifice (Cd 0.61)","unit":"L/s","f":"0.61*PI*pow(d2/1000,2)/4*sqrt(2*12600*9.81*dh/1000/(1000*(1-pow(d2/d1,4))))*1000"}],"note":"Same reading, very different flows: always use the C_d of the meter in front of you. Keep β between about 0.3 and 0.75 for accurate readings."}'></div>
+
+<!--MACHINE:venturi-->
+<div class="pair">
+  <div class="ar-block"><span class="tag">جرّب بنفسك</span>
+    <ol>
+      <li>اترك التصرف على <span class="ltr">31.4 L/s</span>: المانومتر يقرأ <span class="ltr">200 mm</span> زئبق، تماماً كما في المثال المحلول أدناه.</li>
+      <li>ضاعف التصرف إلى <span class="ltr">≈ 44 L/s</span> (√2 مرة): ماذا تتوقع لقراءة المانومتر قبل أن تنظر؟ (<span class="ltr">Δh ∝ Q²</span>)</li>
+      <li>اضغط <b>Cut away</b>: لاحظ أن الخطوط تتسارع في الحلق ويتحول لونها إلى الأزرق (ضغط منخفض)، ثم يعود الضغط جزئياً في المخروط المتباعد.</li>
+      <li>اضغط <b>Open too far</b>: عند <span class="ltr">72 L/s</span> يهبط ضغط الحلق إلى ضغط البخار فيغلي الماء (تكهّف).</li>
+    </ol>
+  </div>
+  <div class="en-block"><span class="tag">Try it</span>
+    <ol>
+      <li>Leave the flow at 31.4 L/s: the manometer reads 200 mm of mercury, exactly as in the worked example below.</li>
+      <li>Raise the flow to about 44 L/s (√2 times): predict the reading before you look (Δh ∝ Q²).</li>
+      <li>Press <b>Cut away</b>: the streaks speed up in the throat and turn blue (low pressure), then the diverging cone recovers most of the pressure.</li>
+      <li>Press <b>Open too far</b>: at 72 L/s the throat pressure falls to the vapour pressure and the water boils (cavitation).</li>
+    </ol>
+    <p class="text-sm" style="opacity:.75">The meter's dimensions and C<sub>d</sub> = 0.98 are the worked example's. The upstream pressure (20 kPa gauge, held constant) and the 12 % permanent loss are assumed typical values; the streaks move at 1/3 of the real speed.</p>
+  </div>
+</div>
+
+<h2>3. Vocabulary <span class="ar">المصطلحات</span></h2>
+<div class="scroll"><table><thead><tr><th>English</th><th class="ar">العربية</th><th>Simple meaning</th></tr></thead><tbody>
+  <tr><td>Pitot(-static) tube</td><td class="ar">أنبوب بيتوت (الساكن)</td><td>Measures point velocity.</td></tr>
+  <tr><td>Stagnation / static / dynamic pressure</td><td class="ar">الضغط الركودي / الساكن / الديناميكي</td><td>Total, local, and ½ρu².</td></tr>
+  <tr><td>Orifice meter</td><td class="ar">المقياس الفوهي</td><td>Plate with a sharp hole.</td></tr>
+  <tr><td>Venturi meter</td><td class="ar">مقياس فنتشوري</td><td>Smooth converging–diverging tube.</td></tr>
+  <tr><td>Vena contracta</td><td class="ar">العنق المنقبض</td><td>Narrowest part of the jet after an orifice.</td></tr>
+  <tr><td>Permanent pressure loss</td><td class="ar">الفقد الدائم في الضغط</td><td>Pressure not recovered downstream.</td></tr>
+</tbody></table></div>
+
+<h2>4. Worked example <span class="ar">مثال محلول</span></h2>
+<div class="q problem"><p><b>Problem.</b> A Venturi meter (150 mm pipe, 75 mm throat, C<sub>d</sub> = 0.98) carries water; a mercury manometer reads 200 mm. Find Q. What would an orifice with the same β and reading pass?</p>
+<p class="ar-block small"><b>المسألة.</b> مقياس فنتشوري ومانومتر زئبقي يقرأ <span class="ltr">200 mm</span>: احسب التصريف، ثم قارن بمقياس فوهي.</p></div>
+<div class="step"><div class="n">1</div><div class="body"><b>Pressure difference.</b><div class="eq">ΔP = (13 600 − 1000) × 9.81 × 0.2 = 24 721 Pa</div></div></div>
+<div class="step"><div class="n">2</div><div class="body"><b>Venturi flow.</b><div class="eq">β = 0.5, 1 − β⁴ = 0.9375, A₂ = 4.418 × 10<sup>−3</sup> m²<br>Q = 0.98 × 4.418×10<sup>−3</sup> × √(2 × 24 721 / (1000 × 0.9375)) = 4.330×10<sup>−3</sup> × 7.262 = 0.0314 m³/s = 31.4 L/s</div></div></div>
+<div class="step"><div class="n">3</div><div class="body"><b>Orifice.</b><div class="eq">Q = 31.4 × 0.61/0.98 = 19.6 L/s</div></div></div>
+
+<h2>5. Practice <span class="ar">تمارين</span></h2>
+<div class="q"><span class="lvl">Q1 · easy · سهل</span><p>A Pitot tube in air (ρ = 1.2 kg/m³) reads 40 mm on a water manometer. Find the air speed.</p><p class="ar-block small">أنبوب بيتوت في الهواء يقرأ <span class="ltr">40 mm</span> ماء: احسب السرعة.</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q2 · medium · متوسط</span><p>Derive Q = C<sub>d</sub>A₂√(2ΔP/(ρ(1−β⁴))) from Bernoulli and continuity.</p><p class="ar-block small">اشتق معادلة التصريف.</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q3 · harder · أصعب</span><p>An orifice (d₂ = 50 mm) in a 100 mm oil line (SG 0.85) gives ΔP = 30 kPa. With C<sub>d</sub> = 0.62, find Q and estimate the permanent loss if about 70 % of ΔP is not recovered.</p><p class="ar-block small">احسب التصريف والفقد الدائم في مقياس فوهي.</p><textarea></textarea></div>
+
+<h2>6. Understanding check <span class="ar">اختبر فهمك</span></h2>
+<ol><li>Why is a Venturi's C<sub>d</sub> close to 1 but an orifice's only about 0.6? <span class="ar-inline">لماذا يختلف معامل التصريف بين المقياسين؟</span></li>
+<li>Does a Pitot tube measure flow rate or velocity? <span class="ar-inline">هل يقيس أنبوب بيتوت التصريف أم السرعة؟</span></li></ol>

@@ -1,0 +1,100 @@
+<p class="eyebrow">Module 3 · Lesson 4</p>
+<h1>Buoyancy, flotation and stability</h1>
+<p class="h1-ar">الطفو واتزان الأجسام العائمة واستقرارها</p>
+<p class="source">Source: Al-Kamil, <em>Fluid Mechanics</em>, 3rd ed., §3.12 Buoyancy (p. 101), §3.13 Flotation Equilibrium (p. 102), §3.14 Stability of Submerged and Floating Bodies (p. 104).</p>
+
+<div class="goals">
+  <div><h3>Learning goals</h3><ul>
+    <li>Use Archimedes' principle: F<sub>B</sub> = ρ g V<sub>displaced</sub>.</li>
+    <li>Find how deep a body floats.</li>
+    <li>Judge stability with the metacentric height GM = BM − BG.</li></ul>
+    <div class="ar-block" style="margin-top:10px"><ul><li>تطبيق مبدأ أرخميدس.</li><li>حساب عمق غطس الجسم الطافي.</li><li>الحكم على الاستقرار بالارتفاع الميتاسنتري.</li></ul></div></div>
+  <div><h3>Prerequisites</h3><ul><li>Lessons 3.1 and 3.3 (pressure with depth, second moment of area).</li></ul><div class="ar-block" style="margin-top:10px"><ul><li>الدرسان 3.1 و3.3.</li></ul></div></div>
+</div>
+
+<h2>1. Archimedes' principle <span class="ar">مبدأ أرخميدس</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>الضغط على الوجه السفلي لجسم مغمور أكبر من الضغط على وجهه العلوي لأنه أعمق، والفرق يعطي قوة صاعدة تسمى <b>قوة الطفو</b>. مقدارها يساوي <b>وزن المائع المزاح</b>: <span class="ltr">F<sub>B</sub> = ρ<sub>f</sub> g V</span>، وتؤثر في <b>مركز الطفو</b> B وهو مركز الحجم المزاح.</p>
+    <p>الجسم <b>يطفو</b> عندما يساوي وزنه قوة الطفو، وعندها يغطس حتى يزيح وزناً من السائل يساوي وزنه.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>The pressure on the bottom of a submerged body is larger than on its top, because it is deeper; the difference is an upward force called <b>buoyancy</b>. It equals the <b>weight of fluid displaced</b>: F<sub>B</sub> = ρ<sub>f</sub> g V, and acts at the <b>centre of buoyancy</b> B, the centroid of the displaced volume.</p>
+    <p>A body <b>floats</b> when its weight equals the buoyancy; it sinks just far enough to displace its own weight of liquid.</p>
+  </div>
+</div>
+
+<h2>2. Stability and the metacentre <span class="ar">الاستقرار والمركز الميتاسنتري</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p><b>الجسم المغمور كلياً</b> مستقر إذا كان مركز ثقله G <b>أسفل</b> مركز الطفو B. أما <b>الجسم الطافي</b> فعند ميله ينتقل B إلى الجهة المنخفضة. خط عمل قوة الطفو الجديدة يقطع محور التماثل في نقطة تسمى <b>المركز الميتاسنتري</b> M. إذا كان M <b>فوق</b> G يولد الطفو عزماً يعيد الجسم (مستقر)، وإذا كان تحته ينقلب.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>A <b>fully submerged</b> body is stable when its centre of gravity G lies <b>below</b> its centre of buoyancy B. A <b>floating</b> body is different: when it tilts, B moves toward the low side. The new line of buoyancy cuts the centre line at the <b>metacentre</b> M. If M is <b>above</b> G, buoyancy makes a righting moment (stable); if below, it capsizes.</p>
+  </div>
+</div>
+<div class="diagram">
+<svg viewBox="0 0 640 230" role="img" aria-label="A floating box tilted by a small angle, its left side down. The centre of buoyancy has moved to the low left side; the vertical buoyancy line through B crosses the box centre line at the metacentre M, above the centre of gravity G, so the couple rights the box.">
+  <rect x="0" y="120" width="640" height="110" fill="#e0f2fe"/><line x1="0" y1="120" x2="640" y2="120" stroke="#0369a1" stroke-width="2"/>
+  <g transform="rotate(-10 320 120)"><rect x="220" y="70" width="200" height="90" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+  <line x1="320" y1="20" x2="320" y2="170" stroke="#64748b" stroke-dasharray="5 4"/></g>
+  <circle cx="318" cy="112" r="5" fill="#0f172a"/><text x="292" y="108">G</text>
+  <circle cx="305" cy="140" r="5" fill="#0369a1"/><text x="276" y="150">B′</text>
+  <line x1="305" y1="215" x2="305" y2="44" stroke="#0369a1" stroke-width="2"/><path d="M305 40l-5 10h10z" fill="#0369a1"/>
+  <line x1="318" y1="112" x2="318" y2="205" stroke="#b45309" stroke-width="2"/><path d="M318 210l-5-10h10z" fill="#b45309"/>
+  <circle cx="305" cy="35" r="5" fill="#b45309"/><text x="312" y="30">M</text>
+  <text x="270" y="200" fill="#0369a1">F_B</text><text x="326" y="200" fill="#b45309">W</text>
+  <text x="440" y="60">M above G → righting couple</text><text x="440" y="80" class="ar">M فوق G ← عزم إرجاع (مستقر)</text>
+  <text x="440" y="110" class="m">GM = BM − BG</text><text x="440" y="130" class="m">BM = I / V</text>
+</svg>
+<p class="cap">I is the second moment of the waterline area about the tilt axis; V is the displaced volume. GM &gt; 0: stable.<span class="ar">‎I‎ عزم القصور الذاتي لمساحة خط الماء، ‎V‎ الحجم المزاح.</span></p>
+</div>
+
+<div class="calc" data-spec='{"title":"Floating rectangular pontoon (uniform material)","titleAr":"طوف مستطيل متجانس","inputs":[{"k":"B","label":"beam B","unit":"m","v":3,"min":0.5,"max":10,"step":0.1,"d":1},{"k":"H","label":"height H","unit":"m","v":2,"min":0.5,"max":10,"step":0.1,"d":1},{"k":"L","label":"length L","unit":"m","v":6,"min":1,"max":30,"step":0.5,"d":1},{"k":"s","label":"body SG","unit":"","v":0.6,"min":0.05,"max":0.99,"step":0.01,"d":2}],"out":[{"label":"draft T","unit":"m","f":"s*H"},{"label":"BM = B²/12T","unit":"m","f":"B*B/(12*s*H)"},{"label":"BG = (H−T)/2","unit":"m","f":"(H-s*H)/2"},{"label":"GM","unit":"m","f":"B*B/(12*s*H)-(H-s*H)/2"},{"label":"verdict","unit":"","f":"B*B/(12*s*H)-(H-s*H)/2>0?\"stable\":\"unstable: it rolls over\""}],"note":"Make the block tall and narrow (B small, H large) and watch GM turn negative. Wide flat hulls are stable; tall narrow ones are not."}'></div>
+
+<!--MACHINE:float-->
+<div class="pair">
+  <div class="ar-block"><span class="tag">جرّب بنفسك</span>
+    <ol>
+      <li>الغاطس <span class="ltr">1.2 m</span> و<span class="ltr">GM = 0.225 m</span>، كما في المثال المحلول. أين تقع النقاط G و B و M؟</li>
+      <li>زد زاوية الميل. إلى أين يتحرك B؟ وما عزم الاستعادة عند <span class="ltr">10°</span>؟</li>
+      <li>عند الزوايا الكبيرة هل يبقى <span class="ltr">GZ ≈ GM sin θ</span> صحيحاً؟</li>
+      <li>اضغط <b>Stand it on its 2 m side</b>: لماذا ينقلب؟</li>
+    </ol>
+  </div>
+  <div class="en-block"><span class="tag">Try it</span>
+    <ol>
+      <li>Draft 1.2 m and GM = 0.225 m, as in the worked example. Where are G, B and M?</li>
+      <li>Increase the heel. Which way does B move? What is the righting moment at 10°?</li>
+      <li>At large angles, does GZ ≈ GM sin θ still hold?</li>
+      <li>Press <b>Stand it on its 2 m side</b>: why does it roll over?</li>
+    </ol>
+    <p class="text-sm" style="opacity:.75">Assumed: basin size and roll damping. GZ comes from the exact heeled section; M is drawn with the small-angle value.</p>
+  </div>
+</div>
+
+<h2>3. Vocabulary <span class="ar">المصطلحات</span></h2>
+<div class="scroll"><table><thead><tr><th>English</th><th class="ar">العربية</th><th>Simple meaning</th></tr></thead><tbody>
+  <tr><td>Buoyancy</td><td class="ar">الطفو / قوة الطفو</td><td>Upward force = weight of displaced fluid.</td></tr>
+  <tr><td>Centre of buoyancy B</td><td class="ar">مركز الطفو</td><td>Centroid of the displaced volume.</td></tr>
+  <tr><td>Centre of gravity G</td><td class="ar">مركز الثقل</td><td>Where the body's weight acts.</td></tr>
+  <tr><td>Draft</td><td class="ar">عمق الغطس</td><td>Depth of the hull below the waterline.</td></tr>
+  <tr><td>Metacentre M</td><td class="ar">المركز الميتاسنتري</td><td>Where the tilted buoyancy line cuts the centre line.</td></tr>
+  <tr><td>Metacentric height GM</td><td class="ar">الارتفاع الميتاسنتري</td><td>Distance G to M; positive means stable.</td></tr>
+</tbody></table></div>
+
+<h2>4. Worked example <span class="ar">مثال محلول</span></h2>
+<div class="q problem"><p><b>Problem.</b> A wooden block (SG 0.6) 3 m wide, 2 m high and 6 m long floats in fresh water. Find the draft and the metacentric height. Is it stable?</p>
+<p class="ar-block small"><b>المسألة.</b> كتلة خشب كثافتها النسبية <span class="ltr">0.6</span> أبعادها <span class="ltr">3 × 2 × 6 m</span> تطفو في ماء عذب: احسب عمق الغطس والارتفاع الميتاسنتري.</p></div>
+<div class="step"><div class="n">1</div><div class="body"><b>Draft from weight = buoyancy.</b><div class="eq">0.6 × 1000 × g × (3 × 2 × 6) = 1000 × g × (3 × T × 6) → T = 0.6 × 2 = 1.2 m</div></div></div>
+<div class="step"><div class="n">2</div><div class="body"><b>Positions above the base.</b><div class="eq">KB = T/2 = 0.6 m, &nbsp; KG = H/2 = 1.0 m → BG = 0.4 m</div></div></div>
+<div class="step"><div class="n">3</div><div class="body"><b>BM and GM (tilting about the long axis).</b><div class="eq">I = L B³ / 12 = 6 × 27 / 12 = 13.5 m⁴, &nbsp; V = 3 × 1.2 × 6 = 21.6 m³<br>BM = 13.5 / 21.6 = 0.625 m → GM = 0.625 − 0.4 = 0.225 m &gt; 0 ✓ stable</div></div></div>
+
+<h2>5. Practice <span class="ar">تمارين</span></h2>
+<div class="q"><span class="lvl">Q1 · easy · سهل</span><p>A 0.2 m³ stone weighs 5 kN in air. What does it weigh fully under water?</p><p class="ar-block small">حجر حجمه <span class="ltr">0.2 m³</span> ووزنه <span class="ltr">5 kN</span>: كم وزنه داخل الماء؟</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q2 · medium · متوسط</span><p>Ice (SG 0.92) floats in sea water (SG 1.025). What fraction of an iceberg is hidden below the surface?</p><p class="ar-block small">ما نسبة الجبل الجليدي المغمورة تحت سطح البحر؟</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q3 · harder · أصعب</span><p>A cylinder of 1 m diameter and 1.2 m height (SG 0.7) floats upright in water. Is it stable? (I = πD⁴/64.)</p><p class="ar-block small">أسطوانة قطرها <span class="ltr">1 m</span> وارتفاعها <span class="ltr">1.2 m</span> تطفو رأسياً: هل هي مستقرة؟</p><textarea></textarea></div>
+
+<h2>6. Understanding check <span class="ar">اختبر فهمك</span></h2>
+<ol><li>Why can a floating ship be stable even when G is above B? <span class="ar-inline">لماذا تستقر السفينة رغم أن G فوق B؟</span></li>
+<li>Does buoyancy depend on the depth of a fully submerged body? <span class="ar-inline">هل تعتمد قوة الطفو على عمق الجسم المغمور كلياً؟</span></li></ol>

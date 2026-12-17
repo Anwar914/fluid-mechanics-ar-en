@@ -1,0 +1,91 @@
+<p class="eyebrow">Module 11 · Lesson 1</p>
+<h1>Differential continuity, Navier–Stokes and Euler equations</h1>
+<p class="h1-ar">معادلة الاتصال التفاضلية ومعادلات نافير–ستوكس وأويلر</p>
+<p class="source">Source: Al-Kamil, <em>Fluid Mechanics</em>, 3rd ed., §11.1 Introduction and §11.2 The Differential Continuity Equation (p. 535), Navier–Stokes equations (§11.3), §11.4 Euler Equation (p. 553); problem 11.5 (Hagen–Poiseuille from the equations), p. 585.</p>
+
+<div class="goals">
+  <div><h3>Learning goals</h3><ul>
+    <li>Derive the continuity equation for a small fluid element and test a velocity field with it.</li>
+    <li>Read each term of the Navier–Stokes equations physically.</li>
+    <li>Reduce them to Euler's equation and solve one exact flow (between plates).</li></ul>
+    <div class="ar-block" style="margin-top:10px"><ul><li>اشتقاق معادلة الاتصال لعنصر صغير واختبار حقل سرعة.</li><li>فهم كل حد في معادلات نافير–ستوكس.</li><li>اختزالها إلى معادلة أويلر وحل جريان دقيق بين لوحين.</li></ul></div></div>
+  <div><h3>Prerequisites</h3><ul><li>Partial derivatives; continuity and momentum on a control volume (4.3, 4.5); viscosity (2.2).</li></ul><div class="ar-block" style="margin-top:10px"><ul><li>المشتقات الجزئية؛ الدروس 4.3 و4.5 و2.2.</li></ul></div></div>
+</div>
+
+<h2>1. Continuity at a point <span class="ar">الاتصال عند نقطة</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>بدل حجم تحكم كبير، نأخذ مكعباً صغيراً جداً <span class="ltr">dx dy dz</span>. الكتلة الداخلة من وجه ناقص الخارجة من الوجه المقابل في الاتجاه <span class="ltr">x</span> هي <span class="ltr">−∂(ρu)/∂x · dx dy dz</span>، وهكذا للاتجاهين الآخرين. مجموعها يساوي معدل زيادة الكتلة داخل المكعب. للمائع غير الانضغاطي تبقى الكثافة ثابتة فنحصل على شرط بسيط: <b>تباعد السرعة يساوي صفراً</b>. أي حقل سرعة لا يحقق هذا الشرط مستحيل فيزيائياً لسائل.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>Instead of a large control volume, take a tiny cube dx dy dz. Mass in through one face minus mass out through the opposite face in x is −∂(ρu)/∂x · dx dy dz, and likewise in y and z. Their sum equals the rate at which mass builds up in the cube. For an incompressible fluid density is constant and we get a simple condition: <b>the divergence of the velocity is zero</b>. Any velocity field that breaks it is physically impossible for a liquid.</p>
+  </div>
+</div>
+<div class="eq">∂ρ/∂t + ∂(ρu)/∂x + ∂(ρv)/∂y + ∂(ρw)/∂z = 0 &nbsp;&nbsp; incompressible: ∂u/∂x + ∂v/∂y + ∂w/∂z = 0 (∇·V = 0)</div>
+
+<h2>2. Navier–Stokes and Euler <span class="ar">نافير–ستوكس وأويلر</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>بتطبيق قانون نيوتن على العنصر نفسه، مع إجهادات لزجة تتبع قانون نيوتن للزوجة، نحصل على <b>معادلات نافير–ستوكس</b>: الكتلة × التعجيل (المحلي + الانتقالي) = قوة الضغط + الجاذبية + قوة اللزوجة. هي أساس كل ميكانيك الموائع، لكن حلها الدقيق ممكن فقط في حالات بسيطة؛ وإلا نحلها عددياً. بإهمال اللزوجة (<span class="ltr">μ = 0</span>) نحصل على <b>معادلة أويلر</b>، التي تعطي برنولي عند تكاملها على خط انسياب (الدرس 4.5).</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>Applying Newton's law to the same element, with viscous stresses that follow Newton's law of viscosity, gives the <b>Navier–Stokes equations</b>: mass × acceleration (local + convective) = pressure force + gravity + viscous force. They underlie all of fluid mechanics, but exact solutions exist only for simple cases; otherwise they are solved numerically. Setting viscosity to zero (μ = 0) gives <b>Euler's equation</b>, which integrates to Bernoulli along a streamline (Lesson 4.5).</p>
+  </div>
+</div>
+<div class="eq">x: ρ(∂u/∂t + u ∂u/∂x + v ∂u/∂y + w ∂u/∂z) = −∂P/∂x + ρ g<sub>x</sub> + μ(∂²u/∂x² + ∂²u/∂y² + ∂²u/∂z²) &nbsp;(same form for y, z)<br>
+vector form: ρ DV/Dt = −∇P + ρg + μ∇²V &nbsp;&nbsp; Euler: ρ DV/Dt = −∇P + ρg</div>
+
+<h2>3. An exact solution: flow between plates <span class="ar">حل دقيق: الجريان بين لوحين</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span><p>لجريان مستقر مكتمل التطور بين لوحين ثابتين متوازيين (المسافة بينهما <span class="ltr">2b</span>) بفعل تدرج ضغط، تبقى فقط حدود الضغط واللزوجة: <span class="ltr">0 = −dP/dx + μ d²u/dy²</span>. بالتكامل مرتين وشرط عدم الانزلاق نحصل على قطع مكافئ. هذا هو نظير معادلة هاغن–بوازوي في الأنبوب (المسألة 11.5 في الكتاب).</p></div>
+  <div class="en-block"><span class="tag">In English</span><p>For steady fully developed flow between two fixed parallel plates (gap 2b) driven by a pressure gradient, only the pressure and viscous terms survive: 0 = −dP/dx + μ d²u/dy². Integrating twice with no slip gives a parabola, the flat-channel cousin of Hagen–Poiseuille in a pipe (book problem 11.5).</p></div>
+</div>
+<div class="eq">u(y) = (1/(2μ)) (−dP/dx) (b² − y²) &nbsp;&nbsp; u<sub>max</sub> = (−dP/dx) b²/(2μ) &nbsp;&nbsp; ū = (2/3) u<sub>max</sub> &nbsp;&nbsp; flow per width q = (2/3)(−dP/dx) b³/μ</div>
+
+<div class="calc" data-spec='{"title":"Pressure-driven flow between parallel plates","titleAr":"جريان بين لوحين متوازيين","inputs":[{"k":"G","label":"−dP/dx","unit":"Pa/m","v":500,"min":1,"max":10000,"step":1,"d":0},{"k":"h","label":"gap 2b","unit":"mm","v":2,"min":0.1,"max":20,"step":0.1,"d":1},{"k":"mu","label":"μ","unit":"mPa·s","v":100,"min":0.5,"max":2000,"step":0.5,"d":1},{"k":"r","label":"ρ","unit":"kg/m³","v":900,"min":500,"max":1500,"step":10,"d":0}],"out":[{"label":"u_max","unit":"mm/s","f":"G*pow(h/2000,2)/(2*mu/1000)*1000"},{"label":"mean ū","unit":"mm/s","f":"G*pow(h/2000,2)/(2*mu/1000)*1000*2/3"},{"label":"q per metre width","unit":"L/(s·m)","f":"2/3*G*pow(h/2000,3)/(mu/1000)*1000","bar":5},{"label":"wall shear τ_w","unit":"Pa","f":"G*h/2000"},{"label":"Re = ρ ū (2b)/μ","unit":"","f":"r*G*pow(h/2000,2)/(2*mu/1000)*2/3*h/1000/(mu/1000)"}],"note":"Valid while laminar. Note q ∝ b³: a gap twice as wide passes eight times the flow, which is why tiny leaks in seals matter so little and wider ones matter so much."}'></div>
+
+<!--MACHINE:continuity-->
+<div class="pair">
+  <div class="ar-block"><span class="tag">جرّب بنفسك</span>
+    <ol>
+      <li>الحقل (أ) <span class="ltr">u = 3x², v = −6xy</span>: حرّك المربع إلى أي مكان. صافي التدفق الخارج يبقى <span class="ltr">0</span>.</li>
+      <li>قارن الأسهم: الأزرق يدخل، الأحمر يخرج. لماذا يتساويان دائماً؟</li>
+      <li>احسب بنفسك <span class="ltr">∂u/∂x</span> و<span class="ltr">∂v/∂y</span> عند مركز المربع وقارن مع النموذج.</li>
+      <li>اضغط <b>Switch to field (b)</b>: لماذا يصبح صافي التدفق <span class="ltr">4</span> في كل مكان؟</li>
+    </ol>
+  </div>
+  <div class="en-block"><span class="tag">Try it</span>
+    <ol>
+      <li>Field (a), u = 3x², v = −6xy: move the square anywhere. The net outflow stays 0.</li>
+      <li>Compare the arrows: blue flows in, red flows out. Why do they always balance?</li>
+      <li>Work out ∂u/∂x and ∂v/∂y at the square’s centre yourself and compare with the model.</li>
+      <li>Press <b>Switch to field (b)</b>: why is the net outflow 4 everywhere?</li>
+    </ol>
+    <p class="text-sm" style="opacity:.75">Assumed: the table and the control volume of 0.2 m × 0.2 m. The dots move at 0.35× the field speed so you can follow them; the fluxes are exact.</p>
+  </div>
+</div>
+
+<h2>4. Vocabulary <span class="ar">المصطلحات</span></h2>
+<div class="scroll"><table><thead><tr><th>English</th><th class="ar">العربية</th><th>Simple meaning</th></tr></thead><tbody>
+  <tr><td>Differential equation</td><td class="ar">معادلة تفاضلية</td><td>Holds at every point.</td></tr>
+  <tr><td>Divergence ∇·V</td><td class="ar">التباعد</td><td>Net outflow per volume.</td></tr>
+  <tr><td>Local / convective acceleration</td><td class="ar">التعجيل المحلي / الانتقالي</td><td>Change in time / change by moving.</td></tr>
+  <tr><td>Material derivative D/Dt</td><td class="ar">المشتقة المادية</td><td>Rate of change following the particle.</td></tr>
+  <tr><td>Navier–Stokes equations</td><td class="ar">معادلات نافير–ستوكس</td><td>Momentum for a viscous fluid.</td></tr>
+  <tr><td>Exact solution</td><td class="ar">حل دقيق</td><td>Analytical solution of the full equations.</td></tr>
+</tbody></table></div>
+
+<h2>5. Worked example <span class="ar">مثال محلول</span></h2>
+<div class="q problem"><p><b>Problem.</b> (a) Is the 2-D field u = 3x², v = −6xy possible for an incompressible fluid? (b) What about u = 2x, v = 2y?</p>
+<p class="ar-block small"><b>المسألة.</b> هل حقلا السرعة ممكنان لمائع غير انضغاطي؟</p></div>
+<div class="step"><div class="n">1</div><div class="body"><b>(a)</b><div class="eq">∂u/∂x = 6x, &nbsp; ∂v/∂y = −6x → sum = 0 ✓ possible</div></div></div>
+<div class="step"><div class="n">2</div><div class="body"><b>(b)</b><div class="eq">∂u/∂x + ∂v/∂y = 2 + 2 = 4 ≠ 0 ✗ impossible (fluid would have to be created at every point)</div></div></div>
+
+<h2>6. Practice <span class="ar">تمارين</span></h2>
+<div class="q"><span class="lvl">Q1 · easy · سهل</span><p>Find v(x, y) so that u = x² − y² satisfies continuity, with v = 0 on y = 0.</p><p class="ar-block small">أوجد <span class="ltr">v</span> بحيث تتحقق معادلة الاتصال.</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q2 · medium · متوسط</span><p>Simplify the x Navier–Stokes equation for steady, fully developed flow between parallel plates and solve it for u(y).</p><p class="ar-block small">بسّط معادلة نافير–ستوكس للجريان بين لوحين وحلها.</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q3 · harder · أصعب</span><p>(Book problem 11.5) Derive the Hagen–Poiseuille equation from the Navier–Stokes equations in cylindrical coordinates.</p><p class="ar-block small">(مسألة 11.5) اشتق معادلة هاغن–بوازوي من معادلات نافير–ستوكس.</p><textarea></textarea></div>
+
+<h2>7. Understanding check <span class="ar">اختبر فهمك</span></h2>
+<ol><li>Which term disappears when we go from Navier–Stokes to Euler? <span class="ar-inline">أي حد يختفي عند الانتقال إلى معادلة أويلر؟</span></li>
+<li>Why are exact solutions so rare? <span class="ar-inline">لماذا الحلول الدقيقة نادرة؟</span></li></ol>

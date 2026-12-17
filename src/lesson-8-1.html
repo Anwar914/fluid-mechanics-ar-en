@@ -1,0 +1,86 @@
+<p class="eyebrow">Module 8 · Lesson 1</p>
+<h1>Power, efficiency and NPSH</h1>
+<p class="h1-ar">القدرة والكفاءة وصافي عمود السحب الموجب</p>
+<p class="source">Source: Al-Kamil, <em>Fluid Mechanics</em>, 3rd ed., §8.1 Introduction (p. 405), power and efficiency, power required to pump a liquid (§8.2–8.3), §8.4 Net Positive Suction Head (NPSH) (p. 414).</p>
+
+<div class="goals">
+  <div><h3>Learning goals</h3><ul>
+    <li>Find the total head a pump must supply from an energy balance.</li>
+    <li>Calculate hydraulic power, shaft power and motor power with their efficiencies.</li>
+    <li>Calculate NPSH available and check it against NPSH required to avoid cavitation.</li></ul>
+    <div class="ar-block" style="margin-top:10px"><ul><li>حساب العمود الكلي اللازم للمضخة.</li><li>حساب القدرة الهيدروليكية وقدرة العمود والمحرك.</li><li>حساب صافي عمود السحب الموجب المتاح لتجنب التكهف.</li></ul></div></div>
+  <div><h3>Prerequisites</h3><ul><li>Energy equation with pump head (4.4); losses (5.2); vapour pressure (2.3).</li></ul><div class="ar-block" style="margin-top:10px"><ul><li>الدروس 4.4 و5.2 و2.3.</li></ul></div></div>
+</div>
+
+<h2>1. Head and power <span class="ar">العمود والقدرة</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>المضخة تضيف طاقة إلى السائل. نعبر عنها بـ<b>العمود الكلي</b> <span class="ltr">H</span>: الفرق في الضغط والسرعة والارتفاع بين مخرجها ومدخلها، أو من معادلة الطاقة بين سطحي خزاني السحب والطرد مع الفقود. <b>القدرة الهيدروليكية</b> هي ما يأخذه السائل فعلاً: <span class="ltr">P<sub>h</sub> = ρgQH</span>. لكن المضخة تحتاج على عمودها قدرة أكبر بسبب احتكاك داخلي وتسرب، ونسبتهما <b>كفاءة المضخة</b>. والمحرك الكهربائي له كفاءته أيضاً.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>A pump adds energy to the liquid, expressed as the <b>total head</b> H: the difference in pressure, velocity and elevation heads between its outlet and inlet, or from an energy balance between the suction and delivery tank surfaces plus the losses. <b>Hydraulic power</b> is what the liquid actually receives: P<sub>h</sub> = ρgQH. The pump needs more power on its shaft because of internal friction and leakage; the ratio is the <b>pump efficiency</b>. The electric motor has its own efficiency.</p>
+  </div>
+</div>
+<div class="eq">H = (z₂ − z₁) + (P₂ − P₁)/(ρg) + h<sub>L,suction</sub> + h<sub>L,delivery</sub> &nbsp;(tank surface to tank surface)<br>
+P<sub>h</sub> = ρ g Q H &nbsp;&nbsp; P<sub>shaft</sub> = P<sub>h</sub>/η<sub>p</sub> &nbsp;&nbsp; P<sub>electric</sub> = P<sub>shaft</sub>/η<sub>m</sub></div>
+
+<h2>2. NPSH and cavitation <span class="ar">صافي عمود السحب الموجب والتكهف</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>أخفض ضغط في المضخة يكون عند مدخل الدافعة. إذا هبط دون ضغط البخار يغلي السائل وتنهار الفقاعات على الريش فتأكلها (<b>التكهف</b>)، مع ضجيج وانخفاض في الأداء. <b>صافي عمود السحب الموجب المتاح</b> <span class="ltr">NPSH<sub>A</sub></span> هو الطاقة الزائدة عن ضغط البخار عند مدخل المضخة، ويعتمد على التركيب. أما <span class="ltr">NPSH<sub>R</sub></span> فيعطيه صانع المضخة. الشرط: <span class="ltr">NPSH<sub>A</sub> &gt; NPSH<sub>R</sub></span> مع هامش أمان (عادة <span class="ltr">0.5–1 m</span> على الأقل).</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>The lowest pressure in a pump is at the impeller eye. If it drops below the vapour pressure, the liquid boils and the bubbles collapse on the vanes and eat them away (<b>cavitation</b>), with noise and lost performance. <b>Net positive suction head available</b>, NPSH<sub>A</sub>, is the energy above vapour pressure at the pump inlet, set by the installation. NPSH<sub>R</sub> comes from the pump maker. The rule: NPSH<sub>A</sub> &gt; NPSH<sub>R</sub>, with a safety margin (usually at least 0.5–1 m).</p>
+  </div>
+</div>
+<div class="eq">NPSH<sub>A</sub> = (P<sub>surface</sub> − P<sub>v</sub>)/(ρg) ± z<sub>s</sub> − h<sub>L,suction</sub> &nbsp;&nbsp; (+ if the liquid surface is above the pump, − if below)</div>
+
+<div class="calc" data-spec='{"title":"Pumping water: power and NPSH","titleAr":"ضخ الماء: القدرة وعمود السحب","inputs":[{"k":"Q","label":"flow Q","unit":"L/s","v":20,"min":1,"max":200,"step":1,"d":0},{"k":"H","label":"total head H","unit":"m","v":30,"min":1,"max":150,"step":1,"d":0},{"k":"ep","label":"pump η","unit":"%","v":70,"min":30,"max":90,"step":1,"d":0},{"k":"zs","label":"suction lift (pump above surface)","unit":"m","v":3,"min":-5,"max":8,"step":0.1,"d":1},{"k":"hs","label":"suction losses","unit":"m","v":0.8,"min":0,"max":5,"step":0.1,"d":1},{"k":"T","label":"water temp.","unit":"°C","v":20,"min":5,"max":95,"step":1,"d":0}],"out":[{"label":"hydraulic power","unit":"kW","f":"1000*9.81*Q/1000*H/1000"},{"label":"shaft power","unit":"kW","f":"1000*9.81*Q/1000*H/1000/(ep/100)","bar":150},{"label":"NPSH_A","unit":"m","f":"(101325-pow(10,8.07131-1730.63/(233.426+T))*133.322)/(1000*9.81)-zs-hs"},{"label":"if NPSH_R = 4 m","unit":"","f":"(101325-pow(10,8.07131-1730.63/(233.426+T))*133.322)/(1000*9.81)-zs-hs>4.5?\"safe\":\"cavitation risk\""}],"note":"Open sump at 1 atm. Warm the water toward 80–90 °C or raise the suction lift and watch NPSH_A collapse: hot liquids are usually fed to pumps from above (flooded suction)."}'></div>
+
+<!--MACHINE:npsh-->
+<div class="pair">
+  <div class="ar-block"><span class="tag">جرّب بنفسك</span>
+    <ol>
+      <li>عند <span class="ltr">z_s = 3 m</span>: <span class="ltr">H = 33 m</span> و<span class="ltr">P_el = 10.3 kW</span> و<span class="ltr">NPSHA = 6.29 m</span>، كما في المثال المحلول.</li>
+      <li>اخفض منسوب الحوض. عند أي ارتفاع سحب يصبح <span class="ltr">NPSHA</span> أقل من <span class="ltr">NPSHR = 3.5 m</span>؟</li>
+      <li>لماذا تزداد القدرة الكهربائية عندما يزيد ارتفاع السحب؟</li>
+      <li>اضغط <b>Pump hot water at 80 °C</b>: لماذا تتكهف المضخة؟</li>
+    </ol>
+  </div>
+  <div class="en-block"><span class="tag">Try it</span>
+    <ol>
+      <li>At z_s = 3 m: H = 33 m, P_el = 10.3 kW and NPSHA = 6.29 m, as in the worked example.</li>
+      <li>Lower the sump level. At what suction lift does NPSHA fall below NPSHR = 3.5 m?</li>
+      <li>Why does the electric power rise when the suction lift grows?</li>
+      <li>Press <b>Pump hot water at 80 °C</b>: why does the pump cavitate?</li>
+    </ol>
+    <p class="text-sm" style="opacity:.75">Assumed: layout, NPSHR = 3.5 m for this pump, hot-water data (P_v 47.4 kPa, ρ 971.8 kg/m³ at 80 °C), suction heads drawn 1:10.</p>
+  </div>
+</div>
+
+<h2>3. Vocabulary <span class="ar">المصطلحات</span></h2>
+<div class="scroll"><table><thead><tr><th>English</th><th class="ar">العربية</th><th>Simple meaning</th></tr></thead><tbody>
+  <tr><td>Total head</td><td class="ar">العمود الكلي</td><td>Energy the pump adds, in metres.</td></tr>
+  <tr><td>Static head</td><td class="ar">العمود الساكن</td><td>Height difference between surfaces.</td></tr>
+  <tr><td>Hydraulic / shaft power</td><td class="ar">القدرة الهيدروليكية / قدرة العمود</td><td>ρgQH / ρgQH/η.</td></tr>
+  <tr><td>Efficiency η</td><td class="ar">الكفاءة</td><td>Useful power ÷ input power.</td></tr>
+  <tr><td>Suction lift / flooded suction</td><td class="ar">رفع السحب / سحب مغمور</td><td>Liquid below / above the pump.</td></tr>
+  <tr><td>NPSH (A / R)</td><td class="ar">صافي عمود السحب الموجب (المتاح / المطلوب)</td><td>Margin above vapour pressure.</td></tr>
+  <tr><td>Cavitation</td><td class="ar">التكهف</td><td>Vapour bubbles forming and collapsing.</td></tr>
+</tbody></table></div>
+
+<h2>4. Worked example <span class="ar">مثال محلول</span></h2>
+<div class="q problem"><p><b>Problem.</b> A pump moves 20 L/s of water at 20 °C from an open sump 3 m below it to a tank 27 m above it (both open). Suction losses are 0.8 m and delivery losses 2.2 m. η<sub>pump</sub> = 70 %, η<sub>motor</sub> = 90 %. Find H, the shaft and electric power, and NPSH<sub>A</sub>.</p>
+<p class="ar-block small"><b>المسألة.</b> مضخة تنقل <span class="ltr">20 L/s</span> من حوض أسفلها بـ<span class="ltr">3 m</span> إلى خزان أعلاها بـ<span class="ltr">27 m</span>: احسب العمود والقدرة وصافي عمود السحب المتاح.</p></div>
+<div class="step"><div class="n">1</div><div class="body"><b>Total head.</b><div class="eq">H = (3 + 27) + 0 + 0.8 + 2.2 = 33 m</div></div></div>
+<div class="step"><div class="n">2</div><div class="body"><b>Power.</b><div class="eq">P<sub>h</sub> = 1000 × 9.81 × 0.020 × 33 = 6475 W &nbsp;→&nbsp; P<sub>shaft</sub> = 6475/0.70 = 9.25 kW &nbsp;→&nbsp; P<sub>el</sub> = 9.25/0.90 = 10.3 kW</div></div></div>
+<div class="step"><div class="n">3</div><div class="body"><b>NPSH available.</b><div class="eq">P<sub>v</sub>(20 °C) = 2.34 kPa &nbsp;→&nbsp; NPSH<sub>A</sub> = (101 325 − 2340)/(1000 × 9.81) − 3 − 0.8 = 10.09 − 3.8 = 6.29 m</div></div></div>
+
+<h2>5. Practice <span class="ar">تمارين</span></h2>
+<div class="q"><span class="lvl">Q1 · easy · سهل</span><p>A pump gives oil (SG 0.85) a head of 50 m at 12 L/s with η = 65 %. Find the shaft power.</p><p class="ar-block small">احسب قدرة العمود لضخ زيت.</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q2 · medium · متوسط</span><p>Water at 80 °C (P<sub>v</sub> = 47.4 kPa) is drawn from an open tank. With suction losses of 1 m and NPSH<sub>R</sub> = 3 m, what is the highest the pump can sit above the surface? Is a suction lift possible at all?</p><p class="ar-block small">ماء ساخن: ما أقصى ارتفاع للمضخة فوق السطح؟</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q3 · harder · أصعب</span><p>Redo the worked example with a 10 % higher flow, assuming losses grow with Q². What happens to H and the power?</p><p class="ar-block small">أعد المثال مع زيادة التصريف 10 %.</p><textarea></textarea></div>
+
+<h2>6. Understanding check <span class="ar">اختبر فهمك</span></h2>
+<ol><li>Why is NPSH<sub>A</sub> lower for hot liquids? <span class="ar-inline">لماذا يقل صافي عمود السحب للسوائل الساخنة؟</span></li>
+<li>Which is larger: shaft power or hydraulic power? Why? <span class="ar-inline">أيهما أكبر: قدرة العمود أم الهيدروليكية؟</span></li></ol>

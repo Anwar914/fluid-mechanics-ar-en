@@ -1,0 +1,105 @@
+<p class="eyebrow">Module 5 · Lesson 4</p>
+<h1>Velocity profiles, non-circular ducts and water hammer</h1>
+<p class="h1-ar">توزيع السرعة والقنوات غير الدائرية والطرق المائي</p>
+<p class="source">Source: Al-Kamil, <em>Fluid Mechanics</em>, 3rd ed., §5.6 Velocity Distribution in Pipes (p. 269, Hagen–Poiseuille eq. 5.43), §5.7 Friction Losses in Non-circular Conduits (p. 278), §5.8 Non-Newtonian fluids in pipes (p. 279), §5.9 Water Hammer (p. 285).</p>
+
+<div class="goals">
+  <div><h3>Learning goals</h3><ul>
+    <li>Derive the parabolic laminar profile and the Hagen–Poiseuille equation.</li>
+    <li>Use the 1/7 power law for turbulent flow.</li>
+    <li>Use the hydraulic diameter for non-circular ducts, and estimate water-hammer pressure.</li></ul>
+    <div class="ar-block" style="margin-top:10px"><ul><li>اشتقاق التوزيع المكافئ ومعادلة هاغن–بوازوي.</li><li>استعمال قانون القدرة 1/7 للجريان الاضطرابي.</li><li>استعمال القطر الهيدروليكي وتقدير ضغط الطرق المائي.</li></ul></div></div>
+  <div><h3>Prerequisites</h3><ul><li>Lessons 5.1–5.2; bulk modulus (2.3); momentum (4.5).</li></ul><div class="ar-block" style="margin-top:10px"><ul><li>الدروس 5.1–5.2 و2.3 و4.5.</li></ul></div></div>
+</div>
+
+<h2>1. Laminar profile <span class="ar">التوزيع في الجريان الطباقي</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>خذ أسطوانة من المائع نصف قطرها <span class="ltr">r</span> وطولها <span class="ltr">L</span>. توازن قوة الضغط مع القص على سطحها يعطي <span class="ltr">τ = (ΔP/L)(r/2)</span>: القص يزداد خطياً من صفر في المركز إلى أقصاه عند الجدار. وبتعويض <span class="ltr">τ = −μ du/dr</span> وتكامل السرعة نحصل على <b>قطع مكافئ</b>: أقصى سرعة في المركز تساوي ضعف السرعة المتوسطة. ومنه <b>معادلة هاغن–بوازوي</b> لهبوط الضغط.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>Take a fluid cylinder of radius r and length L. Balancing the pressure force against the shear on its surface gives τ = (ΔP/L)(r/2): shear grows linearly from zero at the centre to a maximum at the wall. Putting τ = −μ du/dr and integrating gives a <b>parabola</b>: the centre speed is twice the mean speed. From it comes the <b>Hagen–Poiseuille equation</b> for the pressure drop.</p>
+  </div>
+</div>
+<div class="eq">u(r) = u<sub>max</sub> (1 − r²/R²), &nbsp; u<sub>max</sub> = 2 ū &nbsp;&nbsp; ΔP = 32 μ L ū / d² (Hagen–Poiseuille) &nbsp;⇔&nbsp; f = 16/Re<br>
+turbulent (1/7 power law): u = u<sub>max</sub> (y/R)<sup>1/7</sup>, &nbsp; ū ≈ 0.82 u<sub>max</sub> (flatter profile)</div>
+<div class="diagram">
+<svg viewBox="0 0 640 200" role="img" aria-label="Two pipe velocity profiles side by side: laminar is a pointed parabola with centre speed twice the mean; turbulent is blunt and flat, with centre speed about 1.22 times the mean.">
+  <g stroke="#0f172a" stroke-width="3"><line x1="40" y1="30" x2="290" y2="30"/><line x1="40" y1="170" x2="290" y2="170"/><line x1="350" y1="30" x2="600" y2="30"/><line x1="350" y1="170" x2="600" y2="170"/></g>
+  <line x1="80" y1="30" x2="80" y2="170" stroke="#0369a1"/><path d="M80 30 Q320 100 80 170" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+  <line x1="80" y1="100" x2="200" y2="100" stroke="#b45309" stroke-width="2"/><line x1="80" y1="100" x2="140" y2="100" stroke="#0f172a" stroke-dasharray="4 3"/>
+  <text x="150" y="94" class="m">u_max = 2ū</text><text x="60" y="190">laminar · طباقي</text>
+  <line x1="390" y1="30" x2="390" y2="170" stroke="#0369a1"/>
+  <path d="M390 30 C470 34 488 60 490 100 C488 140 470 166 390 170" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="496" y="104" class="m">u_max ≈ 1.22ū</text><text x="370" y="190">turbulent · اضطرابي</text>
+</svg>
+<p class="cap">Laminar flow is a pointed parabola; turbulent mixing flattens the profile.<span class="ar">الخلط الاضطرابي يسطّح توزيع السرعة.</span></p>
+</div>
+
+<h2>2. Non-circular ducts <span class="ar">القنوات غير الدائرية</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span><p>لمقطع مستطيل أو حلقي نستعمل <b>القطر الهيدروليكي</b> <span class="ltr">d<sub>h</sub> = 4A/P</span> (أربعة أضعاف المساحة مقسومة على المحيط المبلل) بدل القطر في رقم رينولدز ومعادلة الاحتكاك. لأنبوب دائري يعطي <span class="ltr">d<sub>h</sub> = d</span>. الطريقة دقيقة جيداً في الجريان الاضطرابي، وأقل دقة في الطباقي.</p></div>
+  <div class="en-block"><span class="tag">In English</span><p>For a rectangular or annular section use the <b>hydraulic diameter</b> d<sub>h</sub> = 4A/P (four times the area over the wetted perimeter) in place of d in Re and the friction equation. For a circle it gives d<sub>h</sub> = d. It works well for turbulent flow, less well for laminar.</p></div>
+</div>
+<div class="eq">rectangle a × b: d<sub>h</sub> = 2ab/(a + b) &nbsp;&nbsp; annulus D₁ (outer), D₂ (inner): d<sub>h</sub> = D₁ − D₂</div>
+
+<h2>3. Water hammer <span class="ar">الطرق المائي</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>إذا أُغلق صمام فجأة في نهاية أنبوب طويل، يتوقف الماء عند الصمام، وينتقل خبر التوقف إلى الخلف كموجة ضغط بسرعة الصوت في الماء <span class="ltr">c</span> (نحو <span class="ltr">1400 m/s</span> في أنبوب صلب). ارتفاع الضغط يحسب من معادلة الزخم (معادلة جوكوفسكي) وقد يفجّر الأنابيب. يكون الإغلاق «سريعاً» إذا كان زمنه أقل من <span class="ltr">2L/c</span>؛ والإغلاق الأبطأ يخفف الضغط.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>If a valve at the end of a long pipe closes suddenly, the water stops at the valve, and the news travels back as a pressure wave at the speed of sound in water c (about 1400 m/s in a rigid pipe). The pressure rise follows from the momentum equation (Joukowsky's equation) and can burst pipes. A closure is "rapid" if it takes less than 2L/c; slower closure reduces the surge.</p>
+  </div>
+</div>
+<div class="eq">ΔP = ρ c Δu &nbsp;&nbsp; c = √(K/ρ) (rigid pipe) &nbsp;&nbsp; rapid closure if t<sub>c</sub> &lt; 2L/c</div>
+
+<div class="calc" data-spec='{"title":"Water hammer on sudden valve closure","titleAr":"الطرق المائي عند الإغلاق المفاجئ","inputs":[{"k":"u","label":"flow speed","unit":"m/s","v":2,"min":0.1,"max":6,"step":0.1,"d":1},{"k":"L","label":"pipe length L","unit":"m","v":500,"min":10,"max":5000,"step":10,"d":0},{"k":"K","label":"bulk modulus","unit":"GPa","v":2.2,"min":0.5,"max":2.4,"step":0.05,"d":2}],"out":[{"label":"wave speed c","unit":"m/s","f":"sqrt(K*1e9/1000)"},{"label":"surge ΔP","unit":"bar","f":"1000*sqrt(K*1e9/1000)*u/1e5","bar":100},{"label":"as water head","unit":"m","f":"sqrt(K*1e9/1000)*u/9.81"},{"label":"critical time 2L/c","unit":"s","f":"2*L/sqrt(K*1e9/1000)"}],"note":"Elastic pipe walls lower c (often 900–1200 m/s in steel, much less in plastic); lower the effective bulk modulus to see the effect."}'></div>
+
+<!--MACHINE:poiseuille-->
+<div class="pair">
+  <div class="ar-block"><span class="tag">جرّب بنفسك</span>
+    <ol>
+      <li>عند <span class="ltr">u = 0.3 m/s</span>: <span class="ltr">Re = 10.1</span> و<span class="ltr">ΔP = 89.4 kPa</span> و<span class="ltr">u_max = 0.6 m/s</span>، كما في المثال المحلول (أ).</li>
+      <li>راقب خط الصبغة: لماذا يصبح قطعاً مكافئاً؟</li>
+      <li>ضاعف السرعة. هل يتضاعف <span class="ltr">ΔP</span> أم يصبح أربعة أضعاف؟</li>
+      <li>اضغط <b>Pump water instead of glycerin</b>: لماذا لا تصلح معادلة بوازوي هنا؟</li>
+    </ol>
+  </div>
+  <div class="en-block"><span class="tag">Try it</span>
+    <ol>
+      <li>At u = 0.3 m/s: Re = 10.1, ΔP = 89.4 kPa and u_max = 0.6 m/s, as in worked example (a).</li>
+      <li>Watch the dye line: why does it become a parabola?</li>
+      <li>Double the velocity. Does ΔP double or grow four times?</li>
+      <li>Press <b>Pump water instead of glycerin</b>: why does the Poiseuille formula no longer work?</li>
+    </ol>
+    <p class="text-sm" style="opacity:.75">Assumed: pipe drawn short and 3× wide, outlet pressure 20 kPa. Turbulent case uses the 1/7-power profile and Blasius. Part (b), the duct, is not modelled.</p>
+  </div>
+</div>
+
+<h2>4. Vocabulary <span class="ar">المصطلحات</span></h2>
+<div class="scroll"><table><thead><tr><th>English</th><th class="ar">العربية</th><th>Simple meaning</th></tr></thead><tbody>
+  <tr><td>Velocity profile</td><td class="ar">توزيع السرعة</td><td>How speed varies across the pipe.</td></tr>
+  <tr><td>Hagen–Poiseuille equation</td><td class="ar">معادلة هاغن–بوازوي</td><td>Laminar ΔP = 32μLū/d².</td></tr>
+  <tr><td>Power-law profile</td><td class="ar">توزيع قانون القدرة</td><td>Turbulent u ∝ y<sup>1/7</sup>.</td></tr>
+  <tr><td>Hydraulic diameter</td><td class="ar">القطر الهيدروليكي</td><td>4A/P.</td></tr>
+  <tr><td>Wetted perimeter</td><td class="ar">المحيط المبلل</td><td>Wall length in contact with fluid.</td></tr>
+  <tr><td>Water hammer</td><td class="ar">الطرق المائي</td><td>Pressure surge from sudden stopping.</td></tr>
+</tbody></table></div>
+
+<h2>5. Worked example <span class="ar">مثال محلول</span></h2>
+<div class="q problem"><p><b>Problem.</b> (a) Glycerin (μ = 1.49 Pa·s, ρ = 1260 kg/m³) flows at 0.3 m/s mean in a 40 mm pipe, 10 m long. Check laminar, then find ΔP and u<sub>max</sub>. (b) Find d<sub>h</sub> for a 0.4 m × 0.2 m duct.</p>
+<p class="ar-block small"><b>المسألة.</b> (أ) غليسرين في أنبوب <span class="ltr">40 mm</span>: تحقق من النظام واحسب هبوط الضغط وأقصى سرعة. (ب) القطر الهيدروليكي لمجرى مستطيل.</p></div>
+<div class="step"><div class="n">1</div><div class="body"><b>Regime.</b><div class="eq">Re = 1260 × 0.3 × 0.04 / 1.49 = 10.1 ≪ 2100 → laminar</div></div></div>
+<div class="step"><div class="n">2</div><div class="body"><b>Hagen–Poiseuille.</b><div class="eq">ΔP = 32 × 1.49 × 10 × 0.3 / 0.04² = 143.04 / 0.0016 = 89 400 Pa = 89.4 kPa &nbsp;&nbsp; u<sub>max</sub> = 0.6 m/s</div></div></div>
+<div class="step"><div class="n">3</div><div class="body"><b>(b)</b><div class="eq">d<sub>h</sub> = 2 × 0.4 × 0.2 / (0.4 + 0.2) = 0.267 m</div></div></div>
+
+<h2>6. Practice <span class="ar">تمارين</span></h2>
+<div class="q"><span class="lvl">Q1 · easy · سهل</span><p>In laminar flow the centre speed is 1.6 m/s. What is the mean speed? Where in the pipe does the fluid move at the mean speed?</p><p class="ar-block small">أقصى سرعة <span class="ltr">1.6 m/s</span>: ما السرعة المتوسطة وأين تحدث؟</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q2 · medium · متوسط</span><p>Find the hydraulic diameter of an annulus between a 100 mm outer and a 60 mm inner pipe, and Re for water at 1.5 m/s in it.</p><p class="ar-block small">القطر الهيدروليكي لمقطع حلقي ورقم رينولدز.</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q3 · harder · أصعب</span><p>Water flows at 2.5 m/s in a 1200 m rigid pipe. Find the surge for instant closure and the longest closure time that still counts as "rapid".</p><p class="ar-block small">احسب ارتفاع الضغط وزمن الإغلاق الحرج.</p><textarea></textarea></div>
+
+<h2>7. Module 5 review <span class="ar">مراجعة الفصل الخامس</span></h2>
+<ol><li>Show that Hagen–Poiseuille gives f = 16/Re. <span class="ar-inline">أثبت أن معادلة هاغن–بوازوي تعطي f = 16/Re.</span></li>
+<li>Why do valves on long pipelines close slowly? <span class="ar-inline">لماذا تُغلق صمامات الخطوط الطويلة ببطء؟</span></li>
+<li>Take the Module 5 quiz in the Quiz tab. <span class="ar-inline">قم باختبار الفصل الخامس.</span></li></ol>

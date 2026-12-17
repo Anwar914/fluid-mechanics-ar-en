@@ -1,0 +1,103 @@
+<p class="eyebrow">Module 7 · Lesson 3</p>
+<h1>Hot-wire anemometer, magnetic meter and quantity meters</h1>
+<p class="h1-ar">مقاييس خاصة: السلك الساخن والمغناطيسي ومقاييس الكمية</p>
+<p class="source">Source: Al-Kamil, <em>Fluid Mechanics</em>, 3rd ed., §7.7 Special Flow Measuring Meters: Hot Wire Anemometer (p. 394), The Magnetic Meter (p. 396), Quantity Meters (p. 397).</p>
+
+<div class="goals">
+  <div><h3>Learning goals</h3><ul>
+    <li>Explain how a heated wire senses velocity (King's law).</li>
+    <li>Explain the magnetic flow meter from Faraday's law, and its limits.</li>
+    <li>Tell rate meters from quantity (totalising) meters and choose a meter for a job.</li></ul>
+    <div class="ar-block" style="margin-top:10px"><ul><li>شرح كيف يقيس السلك الساخن السرعة.</li><li>شرح المقياس المغناطيسي وحدوده.</li><li>التمييز بين مقاييس المعدل ومقاييس الكمية واختيار المقياس.</li></ul></div></div>
+  <div><h3>Prerequisites</h3><ul><li>Lessons 7.1–7.2.</li></ul><div class="ar-block" style="margin-top:10px"><ul><li>الدرسان 7.1–7.2.</li></ul></div></div>
+</div>
+
+<h2>1. Hot-wire anemometer <span class="ar">مقياس السلك الساخن</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>سلك رفيع جداً (بضعة ميكرومترات من التنغستن أو البلاتين) يُسخَّن بتيار كهربائي. المائع المار يبرّده، وكلما زادت السرعة زاد التبريد. في نمط <b>درجة الحرارة الثابتة</b> تحافظ دائرة إلكترونية على حرارة السلك، فالتيار اللازم يقيس السرعة. ميزته سرعة استجابة عالية جداً، لذلك يستعمل لقياس تذبذبات الاضطراب، لكنه هش ويحتاج معايرة.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>A very thin wire (a few micrometres of tungsten or platinum) is heated by an electric current. The passing fluid cools it, more strongly at higher speed. In <b>constant-temperature</b> mode an electronic circuit holds the wire's temperature, so the current needed measures the velocity. Its strength is a very fast response, which is why it is used to measure turbulent fluctuations; but it is fragile and needs calibration.</p>
+  </div>
+</div>
+<div class="eq">King's law: I² R<sub>w</sub> = (A + B √u)(T<sub>w</sub> − T<sub>a</sub>) &nbsp;&nbsp; A, B from calibration</div>
+
+<h2>2. Magnetic flow meter <span class="ar">المقياس المغناطيسي</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>يقوم على <b>قانون فاراداي</b>: موصل يتحرك في مجال مغناطيسي تتولد فيه قوة دافعة كهربائية. هنا السائل نفسه هو الموصل؛ ملفات حول الأنبوب تولد مجالاً <span class="ltr">B</span>، وقطبان على الجدار يقيسان الجهد <span class="ltr">E = B d ū</span>، وهو يتناسب مع السرعة المتوسطة. لا يوجد أي عائق داخل الأنبوب فلا فقد في الضغط، ويصلح للمعلقات والطين والسوائل الأكالة، لكنه يعمل <b>فقط مع السوائل الموصلة كهربائياً</b> (لا يصلح للغازات والزيوت).</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>It works by <b>Faraday's law</b>: a conductor moving through a magnetic field develops a voltage. Here the liquid itself is the conductor; coils around the pipe make a field B, and two electrodes in the wall read the voltage E = B d ū, proportional to the mean velocity. Nothing sits in the pipe, so there is no pressure loss, and it handles slurries, sludges and corrosive liquids. But it only works with <b>electrically conducting liquids</b> (not gases or oils).</p>
+  </div>
+</div>
+<div class="eq">E = B d ū &nbsp;→&nbsp; Q = (π d²/4) ū = π d E / (4 B)</div>
+
+<div class="calc" data-spec='{"title":"Magnetic flow meter","titleAr":"المقياس المغناطيسي","inputs":[{"k":"E","label":"electrode voltage","unit":"mV","v":1.5,"min":0.01,"max":10,"step":0.01,"d":2},{"k":"B","label":"field B","unit":"mT","v":10,"min":1,"max":50,"step":0.5,"d":1},{"k":"d","label":"pipe d","unit":"mm","v":100,"min":10,"max":1000,"step":5,"d":0}],"out":[{"label":"mean velocity","unit":"m/s","f":"E/1000/(B/1000*d/1000)","bar":10},{"label":"Q","unit":"L/s","f":"PI*d/1000*E/1000/(4*B/1000)*1000"},{"label":"Q","unit":"m³/h","f":"PI*d/1000*E/1000/(4*B/1000)*3600"}]}'></div>
+
+<h2>3. Quantity meters <span class="ar">مقاييس الكمية</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>المقاييس السابقة تقيس <b>المعدل</b> (كم في الثانية). أما <b>مقاييس الكمية</b> فتقيس <b>الكمية الكلية</b> التي مرت خلال فترة، مثل عداد الماء والغاز في البيوت. أغلبها <b>إزاحة موجبة</b>: حجرات ذات حجم معروف تمتلئ وتفرغ (القرص المتأرجح في عدادات الماء، الأغشية في عدادات الغاز، الدوّارات المسننة للزيوت)، ويُعدّ عدد الدورات. ومنها <b>المقياس التوربيني</b> الذي تتناسب سرعة دورانه مع التصريف.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>The meters so far measure a <b>rate</b> (how much per second). <b>Quantity meters</b> measure the <b>total amount</b> that passed over a period, like household water and gas meters. Most are <b>positive displacement</b>: chambers of known volume fill and empty (a nutating disc in water meters, diaphragms in gas meters, rotating gears for oils) and the cycles are counted. The <b>turbine meter</b> also belongs here: its rotor speed is proportional to the flow.</p>
+  </div>
+</div>
+<div class="scroll"><table><thead><tr><th>Meter</th><th class="ar">المقياس</th><th>Measures</th><th>Pressure loss</th><th>Best for</th></tr></thead><tbody>
+  <tr><td>Pitot tube</td><td class="ar">بيتوت</td><td>point velocity</td><td>very low</td><td>ducts, air speed</td></tr>
+  <tr><td>Orifice</td><td class="ar">فوهي</td><td>rate</td><td>high</td><td>cheap, clean fluids</td></tr>
+  <tr><td>Venturi</td><td class="ar">فنتشوري</td><td>rate</td><td>low</td><td>large flows, slurries</td></tr>
+  <tr><td>Rotameter</td><td class="ar">روتاميتر</td><td>rate (visual)</td><td>constant, small</td><td>small flows, lab</td></tr>
+  <tr><td>Weir</td><td class="ar">هدار</td><td>rate</td><td>head over crest</td><td>open channels</td></tr>
+  <tr><td>Hot-wire</td><td class="ar">سلك ساخن</td><td>point velocity, fluctuations</td><td>none</td><td>research, turbulence</td></tr>
+  <tr><td>Magnetic</td><td class="ar">مغناطيسي</td><td>rate</td><td>none</td><td>conductive liquids, slurries</td></tr>
+  <tr><td>Positive displacement</td><td class="ar">إزاحة موجبة</td><td>total quantity</td><td>moderate</td><td>billing, dosing</td></tr>
+</tbody></table></div>
+
+<!--MACHINE:magmeter-->
+<div class="pair">
+  <div class="ar-block"><span class="tag">جرّب بنفسك</span>
+    <ol>
+      <li>عند <span class="ltr">ū = 1.5 m/s</span>: <span class="ltr">E = 1.5 mV</span> و<span class="ltr">Q = 11.8 L/s = 42.4 m³/h</span>، كما في المثال المحلول.</li>
+      <li>ضاعف السرعة. ماذا يحدث للجهد <span class="ltr">E</span>؟</li>
+      <li>اضغط <b>Cut away</b>: إلى أين تذهب الشحنات الحمراء والزرقاء؟</li>
+      <li>اضغط <b>Change the liquid to diesel</b>: لماذا يقرأ المقياس صفراً مع أن السائل يجري؟</li>
+    </ol>
+  </div>
+  <div class="en-block"><span class="tag">Try it</span>
+    <ol>
+      <li>At ū = 1.5 m/s: E = 1.5 mV and Q = 11.8 L/s = 42.4 m³/h, as in the worked example.</li>
+      <li>Double the velocity. What happens to the voltage E?</li>
+      <li>Press <b>Cut away</b>: where do the red and blue charges go?</li>
+      <li>Press <b>Change the liquid to diesel</b>: why does the meter read zero while the liquid still flows?</li>
+    </ol>
+    <p class="text-sm" style="opacity:.75">Assumed: meter body, coils, transmitter and pipe supports. The charge motion is a picture of v × B, slowed down.</p>
+  </div>
+</div>
+
+<h2>4. Vocabulary <span class="ar">المصطلحات</span></h2>
+<div class="scroll"><table><thead><tr><th>English</th><th class="ar">العربية</th><th>Simple meaning</th></tr></thead><tbody>
+  <tr><td>Anemometer</td><td class="ar">مقياس سرعة الريح / الغاز</td><td>Instrument for gas velocity.</td></tr>
+  <tr><td>Electrode</td><td class="ar">قطب كهربائي</td><td>Contact that reads the voltage.</td></tr>
+  <tr><td>Conductivity</td><td class="ar">الموصلية الكهربائية</td><td>Needed by the magnetic meter.</td></tr>
+  <tr><td>Totaliser / quantity meter</td><td class="ar">عداد الكمية</td><td>Counts the total volume.</td></tr>
+  <tr><td>Turbine meter</td><td class="ar">مقياس توربيني</td><td>Rotor speed ∝ flow.</td></tr>
+</tbody></table></div>
+
+<h2>5. Worked example <span class="ar">مثال محلول</span></h2>
+<div class="q problem"><p><b>Problem.</b> A magnetic meter on a 100 mm water main has B = 10 mT and reads 1.5 mV. Find ū and Q. Why could it not measure the flow of diesel?</p>
+<p class="ar-block small"><b>المسألة.</b> مقياس مغناطيسي يقرأ <span class="ltr">1.5 mV</span>: احسب السرعة والتصريف. ولماذا لا يصلح للديزل؟</p></div>
+<div class="step"><div class="n">1</div><div class="body"><b>Velocity.</b><div class="eq">ū = E/(B d) = 0.0015 / (0.010 × 0.1) = 1.5 m/s</div></div></div>
+<div class="step"><div class="n">2</div><div class="body"><b>Flow.</b><div class="eq">Q = π (0.1)²/4 × 1.5 = 0.01178 m³/s = 11.8 L/s = 42.4 m³/h</div></div></div>
+<div class="step"><div class="n">3</div><div class="body"><b>Diesel</b> is an electrical insulator, so no current flows between the electrodes and no voltage can be measured. <span class="ar-inline">الديزل عازل كهربائياً.</span></div></div>
+
+<h2>6. Practice <span class="ar">تمارين</span></h2>
+<div class="q"><span class="lvl">Q1 · easy · سهل</span><p>Which meter would you choose for: (a) a sewage sludge line, (b) turbulence in a wind tunnel, (c) billing a house for gas?</p><p class="ar-block small">اختر المقياس المناسب لكل حالة.</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q2 · medium · متوسط</span><p>A hot wire is calibrated: at u = 4 m/s, I²R/(T<sub>w</sub> − T<sub>a</sub>) = 0.010 W/K; at u = 16 m/s it is 0.016 W/K. Find A and B in King's law, then u when the reading is 0.013 W/K.</p><p class="ar-block small">احسب ثوابت قانون كينغ ثم السرعة.</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q3 · harder · أصعب</span><p>A water meter's measuring chamber holds 0.5 L per revolution. The dial counts 1440 revolutions in one hour. Find the total volume and the average flow rate.</p><p class="ar-block small">عداد ماء: احسب الحجم الكلي ومتوسط التصريف.</p><textarea></textarea></div>
+
+<h2>7. Module 7 review <span class="ar">مراجعة الفصل السابع</span></h2>
+<ol><li>Rank orifice, Venturi and magnetic meter by permanent pressure loss. <span class="ar-inline">رتّب المقاييس حسب الفقد الدائم.</span></li>
+<li>Take the Module 7 quiz in the Quiz tab. <span class="ar-inline">قم باختبار الفصل السابع.</span></li></ol>

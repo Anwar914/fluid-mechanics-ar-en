@@ -1,0 +1,93 @@
+<p class="eyebrow">Module 10 · Lesson 1</p>
+<h1>Drag, drag coefficient and Stokes' law</h1>
+<p class="h1-ar">قوة الجر ومعامل الجر وقانون ستوكس</p>
+<p class="source">Source: Al-Kamil, <em>Fluid Mechanics</em>, 3rd ed., §10.2 Drag Force (p. 475), §10.3 Drag Coefficient (p. 477), §10.4 Fluid Flow Across a Cylinder (p. 480), §10.5 Flow Past Spherical Particles, Stokes Law (p. 484).</p>
+
+<div class="goals">
+  <div><h3>Learning goals</h3><ul>
+    <li>Split drag into skin friction and form (pressure) drag.</li>
+    <li>Use F<sub>D</sub> = C<sub>D</sub> A ρu²/2 and read C<sub>D</sub> against Re for a sphere and a cylinder.</li>
+    <li>Use Stokes' law in creeping flow.</li></ul>
+    <div class="ar-block" style="margin-top:10px"><ul><li>تقسيم الجر إلى جر احتكاكي وجر شكلي.</li><li>استعمال معادلة الجر ومنحنى معامل الجر.</li><li>استعمال قانون ستوكس في الجريان الزاحف.</li></ul></div></div>
+  <div><h3>Prerequisites</h3><ul><li>Reynolds number (5.1); boundary layer idea (5.1).</li></ul><div class="ar-block" style="margin-top:10px"><ul><li>الدرس 5.1.</li></ul></div></div>
+</div>
+
+<h2>1. Drag force <span class="ar">قوة الجر</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>عندما يتحرك جسم في مائع (أو يجري المائع حوله) يؤثر عليه المائع بقوة في اتجاه الجريان تسمى <b>قوة الجر</b>. لها جزءان: <b>جر احتكاكي</b> من إجهاد القص على السطح، و<b>جر شكلي</b> من فرق الضغط بين مقدمة الجسم ومؤخرته، خاصة عندما ينفصل الجريان ويترك خلفه منطقة دوامات (<b>الأثر</b>). نجمعهما في <b>معامل الجر</b> <span class="ltr">C<sub>D</sub></span>، وهو يشبه معامل الاحتكاك في الأنابيب.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>When a body moves through a fluid (or fluid flows past it), the fluid pushes on it in the flow direction with the <b>drag force</b>. It has two parts: <b>skin friction</b> from the shear on the surface, and <b>form drag</b> from the pressure difference between front and back, especially when the flow separates and leaves an eddying <b>wake</b>. Both are combined in the <b>drag coefficient</b> C<sub>D</sub>, which plays the role the friction factor plays in pipes.</p>
+  </div>
+</div>
+<div class="eq">F<sub>D</sub> = C<sub>D</sub> · A<sub>p</sub> · ρ u²/2 &nbsp;&nbsp; A<sub>p</sub> = projected area (sphere πd²/4; cylinder d·L)<br>
+sphere: Stokes C<sub>D</sub> = 24/Re (Re &lt; 0.2); intermediate C<sub>D</sub> ≈ (24/Re)(1 + 0.15 Re<sup>0.687</sup>) (Re &lt; 1000); Newton C<sub>D</sub> ≈ 0.44 (10³ &lt; Re &lt; 2×10⁵)<br>
+Stokes' law: F<sub>D</sub> = 3 π μ d u</div>
+
+<div class="diagram">
+<svg viewBox="0 0 640 220" role="img" aria-label="Log-log sketch of drag coefficient against Reynolds number for a sphere: a straight falling line 24 over Re at low Re, a curving intermediate region, a flat Newton region near 0.44, and a sudden drop near Re equal to 2 times 10 to the 5.">
+  <line x1="60" y1="190" x2="610" y2="190" stroke="#0f172a"/><line x1="60" y1="20" x2="60" y2="190" stroke="#0f172a"/>
+  <path d="M70 30 L230 120 Q300 150 360 152 L520 152 L540 178 L600 172" fill="none" stroke="#0369a1" stroke-width="3"/>
+  <text x="90" y="62">Stokes C_D = 24/Re</text><text x="270" y="140">intermediate</text><text x="400" y="145">Newton ≈ 0.44</text><text x="470" y="206">drag crisis ≈ 2×10⁵</text>
+  <text x="20" y="100" class="m">C_D</text><text x="300" y="214" class="m">Re (log)</text>
+  <g class="m" font-size="11"><text x="62" y="204">10⁻²</text><text x="200" y="204">1</text><text x="340" y="204">10²</text><text x="470" y="204"></text></g>
+  <text x="400" y="60" class="ar">منحنى معامل الجر للكرة</text>
+</svg>
+<p class="cap">Sphere drag coefficient against Re (sketch, log axes). At the drag crisis the boundary layer turns turbulent, separates later and the wake narrows.<span class="ar">عند «أزمة الجر» تصبح الطبقة المتاخمة اضطرابية فيضيق الأثر.</span></p>
+</div>
+
+<h2>2. Flow past a cylinder <span class="ar">الجريان حول أسطوانة</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span><p>حول أسطوانة طويلة يكون الجريان عند <span class="ltr">Re</span> صغير ملتصقاً بالسطح، ثم تظهر دوامتان ثابتتان خلفها، ثم عند <span class="ltr">Re</span> نحو 50 فما فوق تنفصل الدوامات بالتناوب من جهتيها مكونة <b>شارع دوامات فون كارمان</b>، الذي يسبب اهتزاز الأسلاك والمداخن في الريح. معامل الجر للأسطوانة نحو <span class="ltr">1.2</span> في مدى واسع.</p></div>
+  <div class="en-block"><span class="tag">In English</span><p>Around a long cylinder the flow hugs the surface at small Re, then two steady eddies form behind it, then from Re ≈ 50 upward eddies shed alternately from each side, forming a <b>von Kármán vortex street</b>, which makes wires and chimneys vibrate in the wind. A cylinder's C<sub>D</sub> is about 1.2 over a wide range.</p></div>
+</div>
+
+<div class="calc" data-spec='{"title":"Drag on a sphere","titleAr":"قوة الجر على كرة","inputs":[{"k":"d","label":"diameter d","unit":"mm","v":1,"min":0.001,"max":300,"step":0.001,"d":3},{"k":"u","label":"speed u","unit":"m/s","v":0.01,"min":0.0001,"max":50,"step":0.0001,"d":4},{"k":"r","label":"fluid ρ","unit":"kg/m³","v":1000,"min":1,"max":1500,"step":1,"d":0},{"k":"mu","label":"fluid μ","unit":"mPa·s","v":1,"min":0.01,"max":2000,"step":0.01,"d":2}],"out":[{"label":"Re","unit":"","f":"r*u*d/1000/(mu/1000)"},{"label":"C_D","unit":"","f":"(function(){const Re=r*u*d/1000/(mu/1000);return Re<1000?24/Re*(1+0.15*pow(Re,0.687)):0.44})()"},{"label":"F_D","unit":"μN","f":"(function(){const Re=r*u*d/1000/(mu/1000),C=Re<1000?24/Re*(1+0.15*pow(Re,0.687)):0.44;return C*PI*pow(d/1000,2)/4*r*u*u/2*1e6})()"},{"label":"Stokes 3πμdu","unit":"μN","f":"3*PI*mu/1000*d/1000*u*1e6"},{"label":"regime","unit":"","f":"r*u*d/1000/(mu/1000)<0.2?\"Stokes\":r*u*d/1000/(mu/1000)<1000?\"intermediate\":\"Newton\""}],"note":"Compare F_D with the Stokes value: they agree only while Re is below about 0.2."}'></div>
+
+<!--MACHINE:antenna-->
+<div class="pair">
+  <div class="ar-block"><span class="tag">جرّب بنفسك</span>
+    <ol>
+      <li>عند <span class="ltr">30 m/s</span>: <span class="ltr">F_D = 25.9 N</span>، كما في المثال المحلول (ب).</li>
+      <li>ضاعف سرعة الرياح. هل تتضاعف القوة أم تصبح أربعة أضعاف؟</li>
+      <li>انظر إلى الإجهاد عند القاعدة: عند أي سرعة يقترب من حد الخضوع؟</li>
+      <li>اضغط <b>A 65 m/s gust</b>: لماذا ينثني الهوائي؟</li>
+    </ol>
+  </div>
+  <div class="en-block"><span class="tag">Try it</span>
+    <ol>
+      <li>At 30 m/s: F_D = 25.9 N, as in worked example (b).</li>
+      <li>Double the wind speed. Does the force double or grow four times?</li>
+      <li>Watch the stress at the foot: at what speed does it approach the yield limit?</li>
+      <li>Press <b>A 65 m/s gust</b>: why does the mast bend over?</li>
+    </ol>
+    <p class="text-sm" style="opacity:.75">Assumed: the roof, clamp, a 20 × 2 mm aluminium tube with 200 MPa yield, and C_D = 1.2 at all speeds. Part (a), the small sphere, is worked in “How it is computed”.</p>
+  </div>
+</div>
+
+<h2>3. Vocabulary <span class="ar">المصطلحات</span></h2>
+<div class="scroll"><table><thead><tr><th>English</th><th class="ar">العربية</th><th>Simple meaning</th></tr></thead><tbody>
+  <tr><td>Drag force</td><td class="ar">قوة الجر</td><td>Fluid force along the flow.</td></tr>
+  <tr><td>Skin friction / form drag</td><td class="ar">الجر الاحتكاكي / الشكلي</td><td>From shear / from pressure.</td></tr>
+  <tr><td>Drag coefficient C<sub>D</sub></td><td class="ar">معامل الجر</td><td>F<sub>D</sub>/(A ρu²/2).</td></tr>
+  <tr><td>Projected area</td><td class="ar">المساحة المسقطة</td><td>Area seen by the flow.</td></tr>
+  <tr><td>Wake, separation</td><td class="ar">الأثر، الانفصال</td><td>Eddying region behind a body.</td></tr>
+  <tr><td>Creeping (Stokes) flow</td><td class="ar">جريان زاحف</td><td>Re ≪ 1, viscosity dominates.</td></tr>
+  <tr><td>Vortex street</td><td class="ar">شارع الدوامات</td><td>Alternating eddies behind a cylinder.</td></tr>
+</tbody></table></div>
+
+<h2>4. Worked example <span class="ar">مثال محلول</span></h2>
+<div class="q problem"><p><b>Problem.</b> (a) A 1 mm sphere moves at 1 cm/s through water (μ = 1 mPa·s). Find Re, C<sub>D</sub> and F<sub>D</sub>. (b) A 20 mm cylindrical antenna 2 m long stands in a 30 m/s wind (ρ = 1.2 kg/m³, C<sub>D</sub> = 1.2). Find the force.</p>
+<p class="ar-block small"><b>المسألة.</b> (أ) كرة <span class="ltr">1 mm</span> في الماء بسرعة <span class="ltr">1 cm/s</span>. (ب) هوائي أسطواني في ريح <span class="ltr">30 m/s</span>.</p></div>
+<div class="step"><div class="n">1</div><div class="body"><b>(a)</b><div class="eq">Re = 1000 × 0.01 × 0.001 / 0.001 = 10 → intermediate: C<sub>D</sub> = 2.4 × (1 + 0.15 × 10<sup>0.687</sup>) = 2.4 × 1.730 = 4.15<br>F<sub>D</sub> = 4.15 × 7.854×10<sup>−7</sup> × 1000 × 10<sup>−4</sup>/2 = 1.63 × 10<sup>−7</sup> N (Stokes alone would give 9.4 × 10<sup>−8</sup> N)</div></div></div>
+<div class="step"><div class="n">2</div><div class="body"><b>(b)</b><div class="eq">F<sub>D</sub> = 1.2 × (0.02 × 2) × 1.2 × 30²/2 = 25.9 N</div></div></div>
+
+<h2>5. Practice <span class="ar">تمارين</span></h2>
+<div class="q"><span class="lvl">Q1 · easy · سهل</span><p>A car has C<sub>D</sub> = 0.3 and frontal area 2.2 m². Find the drag at 100 km/h and at 130 km/h (ρ = 1.2).</p><p class="ar-block small">احسب قوة الجر على سيارة عند سرعتين.</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q2 · medium · متوسط</span><p>A 0.1 mm droplet falls at 0.3 m/s in air (μ = 1.8×10⁻⁵ Pa·s). Is Stokes' law valid? Find the drag.</p><p class="ar-block small">هل ينطبق قانون ستوكس على القطرة؟</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q3 · harder · أصعب</span><p>Show that Stokes' law F = 3πμdu corresponds to C<sub>D</sub> = 24/Re.</p><p class="ar-block small">أثبت أن قانون ستوكس يكافئ <span class="ltr">C<sub>D</sub> = 24/Re</span>.</p><textarea></textarea></div>
+
+<h2>6. Understanding check <span class="ar">اختبر فهمك</span></h2>
+<ol><li>At high Re, which dominates: skin friction or form drag? <span class="ar-inline">عند رقم رينولدز كبير: أيهما يسود؟</span></li>
+<li>Why do golf balls have dimples? <span class="ar-inline">لماذا توجد نقر على كرة الغولف؟</span></li></ol>

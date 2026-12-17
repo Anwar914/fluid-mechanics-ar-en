@@ -1,0 +1,129 @@
+<p class="eyebrow">Module 1 · Lesson 3</p>
+<h1>Systems of units</h1>
+<p class="h1-ar">أنظمة الوحدات</p>
+<p class="source">Source: Al-Kamil, <em>Fluid Mechanics</em>, 3rd ed., §1.4 Systems of Units (cgs, SI, fps, engineering system), book pp. 7–9, Table 1.1 (prefixes).</p>
+
+<div class="goals">
+  <div><h3>Learning goals</h3><ul>
+    <li>Name the base units and the force unit of the cgs, SI, fps and engineering systems.</li>
+    <li>Use SI prefixes (k, M, m, μ …) correctly.</li>
+    <li>Tell lbm from lbf and use g<sub>c</sub> and the slug.</li></ul>
+    <div class="ar-block" style="margin-top:10px"><ul>
+    <li>معرفة الوحدات الأساسية ووحدة القوة في الأنظمة الأربعة.</li>
+    <li>استعمال سوابق النظام الدولي بشكل صحيح.</li>
+    <li>التمييز بين الباوند-كتلة والباوند-قوة واستعمال <span class="ltr">g<sub>c</sub></span> والسلك.</li></ul></div></div>
+  <div><h3>Prerequisites</h3><ul><li>Lesson 1.1 (base and derived quantities), Newton's law F = m·a.</li></ul>
+    <div class="ar-block" style="margin-top:10px"><ul><li>الدرس 1.1 وقانون نيوتن الثاني.</li></ul></div></div>
+</div>
+
+<h2>1. Four systems, one law <span class="ar">أربعة أنظمة وقانون واحد</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>كل نظام وحدات يختار <b>ثلاث كميات أساسية</b> ووحداتها، ثم يعرّف وحدة القوة من قانون نيوتن <span class="ltr">F = m·a</span>.</p>
+    <p><b>نظام cgs:</b> السنتيمتر والغرام والثانية؛ وحدة القوة <b>الداين</b> وهي القوة التي تعطي كتلة <span class="ltr">1 g</span> تعجيلاً <span class="ltr">1 cm/s²</span>.<br>
+    <b>النظام الدولي SI:</b> تطوير لنظام cgs: المتر والكيلوغرام والثانية؛ وحدة القوة <b>النيوتن</b>: تعطي <span class="ltr">1 kg</span> تعجيلاً <span class="ltr">1 m/s²</span>.<br>
+    <b>نظام fps:</b> القدم والباوند والثانية؛ وحدة القوة <b>الباوندال</b>: تعطي <span class="ltr">1 lb</span> تعجيلاً <span class="ltr">1 ft/s²</span>. ويسمى الباوند هنا «باوند-كتلة» <span class="ltr">lbm</span>.<br>
+    <b>النظام الهندسي:</b> يختار القوة بُعداً أساسياً بدل الكتلة: القدم والثانية والباوند-قوة <span class="ltr">lbf</span>. والكتلة هنا كمية مشتقة وحدتها <b>السلك</b>.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>Every unit system picks <b>three base quantities</b> and their units, then defines the force unit from Newton's law F = m·a.</p>
+    <p><b>cgs:</b> centimetre, gram, second; force unit the <b>dyne</b> (gives 1 g an acceleration of 1 cm/s²).<br>
+    <b>SI:</b> a development of cgs: metre, kilogram, second; force unit the <b>newton</b> (1 kg at 1 m/s²).<br>
+    <b>fps:</b> foot, pound, second; force unit the <b>poundal</b> (1 lb at 1 ft/s²). The pound here is the pound-mass, lbm.<br>
+    <b>Engineering system:</b> takes force as a base dimension instead of mass: foot, second, pound-force (lbf). Mass is derived; its unit is the <b>slug</b>.</p>
+  </div>
+</div>
+
+<div class="scroll"><table>
+  <thead><tr><th>System</th><th class="ar">النظام</th><th>Length</th><th>Mass</th><th>Time</th><th>Force</th><th>Base dimensions</th></tr></thead>
+  <tbody>
+    <tr><td>cgs</td><td class="ar">سنتيمتر-غرام-ثانية</td><td>cm</td><td>g</td><td>s</td><td>dyne = g·cm/s²</td><td class="num">M L T</td></tr>
+    <tr><td>SI</td><td class="ar">النظام الدولي</td><td>m</td><td>kg</td><td>s</td><td>N = kg·m/s²</td><td class="num">M L T</td></tr>
+    <tr><td>fps</td><td class="ar">قدم-باوند-ثانية</td><td>ft</td><td>lb (lbm)</td><td>s</td><td>poundal = lb·ft/s²</td><td class="num">M L T</td></tr>
+    <tr><td>Engineering</td><td class="ar">النظام الهندسي</td><td>ft</td><td>slug (derived)</td><td>s</td><td>lbf (base)</td><td class="num">F L T</td></tr>
+  </tbody></table></div>
+
+<h2>2. Pound-mass, pound-force and g<sub>c</sub> <span class="ar">الباوند-كتلة والباوند-قوة</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>الباوند-قوة هو القوة المؤثرة في كتلة <span class="ltr">1 lbm</span> بتعجيل <span class="ltr">32.17 ft/s²</span> (تعجيل الجاذبية). لذلك نحتاج ثابت تحويل <span class="ltr">g<sub>c</sub></span> له المقدار العددي نفسه لـ <span class="ltr">g</span> لكنه ليس تعجيلاً، بل معامل تحويل.</p>
+    <p>والسلك هو الكتلة التي تتعجّل <span class="ltr">1 ft/s²</span> تحت قوة <span class="ltr">1 lbf</span>، أي <span class="ltr">1 slug = 32.17 lbm</span>.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>One pound-force is the force on 1 lbm accelerated at 32.17 ft/s² (standard gravity). So we need a conversion constant g<sub>c</sub>, with the same number as g, but it is a conversion factor, not an acceleration.</p>
+    <p>The slug is the mass that 1 lbf accelerates at 1 ft/s², so 1 slug = 32.17 lbm.</p>
+  </div>
+</div>
+<div class="eq">F (lbf) = m (lbm) × a (ft/s²) / g<sub>c</sub>, &nbsp;&nbsp; g<sub>c</sub> = 32.17 lbm·ft/(lbf·s²)<br>
+F (lbf) = m (slug) × a (ft/s²)<br>
+1 lbf = 32.17 poundal = 4.448 N &nbsp;&nbsp; 1 N = 10⁵ dyne &nbsp;&nbsp; 1 lb = 0.4536 kg</div>
+
+<!--MACHINE:springscale-->
+<div class="pair">
+  <div class="ar-block"><span class="tag">جرّب بنفسك</span>
+    <ol>
+      <li>الكتلة النحاسية <span class="ltr">1 lbm = 0.4536 kg</span>. اقرأ الميزان: كم نيوتن؟ وكم <span class="ltr">lbf</span>؟ تحقق: <span class="ltr">0.4536 × 9.81</span>.</li>
+      <li>بدّل بين <b>SI / cgs / fps / eng</b>: الكتلة نفسها والقوة نفسها، لكن الأرقام تتغير. أي نظام يحتاج <span class="ltr">g<sub>c</sub></span>؟</li>
+      <li>اضغط <b>Forget g<sub>c</sub></b>: نكتب <span class="ltr">lbm·ft/s²</span> وكأنها <span class="ltr">lbf</span>. بكم مرة يخطئ الجواب؟</li>
+    </ol>
+  </div>
+  <div class="en-block"><span class="tag">Try it</span>
+    <ol>
+      <li>The brass mass is 1 lbm = 0.4536 kg. Read the scale: how many newtons, how many lbf? Check: 0.4536 × 9.81.</li>
+      <li>Switch between <b>SI / cgs / fps / eng</b>: same mass, same force, different numbers. Which system needs g<sub>c</sub>?</li>
+      <li>Press <b>Forget g<sub>c</sub></b>: lbm·ft/s² is written as if it were lbf. By what factor is the answer wrong?</li>
+    </ol>
+    <p class="text-sm" style="opacity:.75">g = 9.81 m/s² = 32.17 ft/s²; the spring constant (125 N/m) and the stand are assumed. The mass bounces on a damped spring before it settles.</p>
+  </div>
+</div>
+
+<h2>3. SI prefixes <span class="ar">سوابق النظام الدولي</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span><p>نضيف سابقة قبل الوحدة لتكبيرها أو تصغيرها. فالكيلومتر <span class="ltr">km</span> وحدة جديدة تساوي <span class="ltr">10³ m</span>، والمليمتر <span class="ltr">mm</span> يساوي <span class="ltr">10⁻³ m</span>. انتبه: <span class="ltr">m</span> قبل الوحدة تعني «ملي»، و<span class="ltr">M</span> تعني «ميغا».</p></div>
+  <div class="en-block"><span class="tag">In English</span><p>A prefix scales a unit up or down: km = 10³ m, mm = 10⁻³ m. Careful with case: m (milli, 10⁻³) is not M (mega, 10⁶). A prefix applies before any power: 1 cm² = (10⁻² m)² = 10⁻⁴ m².</p></div>
+</div>
+<div class="scroll"><table>
+  <thead><tr><th>Prefix</th><th>Symbol</th><th>Multiplier</th><th>Prefix</th><th>Symbol</th><th>Multiplier</th></tr></thead>
+  <tbody>
+    <tr><td>tera</td><td class="num">T</td><td class="num">10¹²</td><td>deci</td><td class="num">d</td><td class="num">10⁻¹</td></tr>
+    <tr><td>giga</td><td class="num">G</td><td class="num">10⁹</td><td>centi</td><td class="num">c</td><td class="num">10⁻²</td></tr>
+    <tr><td>mega</td><td class="num">M</td><td class="num">10⁶</td><td>milli</td><td class="num">m</td><td class="num">10⁻³</td></tr>
+    <tr><td>kilo</td><td class="num">k</td><td class="num">10³</td><td>micro</td><td class="num">μ</td><td class="num">10⁻⁶</td></tr>
+    <tr><td>hecto</td><td class="num">h</td><td class="num">10²</td><td>nano</td><td class="num">n</td><td class="num">10⁻⁹</td></tr>
+  </tbody></table></div>
+
+<div class="calc" data-spec='{"title":"Force in four systems","titleAr":"القوة في الأنظمة الأربعة","inputs":[{"k":"m","label":"mass m","unit":"kg","v":10,"min":0.5,"max":100,"step":0.5,"d":1},{"k":"a","label":"accel. a","unit":"m/s²","v":9.81,"min":0.5,"max":30,"step":0.01,"d":2}],"out":[{"label":"F","unit":"N","f":"m*a","bar":3000},{"label":"F","unit":"dyne","f":"m*a*1e5"},{"label":"F","unit":"poundal","f":"m*a/0.138255"},{"label":"F","unit":"lbf","f":"m*a/4.44822"},{"label":"mass","unit":"slug","f":"m/14.5939"}],"note":"Set a = 9.81 m/s²: the force is then the weight of the mass. 1 kg weighs 2.205 lbf, because 1 kg = 2.205 lbm and g = gc numerically."}'></div>
+
+<h2>4. Vocabulary <span class="ar">المصطلحات</span></h2>
+<div class="scroll"><table>
+  <thead><tr><th>English</th><th class="ar">العربية</th><th>Simple meaning</th></tr></thead>
+  <tbody>
+    <tr><td>Unit system</td><td class="ar">نظام الوحدات</td><td>A set of base units plus the rules that link them.</td></tr>
+    <tr><td>Dyne / Newton</td><td class="ar">داين / نيوتن</td><td>Force units of cgs / SI.</td></tr>
+    <tr><td>Poundal</td><td class="ar">باوندال</td><td>fps force unit: 1 lb × 1 ft/s².</td></tr>
+    <tr><td>Pound-mass, pound-force</td><td class="ar">باوند-كتلة، باوند-قوة</td><td>lbm is a mass; lbf is the weight of 1 lbm at standard gravity.</td></tr>
+    <tr><td>Slug</td><td class="ar">سلك</td><td>Engineering-system mass unit = 32.17 lbm.</td></tr>
+    <tr><td>g<sub>c</sub></td><td class="ar">ثابت التحويل</td><td>32.17 lbm·ft/(lbf·s²), a conversion factor.</td></tr>
+    <tr><td>Prefix</td><td class="ar">سابقة</td><td>A letter that multiplies a unit by a power of ten.</td></tr>
+  </tbody></table></div>
+
+<h2>5. Worked example <span class="ar">مثال محلول</span></h2>
+<div class="q problem"><p><b>Problem (book Example 1.1 and exercise).</b> Convert a pressure of 1 Pa to the fps system (pdl/ft²) and to lbf/ft².</p>
+<p class="ar-block small"><b>المسألة.</b> حوّل ضغطاً مقداره <span class="ltr">1 Pa</span> إلى نظام fps ثم إلى <span class="ltr">lbf/ft²</span>.</p></div>
+<div class="step"><div class="n">1</div><div class="body"><b>Write the pascal in base units.</b> <span class="ar-inline">اكتب الباسكال بالوحدات الأساسية.</span>
+<div class="eq">[P] = M L<sup>−1</sup> T<sup>−2</sup> → 1 Pa = 1 kg·m<sup>−1</sup>·s<sup>−2</sup></div></div></div>
+<div class="step"><div class="n">2</div><div class="body"><b>Replace kg and m, keep s.</b> <span class="ar-inline">عوّض عن الكيلوغرام والمتر.</span>
+<div class="eq">1 kg = 2.2046 lb, &nbsp; 1 m = 3.2808 ft<br>
+1 Pa = 2.2046 lb / (3.2808 ft · s²) = 0.6720 lb·ft<sup>−1</sup>·s<sup>−2</sup> = 0.6720 pdl/ft²</div></div></div>
+<div class="step"><div class="n">3</div><div class="body"><b>Poundal to pound-force.</b> <span class="ar-inline">من الباوندال إلى الباوند-قوة.</span>
+<div class="eq">1 lbf = 32.17 pdl → 0.6720 / 32.17 = 0.02089 lbf/ft² &nbsp;(book: 0.02088 ✓)</div></div></div>
+
+<h2>6. Practice <span class="ar">تمارين</span></h2>
+<div class="q"><span class="lvl">Q1 · easy · سهل</span><p>Write 0.000 25 m, 3 500 000 Pa and 0.002 m³ with suitable SI prefixes.</p><p class="ar-block small">اكتب الكميات السابقة بسوابق مناسبة.</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q2 · medium · متوسط</span><p>A drum of oil has a mass of 400 lbm. Find its weight in lbf, its mass in slugs and in kg, and its weight in N.</p><p class="ar-block small">برميل زيت كتلته <span class="ltr">400 lbm</span>: احسب وزنه بـ lbf وكتلته بالسلك والكيلوغرام ووزنه بالنيوتن.</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q3 · harder · أصعب</span><p>Show that 1 N = 10⁵ dyne, starting from the definitions of both units.</p><p class="ar-block small">أثبت أن <span class="ltr">1 N = 10⁵ dyne</span> انطلاقاً من تعريف الوحدتين.</p><textarea></textarea></div>
+
+<h2>7. Understanding check <span class="ar">اختبر فهمك</span></h2>
+<ol><li>Why is the slug called a derived unit? <span class="ar-inline">لماذا يُعد السلك وحدة مشتقة؟</span></li>
+<li>Is g<sub>c</sub> an acceleration? <span class="ar-inline">هل <span class="ltr">g<sub>c</sub></span> تعجيل؟</span></li>
+<li>Review 1.2: why must an empirical constant be converted when you change systems? <span class="ar-inline">مراجعة: لماذا يجب تحويل الثابت التجريبي؟</span></li></ol>

@@ -1,0 +1,103 @@
+<p class="eyebrow">Module 4 · Lesson 4</p>
+<h1>The energy equation and Bernoulli's equation</h1>
+<p class="h1-ar">معادلة الطاقة ومعادلة برنولي</p>
+<p class="source">Source: Al-Kamil, <em>Fluid Mechanics</em>, 3rd ed., §4.8 The Energy Equation (p. 183), §4.9 Bernoulli Equation (p. 189); problems 4.5–4.7, pp. 221–222.</p>
+
+<div class="goals">
+  <div><h3>Learning goals</h3><ul>
+    <li>Write the steady-flow energy equation for a control volume.</li>
+    <li>Reduce it to Bernoulli's equation and state its assumptions.</li>
+    <li>Use heads (pressure, velocity, elevation), pump head and head loss.</li></ul>
+    <div class="ar-block" style="margin-top:10px"><ul><li>كتابة معادلة الطاقة للجريان المستقر.</li><li>اختزالها إلى معادلة برنولي وذكر فرضياتها.</li><li>استعمال الأعمدة وعمود المضخة وفقد العمود.</li></ul></div></div>
+  <div><h3>Prerequisites</h3><ul><li>Lesson 4.1 (enthalpy, first law), Lesson 4.3 (continuity), pressure head (3.1).</li></ul><div class="ar-block" style="margin-top:10px"><ul><li>الدروس 4.1 و4.3 و3.1.</li></ul></div></div>
+</div>
+
+<h2>1. Steady-flow energy equation <span class="ar">معادلة الطاقة للجريان المستقر</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>نطبق القانون الأول على حجم تحكم يدخله المائع من المقطع 1 ويخرج من المقطع 2. لكل كيلوغرام: الحرارة المضافة ناقص الشغل الذي يبذله المائع على العمود (مثل التوربين) يساوي التغير في الأنثالبي والطاقة الحركية والكامنة. هذه معادلة عامة تصلح للغازات والسوائل، مع احتكاك أو بدونه.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>Apply the first law to a control volume with fluid entering at section 1 and leaving at 2. Per kilogram: heat added minus shaft work done by the fluid (on a turbine, say) equals the change in enthalpy, kinetic and potential energy. This general equation holds for gases and liquids, with or without friction.</p>
+  </div>
+</div>
+<div class="eq">q − w<sub>s</sub> = (h₂ − h₁) + (u₂² − u₁²)/2 + g (z₂ − z₁) &nbsp;&nbsp; [J/kg]</div>
+
+<h2>2. Bernoulli's equation <span class="ar">معادلة برنولي</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>إذا كان الجريان <b>مستقراً</b> و<b>غير قابل للانضغاط</b> و<b>بلا احتكاك</b> و<b>على طول خط انسياب واحد</b>، وبلا شغل أو حرارة، تختزل المعادلة إلى <b>معادلة برنولي</b>: مجموع عمود الضغط وعمود السرعة وعمود الارتفاع ثابت. معناها الفيزيائي: إذا زادت السرعة نقص الضغط، والعكس.</p>
+    <p>وفي الأنابيب الحقيقية نضيف عمود المضخة <span class="ltr">h<sub>p</sub></span> ونطرح فقد العمود بالاحتكاك <span class="ltr">h<sub>L</sub></span> (الفصل الخامس).</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>If the flow is <b>steady</b>, <b>incompressible</b>, <b>frictionless</b> and <b>along one streamline</b>, with no work or heat, the equation reduces to <b>Bernoulli's equation</b>: pressure head plus velocity head plus elevation head is constant. Physically: where speed rises, pressure falls, and the other way round.</p>
+    <p>In real pipes we add a pump head h<sub>p</sub> and subtract the friction head loss h<sub>L</sub> (Module 5).</p>
+  </div>
+</div>
+<div class="eq">P₁/(ρg) + u₁²/(2g) + z₁ = P₂/(ρg) + u₂²/(2g) + z₂ = H &nbsp;&nbsp; (each term in metres, book eq. 1.1)<br>
+real pipe: P₁/(ρg) + u₁²/(2g) + z₁ + h<sub>p</sub> = P₂/(ρg) + u₂²/(2g) + z₂ + h<sub>L</sub><br>
+tank orifice (Torricelli): u = √(2 g h)</div>
+
+<div class="diagram">
+<svg viewBox="0 0 640 200" role="img" aria-label="Energy line and hydraulic grade line over a pipe that narrows. The energy line stays level without friction. The hydraulic grade line, the pressure head, dips in the narrow section where the velocity head is larger.">
+  <path d="M40 140 H240 L300 152 H420 L480 140 H600 M40 180 H240 L300 168 H420 L480 180 H600" fill="none" stroke="#0f172a" stroke-width="3"/>
+  <line x1="40" y1="30" x2="600" y2="30" stroke="#b45309" stroke-width="2"/><text x="46" y="24" fill="#b45309">energy line H (no friction) · خط الطاقة</text>
+  <path d="M40 60 H240 L300 100 H420 L480 60 H600" fill="none" stroke="#0369a1" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="46" y="76" fill="#0369a1">hydraulic grade line P/ρg + z · خط الميل الهيدروليكي</text>
+  <g stroke="#0f172a"><line x1="140" y1="30" x2="140" y2="60"/><line x1="360" y1="30" x2="360" y2="100"/></g>
+  <text x="146" y="50" class="m">u₁²/2g</text><text x="366" y="70" class="m">u₂²/2g (bigger)</text>
+  <g stroke="#0369a1"><line x1="100" y1="60" x2="100" y2="140"/><line x1="380" y1="100" x2="380" y2="152"/></g>
+  <text x="104" y="110" class="m">P₁/ρg</text><text x="384" y="130" class="m">P₂/ρg</text>
+</svg>
+<p class="cap">In the narrow throat more of the constant energy is velocity head, so the pressure head drops. The gap between the lines is always u²/2g.<span class="ar">في المقطع الضيق يزداد عمود السرعة فينخفض عمود الضغط.</span></p>
+</div>
+
+<div class="calc" data-spec='{"title":"Bernoulli through a horizontal reducer","titleAr":"برنولي عبر مخفّض أفقي","inputs":[{"k":"P1","label":"P₁ (gauge)","unit":"kPa","v":200,"min":0,"max":800,"step":1,"d":0},{"k":"Q","label":"Q","unit":"L/s","v":30,"min":1,"max":200,"step":1,"d":0},{"k":"d1","label":"d₁","unit":"mm","v":150,"min":30,"max":400,"step":1,"d":0},{"k":"d2","label":"d₂","unit":"mm","v":75,"min":20,"max":400,"step":1,"d":0},{"k":"dz","label":"z₂ − z₁","unit":"m","v":0,"min":-20,"max":20,"step":0.5,"d":1}],"out":[{"label":"u₁","unit":"m/s","f":"Q/1000/(PI*pow(d1/1000,2)/4)"},{"label":"u₂","unit":"m/s","f":"Q/1000/(PI*pow(d2/1000,2)/4)"},{"label":"P₂ (gauge)","unit":"kPa","f":"P1+(1000*(pow(Q/1000/(PI*pow(d1/1000,2)/4),2)-pow(Q/1000/(PI*pow(d2/1000,2)/4),2))/2-1000*9.81*dz)/1000","bar":800},{"label":"warning","unit":"","f":"P1+(1000*(pow(Q/1000/(PI*pow(d1/1000,2)/4),2)-pow(Q/1000/(PI*pow(d2/1000,2)/4),2))/2-1000*9.81*dz)/1000<-98?\"below vapour pressure: cavitation\":\"ok\""}],"note":"Water, frictionless. Push Q up or d₂ down until P₂ goes strongly negative: the liquid would boil (cavitate), so Bernoulli alone no longer applies."}'></div>
+
+<!--MACHINE:torricelli-->
+<div class="pair">
+  <div class="ar-block"><span class="tag">جرّب بنفسك</span>
+    <ol>
+      <li>عند <span class="ltr">h = 4 m</span>: <span class="ltr">u = 8.86 m/s</span> و<span class="ltr">Q = 2.78 L/s</span>، كما في المثال المحلول (أ) و(ب).</li>
+      <li>ضاعف الارتفاع. هل تتضاعف السرعة أم تزيد بنسبة <span class="ltr">√2</span>؟</li>
+      <li>أين يسقط النفث؟ احسب المسافة من زمن السقوط.</li>
+      <li>اضغط <b>Shut the inflow and seal the lid</b>: لماذا يتوقف النفث والخزان ما زال مملوءاً؟</li>
+    </ol>
+  </div>
+  <div class="en-block"><span class="tag">Try it</span>
+    <ol>
+      <li>At h = 4 m: u = 8.86 m/s and Q = 2.78 L/s, as in worked example (a) and (b).</li>
+      <li>Double the head. Does the velocity double, or grow by √2?</li>
+      <li>Where does the jet land? Work it out from the fall time.</li>
+      <li>Press <b>Shut the inflow and seal the lid</b>: why does the jet stop while the tank is still full?</li>
+    </ol>
+    <p class="text-sm" style="opacity:.75">Assumed: tank, stand and tray sizes; ideal flow with no nozzle losses. In the break the trapped air expands isothermally and time is sped up 30×. Part (c), the narrowing pipe, works like the Venturi model in lesson 7.1.</p>
+  </div>
+</div>
+
+<h2>3. Vocabulary <span class="ar">المصطلحات</span></h2>
+<div class="scroll"><table><thead><tr><th>English</th><th class="ar">العربية</th><th>Simple meaning</th></tr></thead><tbody>
+  <tr><td>Pressure head</td><td class="ar">عمود الضغط</td><td>P/ρg, m.</td></tr>
+  <tr><td>Velocity head</td><td class="ar">عمود السرعة</td><td>u²/2g, m.</td></tr>
+  <tr><td>Elevation (potential) head</td><td class="ar">عمود الارتفاع</td><td>z, m.</td></tr>
+  <tr><td>Total head / energy line</td><td class="ar">العمود الكلي / خط الطاقة</td><td>Sum of the three heads.</td></tr>
+  <tr><td>Hydraulic grade line</td><td class="ar">خط الميل الهيدروليكي</td><td>P/ρg + z.</td></tr>
+  <tr><td>Head loss h<sub>L</sub></td><td class="ar">فقد العمود</td><td>Energy lost to friction, as a height.</td></tr>
+  <tr><td>Shaft work</td><td class="ar">شغل العمود</td><td>Work by pumps or turbines.</td></tr>
+</tbody></table></div>
+
+<h2>4. Worked example <span class="ar">مثال محلول</span></h2>
+<div class="q problem"><p><b>Problem (book problem 4.6–4.7 type).</b> A tank holds water 4 m above a small sharp opening in its side. (a) Find the ideal jet velocity. (b) The jet leaves through a 20 mm nozzle; find the ideal flow rate. (c) A horizontal pipe narrows from 150 mm (P₁ = 200 kPa gauge) to 75 mm at 30 L/s; find P₂.</p>
+<p class="ar-block small"><b>المسألة.</b> (أ) سرعة النفث من فتحة على عمق <span class="ltr">4 m</span>. (ب) معدل الجريان من فوهة <span class="ltr">20 mm</span>. (ج) الضغط في المقطع الضيق.</p></div>
+<div class="step"><div class="n">1</div><div class="body"><b>(a) Bernoulli from surface (P = 0, u ≈ 0, z = 4) to jet (P = 0, z = 0).</b><div class="eq">u = √(2gh) = √(2 × 9.81 × 4) = 8.86 m/s</div></div></div>
+<div class="step"><div class="n">2</div><div class="body"><b>(b)</b><div class="eq">Q = A u = π (0.02)²/4 × 8.86 = 3.142 × 10<sup>−4</sup> × 8.86 = 2.78 × 10<sup>−3</sup> m³/s = 2.78 L/s</div></div></div>
+<div class="step"><div class="n">3</div><div class="body"><b>(c) Continuity, then Bernoulli at equal height.</b><div class="eq">u₁ = 0.030/0.01767 = 1.70 m/s, &nbsp; u₂ = 0.030/0.004418 = 6.79 m/s<br>P₂ = P₁ + ρ(u₁² − u₂²)/2 = 200 000 + 1000 × (2.89 − 46.1)/2 = 178 400 Pa ≈ 178 kPa (gauge)</div></div></div>
+
+<h2>5. Practice <span class="ar">تمارين</span></h2>
+<div class="q"><span class="lvl">Q1 · easy · سهل</span><p>Water flows at 3 m/s under 150 kPa gauge, 5 m above a datum. Find its total head.</p><p class="ar-block small">احسب العمود الكلي.</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q2 · medium · متوسط</span><p>A pump lifts water from an open sump to a tank 25 m higher through a pipe where h<sub>L</sub> = 4 m. Both surfaces are open. What pump head is needed?</p><p class="ar-block small">مضخة ترفع الماء <span class="ltr">25 m</span> مع فقد <span class="ltr">4 m</span>: ما عمود المضخة؟</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q3 · harder · أصعب</span><p>(Book problem 4.5 type) Steam enters a turbine at 3200 kJ/kg and 30 m/s and leaves at 2500 kJ/kg and 120 m/s; heat loss is 15 kJ/kg. Find the work per kg.</p><p class="ar-block small">توربين بخاري: احسب الشغل لكل كيلوغرام.</p><textarea></textarea></div>
+
+<h2>6. Understanding check <span class="ar">اختبر فهمك</span></h2>
+<ol><li>List the four assumptions of Bernoulli's equation. <span class="ar-inline">اذكر فرضيات معادلة برنولي الأربع.</span></li>
+<li>Why does the energy line slope downward in a real pipe? <span class="ar-inline">لماذا ينحدر خط الطاقة في أنبوب حقيقي؟</span></li></ol>

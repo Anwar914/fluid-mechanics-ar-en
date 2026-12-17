@@ -1,0 +1,95 @@
+<p class="eyebrow">Module 6 · Lesson 2</p>
+<h1>Isentropic and adiabatic flow, the Fanno line and shock waves</h1>
+<p class="h1-ar">الجريان الأيسنتروبي والأديباتي وخط فانو والموجات الصدمية</p>
+<p class="source">Source: Al-Kamil, <em>Fluid Mechanics</em>, 3rd ed., §6.5 Variable Temperature Flow (p. 318), §6.6 Constant Entropy Flow (p. 319), §6.7 Flow Without Heat Exchange (p. 322), §6.8 Fanno Line (p. 329), §6.9 Shock Waves (p. 332).</p>
+
+<div class="goals">
+  <div><h3>Learning goals</h3><ul>
+    <li>Use stagnation (total) temperature and pressure for isentropic flow.</li>
+    <li>Describe adiabatic flow with friction and the Fanno line: friction drives Ma toward 1.</li>
+    <li>Calculate the jump across a normal shock wave.</li></ul>
+    <div class="ar-block" style="margin-top:10px"><ul><li>استعمال درجة الحرارة والضغط الركوديين.</li><li>وصف الجريان الأديباتي مع الاحتكاك وخط فانو.</li><li>حساب القفزة عبر موجة صدمية عمودية.</li></ul></div></div>
+  <div><h3>Prerequisites</h3><ul><li>Lesson 6.1 (Mach number), isentropic relations (4.2), energy equation (4.4).</li></ul><div class="ar-block" style="margin-top:10px"><ul><li>الدروس 6.1 و4.2 و4.4.</li></ul></div></div>
+</div>
+
+<h2>1. Isentropic flow and stagnation properties <span class="ar">الجريان الأيسنتروبي والخواص الركودية</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>إذا أوقفنا غازاً متحركاً دون احتكاك أو تبادل حراري، تتحول طاقته الحركية إلى أنثالبي فترتفع حرارته وضغطه. القيم الناتجة هي <b>درجة الحرارة الركودية</b> <span class="ltr">T₀</span> و<b>الضغط الركودي</b> <span class="ltr">P₀</span>. في الجريان الأيسنتروبي تبقى ثابتة على طول المسار، ونعبّر عن الخواص المحلية بدلالة رقم ماخ فقط.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>If a moving gas is brought to rest with no friction and no heat exchange, its kinetic energy turns into enthalpy and its temperature and pressure rise. The results are the <b>stagnation temperature</b> T₀ and <b>stagnation pressure</b> P₀. In isentropic flow they stay constant along the flow, and local properties depend on the Mach number alone.</p>
+  </div>
+</div>
+<div class="eq">T₀/T = 1 + (γ − 1)/2 · Ma² &nbsp;&nbsp; P₀/P = (T₀/T)<sup>γ/(γ−1)</sup> &nbsp;&nbsp; ρ₀/ρ = (T₀/T)<sup>1/(γ−1)</sup><br>
+at Ma = 1 (critical, *): T*/T₀ = 2/(γ+1) = 0.833, &nbsp; P*/P₀ = 0.528 for air</div>
+
+<h2>2. Adiabatic flow with friction: the Fanno line <span class="ar">الجريان الأديباتي مع الاحتكاك: خط فانو</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>في أنبوب معزول ثابت المقطع مع احتكاك، تبقى درجة الحرارة الركودية ثابتة لكن الأنتروبي يزداد. ترسم الحالات الممكنة على مخطط (الأنثالبي مقابل الأنتروبي) منحنى يسمى <b>خط فانو</b>. للخط نقطة أنتروبي عظمى عند <span class="ltr">Ma = 1</span>. ولأن الأنتروبي لا يقل، يدفع الاحتكاك الجريان دون الصوتي إلى التسارع، والجريان فوق الصوتي إلى التباطؤ، وكلاهما نحو <span class="ltr">Ma = 1</span>. إذا كان الأنبوب أطول من الطول الحرج <span class="ltr">L*</span> «يختنق» الجريان ويقل التدفق.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>In an insulated constant-area pipe with friction, the stagnation temperature stays constant but entropy rises. The possible states trace a curve on an enthalpy–entropy chart called the <b>Fanno line</b>. It has a maximum-entropy point at Ma = 1. Since entropy cannot fall, friction speeds up subsonic flow and slows supersonic flow, both toward Ma = 1. If the pipe is longer than the critical length L*, the flow <b>chokes</b> and the mass flow drops.</p>
+  </div>
+</div>
+
+<h2>3. Normal shock waves <span class="ar">الموجات الصدمية العمودية</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p><b>الموجة الصدمية</b> طبقة رقيقة جداً (أجزاء من الميكرومتر) يتحول فيها الجريان فجأة من فوق صوتي إلى دون صوتي، مع قفزة كبيرة في الضغط والحرارة والكثافة. العملية غير عكوسية: يزداد الأنتروبي، ويقل الضغط الركودي، بينما تبقى الحرارة الركودية ثابتة. ولا توجد صدمة في جريان دون صوتي.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>A <b>shock wave</b> is an extremely thin layer (fractions of a micrometre) where the flow jumps suddenly from supersonic to subsonic, with large rises in pressure, temperature and density. It is irreversible: entropy rises and stagnation pressure falls, while stagnation temperature stays the same. There is no shock in subsonic flow.</p>
+  </div>
+</div>
+<div class="eq">Ma₂² = (Ma₁² + 2/(γ−1)) / (2γ/(γ−1) · Ma₁² − 1) &nbsp;&nbsp; P₂/P₁ = 1 + 2γ/(γ+1) · (Ma₁² − 1)<br>
+T₂/T₁ = [2 + (γ−1)Ma₁²][2γMa₁² − (γ−1)] / ((γ+1)² Ma₁²)</div>
+
+<div class="calc" data-spec='{"title":"Normal shock in air","titleAr":"صدمة عمودية في الهواء","inputs":[{"k":"M1","label":"upstream Ma₁","unit":"","v":2,"min":1,"max":5,"step":0.01,"d":2},{"k":"g","label":"γ","unit":"","v":1.4,"min":1.1,"max":1.67,"step":0.01,"d":2}],"out":[{"label":"Ma₂","unit":"","f":"sqrt((M1*M1+2/(g-1))/(2*g/(g-1)*M1*M1-1))"},{"label":"P₂/P₁","unit":"","f":"1+2*g/(g+1)*(M1*M1-1)","bar":30},{"label":"T₂/T₁","unit":"","f":"(2+(g-1)*M1*M1)*(2*g*M1*M1-(g-1))/(pow(g+1,2)*M1*M1)"},{"label":"ρ₂/ρ₁","unit":"","f":"(g+1)*M1*M1/((g-1)*M1*M1+2)"},{"label":"P₀₂/P₀₁ (loss)","unit":"","f":"pow((g+1)*M1*M1/((g-1)*M1*M1+2),g/(g-1))*pow((g+1)/(2*g*M1*M1-(g-1)),1/(g-1))"}],"note":"At Ma₁ = 1 nothing changes; the stronger the shock, the larger the loss of stagnation pressure (wasted energy). The density ratio never exceeds (γ+1)/(γ−1) = 6 for air."}'></div>
+
+<!--MACHINE:shock-->
+<div class="pair">
+  <div class="ar-block"><span class="tag">جرّب بنفسك</span>
+    <ol>
+      <li>عند <span class="ltr">Ma₁ = 2</span>: <span class="ltr">Ma₂ = 0.577</span> و<span class="ltr">P₂ = 180 kPa</span>، كما في المثال المحلول (ب).</li>
+      <li>غيّر <span class="ltr">Ma₁</span>: كيف تتغير نسبة الضغط عبر الصدمة؟</li>
+      <li>كم بالمئة من الضغط الركودي يبقى بعد الصدمة؟ لماذا يضيع الباقي؟</li>
+      <li>اضغط <b>Raise the back pressure too far</b>: ماذا يحدث للصدمة وللنفق؟</li>
+    </ol>
+  </div>
+  <div class="en-block"><span class="tag">Try it</span>
+    <ol>
+      <li>At Ma₁ = 2: Ma₂ = 0.577 and P₂ = 180 kPa, as in worked example (b).</li>
+      <li>Change Ma₁: how does the pressure ratio across the shock change?</li>
+      <li>What share of the stagnation pressure survives the shock? Why is the rest lost?</li>
+      <li>Press <b>Raise the back pressure too far</b>: what happens to the shock and the tunnel?</li>
+    </ol>
+    <p class="text-sm" style="opacity:.75">Assumed: the tunnel, the 40 kPa upstream pressure and the unstart picture. Part (a), stagnation properties at Ma 0.8, is given in “How it is computed”.</p>
+  </div>
+</div>
+
+<h2>4. Vocabulary <span class="ar">المصطلحات</span></h2>
+<div class="scroll"><table><thead><tr><th>English</th><th class="ar">العربية</th><th>Simple meaning</th></tr></thead><tbody>
+  <tr><td>Stagnation (total) state</td><td class="ar">الحالة الركودية (الكلية)</td><td>Gas brought isentropically to rest.</td></tr>
+  <tr><td>Critical state (*)</td><td class="ar">الحالة الحرجة</td><td>Conditions where Ma = 1.</td></tr>
+  <tr><td>Fanno line</td><td class="ar">خط فانو</td><td>States of adiabatic flow with friction.</td></tr>
+  <tr><td>Choked flow</td><td class="ar">جريان مختنق</td><td>Mass flow at its maximum; Ma = 1 at exit.</td></tr>
+  <tr><td>Normal shock</td><td class="ar">صدمة عمودية</td><td>Sudden supersonic-to-subsonic jump.</td></tr>
+  <tr><td>Irreversible</td><td class="ar">غير عكوسي</td><td>Entropy increases.</td></tr>
+</tbody></table></div>
+
+<h2>5. Worked example <span class="ar">مثال محلول</span></h2>
+<div class="q problem"><p><b>Problem.</b> Air flows at Ma = 0.8, 300 K and 150 kPa. (a) Find T₀ and P₀. (b) A normal shock stands where Ma₁ = 2 and P₁ = 40 kPa: find Ma₂ and P₂.</p>
+<p class="ar-block small"><b>المسألة.</b> (أ) احسب الحرارة والضغط الركوديين. (ب) صدمة عند <span class="ltr">Ma₁ = 2</span>: احسب <span class="ltr">Ma₂</span> و<span class="ltr">P₂</span>.</p></div>
+<div class="step"><div class="n">1</div><div class="body"><b>(a)</b><div class="eq">T₀/T = 1 + 0.2 × 0.64 = 1.128 → T₀ = 338.4 K &nbsp;&nbsp; P₀/P = 1.128<sup>3.5</sup> = 1.524 → P₀ = 228.6 kPa</div></div></div>
+<div class="step"><div class="n">2</div><div class="body"><b>(b)</b><div class="eq">Ma₂² = (4 + 5)/(7 × 4 − 1) = 9/27 → Ma₂ = 0.577 &nbsp;&nbsp; P₂/P₁ = 1 + (2.8/2.4)(4 − 1) = 4.5 → P₂ = 180 kPa</div></div></div>
+
+<h2>6. Practice <span class="ar">تمارين</span></h2>
+<div class="q"><span class="lvl">Q1 · easy · سهل</span><p>A Pitot probe in a fast air stream reads a stagnation temperature of 350 K where the static temperature is 300 K. Find Ma.</p><p class="ar-block small">احسب رقم ماخ من الحرارتين الركودية والساكنة.</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q2 · medium · متوسط</span><p>Air at Ma₁ = 3 and 20 kPa, 220 K passes a normal shock. Find Ma₂, P₂ and T₂.</p><p class="ar-block small">صدمة عند <span class="ltr">Ma₁ = 3</span>: احسب الحالة بعدها.</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q3 · harder · أصعب</span><p>Explain with the Fanno line why making an insulated subsonic gas pipe longer can reduce the mass flow, even with the same supply pressure.</p><p class="ar-block small">فسّر باستعمال خط فانو لماذا يقلل الأنبوب الأطول معدل الجريان.</p><textarea></textarea></div>
+
+<h2>7. Understanding check <span class="ar">اختبر فهمك</span></h2>
+<ol><li>Which stays constant across a normal shock: T₀ or P₀? <span class="ar-inline">أيهما يبقى ثابتاً عبر الصدمة؟</span></li>
+<li>Can friction make a subsonic flow supersonic in a constant-area pipe? <span class="ar-inline">هل يجعل الاحتكاك الجريان فوق صوتي؟</span></li></ol>

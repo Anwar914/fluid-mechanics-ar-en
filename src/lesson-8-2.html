@@ -1,0 +1,82 @@
+<p class="eyebrow">Module 8 · Lesson 2</p>
+<h1>Centrifugal pumps, performance curves, series and parallel</h1>
+<p class="h1-ar">مضخات الطرد المركزي ومنحنيات الأداء والربط على التوالي والتوازي</p>
+<p class="source">Source: Al-Kamil, <em>Fluid Mechanics</em>, 3rd ed., §8.5 Centrifugal Pumps (p. 415): performance curves, pump and system, pumps in series and parallel.</p>
+
+<div class="goals">
+  <div><h3>Learning goals</h3><ul>
+    <li>Explain how an impeller and volute turn shaft work into head.</li>
+    <li>Read H–Q, efficiency and power curves, and find the operating point with the system curve.</li>
+    <li>Predict the effect of speed (affinity laws) and of pumps in series or parallel.</li></ul>
+    <div class="ar-block" style="margin-top:10px"><ul><li>شرح عمل الدافعة والغلاف الحلزوني.</li><li>قراءة منحنيات الأداء وإيجاد نقطة التشغيل.</li><li>توقع أثر السرعة والربط على التوالي والتوازي.</li></ul></div></div>
+  <div><h3>Prerequisites</h3><ul><li>Lesson 8.1 (head, power); losses ∝ Q² (5.2).</li></ul><div class="ar-block" style="margin-top:10px"><ul><li>الدرسان 8.1 و5.2.</li></ul></div></div>
+</div>
+
+<h2>1. How a centrifugal pump works <span class="ar">كيف تعمل مضخة الطرد المركزي</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>يدخل السائل إلى مركز <b>الدافعة</b> (عين الدافعة)، وتدفعه الريش الدوارة إلى الخارج فتكسبه سرعة عالية. ثم يجمعه <b>الغلاف الحلزوني</b> الذي يتسع تدريجياً، فتتباطأ السرعة ويتحول معظم الطاقة الحركية إلى ضغط. كلما زاد التصريف قلّ العمود الذي تعطيه المضخة، لذلك منحنى <span class="ltr">H–Q</span> هابط. وللكفاءة قيمة عظمى عند نقطة تسمى <b>نقطة أفضل كفاءة</b>.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>Liquid enters the centre (eye) of the <b>impeller</b>, and the spinning vanes throw it outward at high speed. The gradually widening <b>volute</b> casing collects it, slowing it so that most of the kinetic energy turns into pressure. The more flow, the less head the pump gives, so the H–Q curve falls. Efficiency peaks at the <b>best efficiency point</b> (BEP).</p>
+  </div>
+</div>
+
+<!--MACHINE:pump-->
+<div class="pair">
+  <div class="ar-block"><span class="tag">جرّب بنفسك</span>
+    <ol>
+      <li>اضغط <b>SECTION</b> ثم <b>FLOW</b>: لون الماء يتغير من الأزرق (ضغط منخفض عند العين) إلى الكهرماني (ضغط مرتفع عند فوهة الطرد).</li>
+      <li>أغلق الصمام تدريجياً: كيف تتحرك نقطة التشغيل على منحنى المضخة؟ ماذا يحدث لـ <span class="ltr">Q</span> و<span class="ltr">H</span> والكفاءة؟</li>
+      <li>غيّر السرعة من 1.00 إلى 0.80: احسب بقانون التشابه <span class="ltr">H₀ ∝ N²</span> رفع الإغلاق الجديد، ثم قارنه بالمنحنى.</li>
+    </ol>
+  </div>
+  <div class="en-block"><span class="tag">Try it</span>
+    <ol>
+      <li>Press <b>SECTION</b>, then <b>FLOW</b>: the water turns from blue (low pressure at the eye) to amber (high pressure at the discharge).</li>
+      <li>Close the valve step by step: how does the operating point move along the pump curve? What happens to Q, H and the efficiency?</li>
+      <li>Set the speed from 1.00 to 0.80: use the affinity law H₀ ∝ N² to work out the new shut-off head, then check it on the chart.</li>
+    </ol>
+    <p class="text-sm" style="opacity:.75">The pump's numbers are the ones in this lesson's calculator (H₀ = 40 m, a = 0.0065, Hₛ = 10 m, k = 0.009). The efficiency curve (best point 80 % at 40 L/s) and the 330 mm impeller are assumed typical values; the book gives no efficiency data for this example. The impeller is drawn at 1/20 of its real speed.</p>
+  </div>
+</div>
+
+<h2>2. Pump curve meets system curve <span class="ar">منحنى المضخة ومنحنى المنظومة</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p><b>منحنى المنظومة</b> هو العمود الذي تحتاجه الأنابيب لتمرير تصريف <span class="ltr">Q</span>: عمود ساكن ثابت زائد فقود تزداد مع <span class="ltr">Q²</span>. تعمل المضخة عند <b>نقطة التشغيل</b> حيث يتقاطع المنحنيان. وعند ربط مضختين متماثلتين <b>على التوالي</b> يتضاعف العمود عند التصريف نفسه، و<b>على التوازي</b> يتضاعف التصريف عند العمود نفسه، لكن نقطة التشغيل الجديدة تعتمد على شكل منحنى المنظومة.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>The <b>system curve</b> is the head the piping needs to pass a flow Q: a constant static head plus losses that grow with Q². The pump runs at the <b>operating point</b> where the two curves cross. Two identical pumps <b>in series</b> double the head at a given flow; <b>in parallel</b> they double the flow at a given head. But the new operating point depends on the shape of the system curve.</p>
+  </div>
+</div>
+<div class="eq">system: H<sub>sys</sub> = H<sub>static</sub> + k Q² &nbsp;&nbsp; affinity laws (same pump, speed N): Q ∝ N, &nbsp; H ∝ N², &nbsp; P ∝ N³</div>
+
+<div class="calc" data-spec='{"title":"Operating point: one pump, two in series, two in parallel","titleAr":"نقطة التشغيل: مضخة، توالٍ، توازٍ","inputs":[{"k":"H0","label":"pump shut-off head","unit":"m","v":40,"min":10,"max":100,"step":1,"d":0},{"k":"a","label":"pump droop a (H = H₀ − aQ²)","unit":"m/(L/s)²","v":0.0065,"min":0.001,"max":0.05,"step":0.0005,"d":4},{"k":"Hs","label":"static head","unit":"m","v":10,"min":0,"max":60,"step":1,"d":0},{"k":"k","label":"system k","unit":"m/(L/s)²","v":0.009,"min":0.001,"max":0.05,"step":0.0005,"d":4},{"k":"Nr","label":"speed ratio N/N₀","unit":"","v":1,"min":0.6,"max":1.2,"step":0.01,"d":2}],"out":[{"label":"single pump Q","unit":"L/s","f":"H0*Nr*Nr-Hs>0?sqrt((H0*Nr*Nr-Hs)/(a+k)):0","bar":120},{"label":"single pump H","unit":"m","f":"Hs+k*(H0*Nr*Nr-Hs>0?(H0*Nr*Nr-Hs)/(a+k):0)"},{"label":"two in series Q","unit":"L/s","f":"2*H0*Nr*Nr-Hs>0?sqrt((2*H0*Nr*Nr-Hs)/(2*a+k)):0"},{"label":"two in parallel Q","unit":"L/s","f":"H0*Nr*Nr-Hs>0?sqrt((H0*Nr*Nr-Hs)/(a/4+k)):0"}],"note":"With a steep system curve (large k) series wins; with a flat one (mostly static head) parallel wins. Changing the speed ratio scales the pump curve by the affinity laws (H₀ ∝ N²)."}'></div>
+
+<h2>3. Vocabulary <span class="ar">المصطلحات</span></h2>
+<div class="scroll"><table><thead><tr><th>English</th><th class="ar">العربية</th><th>Simple meaning</th></tr></thead><tbody>
+  <tr><td>Impeller</td><td class="ar">الدافعة (المروحة الدوارة)</td><td>Rotating vaned wheel.</td></tr>
+  <tr><td>Volute (casing)</td><td class="ar">الغلاف الحلزوني</td><td>Turns velocity into pressure.</td></tr>
+  <tr><td>Shut-off head</td><td class="ar">العمود عند الإغلاق</td><td>Head at zero flow.</td></tr>
+  <tr><td>Best efficiency point</td><td class="ar">نقطة أفضل كفاءة</td><td>Flow where η is highest.</td></tr>
+  <tr><td>System curve</td><td class="ar">منحنى المنظومة</td><td>Head needed by the piping vs Q.</td></tr>
+  <tr><td>Operating point</td><td class="ar">نقطة التشغيل</td><td>Pump curve ∩ system curve.</td></tr>
+  <tr><td>Affinity laws</td><td class="ar">قوانين التشابه</td><td>Q∝N, H∝N², P∝N³.</td></tr>
+</tbody></table></div>
+
+<h2>4. Worked example <span class="ar">مثال محلول</span></h2>
+<div class="q problem"><p><b>Problem.</b> A pump curve is H = 40 − 0.0065Q² and the system needs H = 10 + 0.009Q² (Q in L/s). Find the operating point. What happens if the pump runs at 90 % speed?</p>
+<p class="ar-block small"><b>المسألة.</b> أوجد نقطة التشغيل، ثم أثر خفض السرعة إلى 90 %.</p></div>
+<div class="step"><div class="n">1</div><div class="body"><b>Intersect.</b><div class="eq">40 − 0.0065Q² = 10 + 0.009Q² → Q² = 30/0.0155 = 1935 → Q = 44.0 L/s, &nbsp; H = 10 + 0.009 × 1935 = 27.4 m</div></div></div>
+<div class="step"><div class="n">2</div><div class="body"><b>At 90 % speed</b> the shut-off head becomes 40 × 0.81 = 32.4 m (and the Q² term keeps its coefficient in this form).<div class="eq">32.4 − 0.0065Q² = 10 + 0.009Q² → Q² = 22.4/0.0155 = 1445 → Q = 38.0 L/s, &nbsp; H = 23.0 m</div>
+<p>Flow drops by 14 %, not 10 %, because the static head does not scale with speed.</p></div></div>
+
+<h2>5. Practice <span class="ar">تمارين</span></h2>
+<div class="q"><span class="lvl">Q1 · easy · سهل</span><p>A pump gives 30 L/s at 25 m using 11 kW at 1450 rpm. Estimate Q, H and P at 1750 rpm.</p><p class="ar-block small">استعمل قوانين التشابه.</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q2 · medium · متوسط</span><p>Use the calculator: with H<sub>static</sub> = 35 m, is it better to add a second pump in series or in parallel? Explain using the curves.</p><p class="ar-block small">استعمل الحاسبة: هل الأفضل التوالي أم التوازي؟</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q3 · harder · أصعب</span><p>Two identical pumps H = 40 − 0.0065Q² run in parallel on the system H = 10 + 0.009Q². Find the total flow and the flow through each pump.</p><p class="ar-block small">مضختان على التوازي: احسب التصريف الكلي وتصريف كل مضخة.</p><textarea></textarea></div>
+
+<h2>6. Understanding check <span class="ar">اختبر فهمك</span></h2>
+<ol><li>Why should a pump run near its best efficiency point? <span class="ar-inline">لماذا يجب تشغيل المضخة قرب نقطة أفضل كفاءة؟</span></li>
+<li>Does doubling the pumps in parallel double the flow in a real system? <span class="ar-inline">هل يتضاعف التصريف فعلاً بالتوازي؟</span></li></ol>

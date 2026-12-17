@@ -1,0 +1,96 @@
+<p class="eyebrow">Module 4 · Lesson 1</p>
+<h1>Gases and thermodynamic concepts</h1>
+<p class="h1-ar">الغازات والمفاهيم الحرارية</p>
+<p class="source">Source: Al-Kamil, <em>Fluid Mechanics</em>, 3rd ed., §4.2 Ideal Gas, Ideal Gas Mixtures, Real Gas (pp. 149–155), §4.3 Thermodynamic Concepts: forms of energy, work and the first law, enthalpy and entropy (pp. 160–164).</p>
+
+<div class="goals">
+  <div><h3>Learning goals</h3><ul>
+    <li>Use the ideal gas law in the forms PV = nR<sub>u</sub>T and P = ρRT.</li>
+    <li>Handle gas mixtures with mole fractions and partial pressures, and real gases with Z.</li>
+    <li>State the first law and define enthalpy and entropy.</li></ul>
+    <div class="ar-block" style="margin-top:10px"><ul><li>استعمال قانون الغاز المثالي.</li><li>التعامل مع خلائط الغازات والغازات الحقيقية.</li><li>نص القانون الأول وتعريف الأنثالبي والأنتروبي.</li></ul></div></div>
+  <div><h3>Prerequisites</h3><ul><li>Molar units (Lesson 1.4); absolute pressure and temperature in K.</li></ul><div class="ar-block" style="margin-top:10px"><ul><li>الوحدات المولية؛ الضغط المطلق والحرارة بالكلفن.</li></ul></div></div>
+</div>
+
+<h2>1. Liquids, gases and the ideal gas <span class="ar">السوائل والغازات والغاز المثالي</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>كثافة السائل تكاد لا تتغير مع الضغط، أما كثافة الغاز فتتغير كثيراً مع الضغط ودرجة الحرارة، لذلك نحتاج <b>معادلة حالة</b>. الغاز المثالي يفترض جزيئات بلا حجم ولا قوى تجاذب بينها، ويطيع: <span class="ltr">PV = n R<sub>u</sub> T</span>. بقسمة الطرفين على الكتلة نحصل على الصيغة الهندسية <span class="ltr">P = ρ R T</span> حيث <span class="ltr">R = R<sub>u</sub>/M</span> ثابت الغاز النوعي. انتبه: الضغط مطلق ودرجة الحرارة بالكلفن دائماً.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>A liquid's density hardly changes with pressure; a gas's density changes a lot with pressure and temperature, so we need an <b>equation of state</b>. The ideal gas assumes molecules with no volume and no attraction between them, and obeys PV = nR<sub>u</sub>T. Dividing by the mass gives the engineering form P = ρRT, with R = R<sub>u</sub>/M the specific gas constant. Always use absolute pressure and kelvin.</p>
+  </div>
+</div>
+<div class="eq">PV = n R<sub>u</sub> T &nbsp;&nbsp; R<sub>u</sub> = 8.314 kJ/(kmol·K) &nbsp;&nbsp; P = ρ R T, &nbsp; R = R<sub>u</sub>/M &nbsp;&nbsp; air: M = 28.97, R = 287 J/(kg·K)</div>
+
+<h2>2. Mixtures and real gases <span class="ar">الخلائط والغازات الحقيقية</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>في <b>خليط غازات مثالية</b> يتصرف كل غاز كأنه وحده يملأ الإناء. ضغطه الجزئي <span class="ltr">p<sub>i</sub> = y<sub>i</sub> P</span> حيث <span class="ltr">y<sub>i</sub></span> الكسر المولي (قانون دالتون)، والوزن الجزيئي للخليط <span class="ltr">M = Σ y<sub>i</sub> M<sub>i</sub></span>. أما <b>الغاز الحقيقي</b> عند ضغوط عالية أو حرارة منخفضة فيحيد عن السلوك المثالي، ونصحح ذلك بـ<b>معامل الانضغاطية</b> <span class="ltr">Z</span>: <span class="ltr">PV = Z n R<sub>u</sub> T</span>، أو بمعادلات مثل معادلة فان دير فالس.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>In an <b>ideal gas mixture</b> each gas behaves as if it filled the vessel alone. Its partial pressure is p<sub>i</sub> = y<sub>i</sub>P with y<sub>i</sub> the mole fraction (Dalton's law), and the mixture's molecular weight is M = Σ y<sub>i</sub>M<sub>i</sub>. A <b>real gas</b> at high pressure or low temperature departs from ideal behaviour; we correct with the <b>compressibility factor</b> Z: PV = Z n R<sub>u</sub> T, or with equations such as van der Waals'.</p>
+  </div>
+</div>
+
+<div class="calc" data-spec='{"title":"Gas density from P = ZρRT","titleAr":"كثافة الغاز","inputs":[{"k":"P","label":"P (absolute)","unit":"kPa","v":101.325,"min":10,"max":5000,"step":1,"d":0},{"k":"T","label":"temperature","unit":"°C","v":20,"min":-50,"max":500,"step":1,"d":0},{"k":"M","label":"molecular weight M","unit":"kg/kmol","v":28.97,"min":2,"max":100,"step":0.01,"d":2},{"k":"Z","label":"compressibility Z","unit":"","v":1,"min":0.3,"max":1.2,"step":0.01,"d":2}],"out":[{"label":"R = Ru/M","unit":"J/(kg·K)","f":"8314/M"},{"label":"ρ","unit":"kg/m³","f":"P*1000/(Z*8314/M*(T+273.15))","bar":60},{"label":"specific volume v","unit":"m³/kg","f":"Z*8314/M*(T+273.15)/(P*1000)"},{"label":"molar volume","unit":"m³/kmol","f":"Z*8314*(T+273.15)/(P*1000)"}],"note":"Air: M = 28.97; methane 16.04; CO₂ 44.01; hydrogen 2.016. Z = 1 is the ideal gas."}'></div>
+
+<h2>3. Energy, the first law, enthalpy, entropy <span class="ar">الطاقة والقانون الأول والأنثالبي والأنتروبي</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>يحمل المائع الجاري عدة <b>أشكال للطاقة</b>: الطاقة الداخلية <span class="ltr">u</span>، والحركية <span class="ltr">u²/2</span>، والكامنة <span class="ltr">gz</span>، و<b>شغل الجريان</b> <span class="ltr">Pv</span> اللازم لدفع المائع إلى داخل النظام. <b>القانون الأول</b>: الحرارة المضافة ناقص الشغل المبذول يساوي التغير في الطاقة. <b>الأنثالبي</b> <span class="ltr">h = u + Pv</span> يجمع الطاقة الداخلية وشغل الجريان، ولذلك يظهر في كل حسابات الجريان. أما <b>الأنتروبي</b> فيقيس عدم الانعكاسية: <span class="ltr">ds = dq<sub>rev</sub>/T</span>، ولا ينقص في نظام معزول.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>A flowing fluid carries several <b>forms of energy</b>: internal energy u, kinetic u²/2, potential gz, and <b>flow work</b> Pv needed to push the fluid into a system. <b>The first law</b>: heat added minus work done equals the change in energy. <b>Enthalpy</b> h = u + Pv combines internal energy and flow work, which is why it appears in every flow calculation. <b>Entropy</b> measures irreversibility: ds = dq<sub>rev</sub>/T, and it never decreases in an isolated system.</p>
+  </div>
+</div>
+<div class="eq">Closed system: Q − W = ΔU &nbsp;&nbsp; h = u + P v &nbsp;&nbsp; ideal gas: Δu = c<sub>v</sub> ΔT, Δh = c<sub>p</sub> ΔT, c<sub>p</sub> − c<sub>v</sub> = R, γ = c<sub>p</sub>/c<sub>v</sub><br>
+ideal gas entropy: Δs = c<sub>p</sub> ln(T₂/T₁) − R ln(P₂/P₁) &nbsp;&nbsp; air: c<sub>p</sub> = 1005, c<sub>v</sub> = 718 J/(kg·K), γ = 1.4</div>
+
+<!--MACHINE:airtank-->
+<div class="pair">
+  <div class="ar-block"><span class="tag">جرّب بنفسك</span>
+    <ol>
+      <li>عند <span class="ltr">85 °C</span> تكون الحرارة المضافة <span class="ltr">568 kJ</span>، كما في المثال المحلول. تحقق من الكتلة <span class="ltr">15.83 kg</span>.</li>
+      <li>اقرأ الضغط عند <span class="ltr">85 °C</span>. هل يساوي <span class="ltr">700 × 358.15/308.15</span>؟ لماذا نستعمل الكلفن؟</li>
+      <li>لو استعملت الضغط المقاس و<span class="ltr">°C</span> في <span class="ltr">PV = mRT</span> فكم تكون الكتلة؟ ولماذا هذا خطأ؟</li>
+      <li>اضغط <b>Leave the heaters on with the relief valve stuck</b>: عند أي حرارة يتجاوز الضغط ضغط التصميم؟</li>
+    </ol>
+  </div>
+  <div class="en-block"><span class="tag">Try it</span>
+    <ol>
+      <li>At 85 °C the heat added is 568 kJ, as in the worked example. Check the mass, 15.83 kg.</li>
+      <li>Read the pressure at 85 °C. Is it 700 × 358.15/308.15? Why do we use kelvin?</li>
+      <li>If you put gauge pressure and °C into PV = mRT, what mass do you get? Why is that wrong?</li>
+      <li>Press <b>Leave the heaters on with the relief valve stuck</b>: at what temperature does the pressure pass the design pressure?</li>
+    </ol>
+    <p class="text-sm" style="opacity:.75">Assumed: vessel shape, heaters, gauges and a 10 bar relief setting. Heating is sped up; the mass stays fixed because the valves are shut.</p>
+  </div>
+</div>
+
+<h2>4. Vocabulary <span class="ar">المصطلحات</span></h2>
+<div class="scroll"><table><thead><tr><th>English</th><th class="ar">العربية</th><th>Simple meaning</th></tr></thead><tbody>
+  <tr><td>Equation of state</td><td class="ar">معادلة الحالة</td><td>Links P, ρ (or V) and T.</td></tr>
+  <tr><td>Universal / specific gas constant</td><td class="ar">ثابت الغاز العام / النوعي</td><td>R<sub>u</sub> = 8.314 kJ/(kmol·K); R = R<sub>u</sub>/M.</td></tr>
+  <tr><td>Partial pressure, mole fraction</td><td class="ar">الضغط الجزئي، الكسر المولي</td><td>p<sub>i</sub> = y<sub>i</sub>P.</td></tr>
+  <tr><td>Compressibility factor Z</td><td class="ar">معامل الانضغاطية</td><td>Correction for real gases.</td></tr>
+  <tr><td>Internal energy, enthalpy</td><td class="ar">الطاقة الداخلية، الأنثالبي</td><td>u; h = u + Pv.</td></tr>
+  <tr><td>Entropy</td><td class="ar">الأنتروبي</td><td>Measure of irreversibility, J/(kg·K).</td></tr>
+  <tr><td>Specific heats c<sub>p</sub>, c<sub>v</sub></td><td class="ar">الحرارة النوعية</td><td>At constant pressure / volume.</td></tr>
+</tbody></table></div>
+
+<h2>5. Worked example <span class="ar">مثال محلول</span></h2>
+<div class="q problem"><p><b>Problem.</b> A 2 m³ tank holds air at 600 kPa gauge and 35 °C, with P<sub>atm</sub> = 100 kPa. Find the mass of air. The air is then heated at constant volume to 85 °C: how much heat is needed?</p>
+<p class="ar-block small"><b>المسألة.</b> خزان <span class="ltr">2 m³</span> فيه هواء بضغط مقاس <span class="ltr">600 kPa</span> وحرارة <span class="ltr">35 °C</span>: احسب الكتلة، ثم الحرارة اللازمة للتسخين إلى <span class="ltr">85 °C</span> بحجم ثابت.</p></div>
+<div class="step"><div class="n">1</div><div class="body"><b>Absolute values.</b><div class="eq">P = 600 + 100 = 700 kPa, &nbsp; T = 35 + 273.15 = 308.15 K</div></div></div>
+<div class="step"><div class="n">2</div><div class="body"><b>Mass.</b><div class="eq">m = PV/(RT) = 700 000 × 2 / (287 × 308.15) = 15.83 kg</div></div></div>
+<div class="step"><div class="n">3</div><div class="body"><b>Heat at constant volume (W = 0).</b><div class="eq">Q = m c<sub>v</sub> ΔT = 15.83 × 718 × 50 = 568 000 J = 568 kJ</div></div></div>
+
+<h2>6. Practice <span class="ar">تمارين</span></h2>
+<div class="q"><span class="lvl">Q1 · easy · سهل</span><p>Find the density of methane (M = 16) at 5 bar absolute and 25 °C.</p><p class="ar-block small">احسب كثافة الميثان عند <span class="ltr">5 bar</span> و<span class="ltr">25 °C</span>.</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q2 · medium · متوسط</span><p>A gas mixture is 70 % N₂, 20 % CO₂, 10 % O₂ by moles at 2 bar. Find the mixture's M, R and each partial pressure.</p><p class="ar-block small">خليط غازات: احسب الوزن الجزيئي والضغوط الجزئية.</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q3 · harder · أصعب</span><p>Air is compressed from 100 kPa, 20 °C to 500 kPa, 200 °C. Find Δh and Δs per kg.</p><p class="ar-block small">احسب التغير في الأنثالبي والأنتروبي لكل كيلوغرام من الهواء.</p><textarea></textarea></div>
+
+<h2>7. Understanding check <span class="ar">اختبر فهمك</span></h2>
+<ol><li>Why must P = ρRT use absolute pressure? <span class="ar-inline">لماذا يجب استعمال الضغط المطلق؟</span></li>
+<li>What does flow work represent physically? <span class="ar-inline">ماذا يمثل شغل الجريان؟</span></li></ol>

@@ -1,0 +1,85 @@
+<p class="eyebrow">Module 10 · Lesson 2</p>
+<h1>Terminal velocity and particle separation</h1>
+<p class="h1-ar">سرعة السقوط النهائية وفصل الدقائق</p>
+<p class="source">Source: Al-Kamil, <em>Fluid Mechanics</em>, 3rd ed., §10.5 Terminal Falling Velocity (p. 490), Galileo Number (p. 499), §10.6 Terminal Velocity for Non-spherical Particles (p. 503), §10.7 Accelerated Motion of Particles (p. 508), particle separation and centrifugal effects; problem 10.4 (Galileo number), p. 530.</p>
+
+<div class="goals">
+  <div><h3>Learning goals</h3><ul>
+    <li>Find the terminal velocity from a force balance, in the Stokes and Newton ranges.</li>
+    <li>Use the Galileo (Archimedes) number to avoid trial and error.</li>
+    <li>Apply terminal velocity to settling, classification and centrifuges; allow for non-spherical shapes.</li></ul>
+    <div class="ar-block" style="margin-top:10px"><ul><li>حساب سرعة السقوط النهائية من توازن القوى.</li><li>استعمال رقم غاليليو لتجنب التكرار.</li><li>تطبيق ذلك على الترسيب والتصنيف والطرد المركزي.</li></ul></div></div>
+  <div><h3>Prerequisites</h3><ul><li>Lesson 10.1 (drag, C<sub>D</sub>); buoyancy (3.4).</li></ul><div class="ar-block" style="margin-top:10px"><ul><li>الدرسان 10.1 و3.4.</li></ul></div></div>
+</div>
+
+<h2>1. The force balance <span class="ar">توازن القوى</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>دقيقة تسقط في مائع تؤثر عليها ثلاث قوى: وزنها للأسفل، والطفو وقوة الجر للأعلى. في البداية تتسارع، ثم تزداد قوة الجر مع السرعة حتى تتوازن القوى فيصبح التعجيل صفراً: هذه <b>سرعة السقوط النهائية</b> <span class="ltr">u<sub>t</sub></span>. في نطاق ستوكس نحصل على صيغة مباشرة تتناسب مع مربع القطر. وفي النطاق الأوسط يعتمد <span class="ltr">C<sub>D</sub></span> على <span class="ltr">Re</span> الذي يعتمد على السرعة المجهولة، فنستعمل <b>رقم غاليليو</b> الذي لا يحتوي السرعة لنحدد <span class="ltr">Re</span> مباشرة.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>A particle falling through a fluid feels three forces: its weight down, buoyancy and drag up. At first it accelerates; drag grows with speed until the forces balance and the acceleration is zero: this is the <b>terminal velocity</b> u<sub>t</sub>. In the Stokes range there is a direct formula, proportional to d². In the intermediate range C<sub>D</sub> depends on Re, which depends on the unknown speed, so we use the <b>Galileo number</b>, which contains no velocity, to find Re directly.</p>
+  </div>
+</div>
+<div class="eq">(π d³/6)(ρ<sub>s</sub> − ρ) g = C<sub>D</sub> (π d²/4) ρ u<sub>t</sub>²/2 &nbsp;→&nbsp; u<sub>t</sub> = √( 4 d (ρ<sub>s</sub> − ρ) g / (3 C<sub>D</sub> ρ) )<br>
+Stokes (Re &lt; 0.2): u<sub>t</sub> = d² (ρ<sub>s</sub> − ρ) g / (18 μ) &nbsp;&nbsp; Galileo: Ga = d³ ρ (ρ<sub>s</sub> − ρ) g / μ² = (3/4) C<sub>D</sub> Re²<br>
+centrifuge: replace g by r ω²</div>
+
+<div class="calc" data-spec='{"title":"Terminal settling velocity of a sphere","titleAr":"سرعة السقوط النهائية لكرة","inputs":[{"k":"d","label":"diameter d","unit":"μm","v":100,"min":1,"max":5000,"step":1,"d":0},{"k":"rs","label":"particle ρ_s","unit":"kg/m³","v":2650,"min":500,"max":8000,"step":10,"d":0},{"k":"r","label":"fluid ρ","unit":"kg/m³","v":1000,"min":1,"max":1500,"step":1,"d":0},{"k":"mu","label":"fluid μ","unit":"mPa·s","v":1,"min":0.01,"max":500,"step":0.01,"d":2},{"k":"G","label":"g-force (1 = gravity)","unit":"× g","v":1,"min":1,"max":5000,"step":1,"d":0}],"out":[{"label":"Galileo Ga","unit":"","f":"pow(d*1e-6,3)*r*abs(rs-r)*9.81*G/pow(mu/1000,2)"},{"label":"Stokes u_t","unit":"mm/s","f":"pow(d*1e-6,2)*(rs-r)*9.81*G/(18*mu/1000)*1000"},{"label":"u_t (any regime)","unit":"mm/s","f":"(function(){const dd=d*1e-6,m=mu/1000,gg=9.81*G;let u=pow(dd,2)*abs(rs-r)*gg/(18*m);for(let i=0;i<200;i++){const Re=max(r*u*dd/m,1e-9);const C=Re<1000?24/Re*(1+0.15*pow(Re,0.687)):0.44;u=0.5*u+0.5*sqrt(4*dd*abs(rs-r)*gg/(3*C*r));}return sign(rs-r)*u*1000})()","bar":500},{"label":"Re at u_t","unit":"","f":"(function(){const dd=d*1e-6,m=mu/1000,gg=9.81*G;let u=pow(dd,2)*abs(rs-r)*gg/(18*m);for(let i=0;i<200;i++){const Re=max(r*u*dd/m,1e-9);const C=Re<1000?24/Re*(1+0.15*pow(Re,0.687)):0.44;u=0.5*u+0.5*sqrt(4*dd*abs(rs-r)*gg/(3*C*r));}return r*u*dd/m})()"}],"note":"Sand (2650) in water by default. A negative u_t means the particle rises (bubble or light droplet). Raise the g-force to see why centrifuges separate fine particles in minutes instead of days."}'></div>
+
+<h2>2. Shape, concentration and acceleration <span class="ar">الشكل والتركيز والتعجيل</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p><b>الدقائق غير الكروية</b> تسقط أبطأ من كرة لها الحجم نفسه، ونصف شكلها بـ<b>الكروية</b> <span class="ltr">ψ</span>: مساحة سطح كرة لها الحجم نفسه ÷ مساحة سطح الدقيقة (أقل من 1). وفي <b>المعلقات المركزة</b> تعيق الدقائق بعضها فتقل السرعة (الترسيب المعاق). و<b>الحركة المعجلة</b> قبل بلوغ السرعة النهائية قصيرة جداً للدقائق الصغيرة. في <b>الطرد المركزي</b> يحل التعجيل المركزي <span class="ltr">rω²</span> محل <span class="ltr">g</span> فتزداد سرعة الترسيب مئات أو آلاف المرات. على هذه المبادئ تقوم أحواض الترسيب والمصنفات والسيكلونات.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p><b>Non-spherical particles</b> fall more slowly than a sphere of the same volume; we describe shape with <b>sphericity</b> ψ: surface of the equal-volume sphere ÷ particle surface (below 1). In <b>concentrated suspensions</b> particles hinder each other and slow down (hindered settling). The <b>accelerating</b> phase before terminal velocity is very short for small particles. In a <b>centrifuge</b> the acceleration rω² replaces g, so settling speeds up hundreds or thousands of times. Settling tanks, classifiers and cyclones rest on these ideas.</p>
+  </div>
+</div>
+
+<!--MACHINE:settle-->
+<div class="pair">
+  <div class="ar-block"><span class="tag">جرّب بنفسك</span>
+    <ol>
+      <li>عند <span class="ltr">50 μm</span>: <span class="ltr">u_t = 2.25 mm/s</span> و<span class="ltr">Re = 0.11</span>، كما في المثال المحلول (أ).</li>
+      <li>غيّر القطر إلى <span class="ltr">1000 μm</span>: <span class="ltr">u_t ≈ 0.155 m/s</span>. لماذا تعطي معادلة ستوكس قيمة خاطئة هنا؟</li>
+      <li>عند أي قطر يخرج الجريان من مجال ستوكس؟</li>
+      <li>اضغط <b>Spin it at 1000 g</b>: لماذا لا تزيد السرعة 1000 مرة؟</li>
+    </ol>
+  </div>
+  <div class="en-block"><span class="tag">Try it</span>
+    <ol>
+      <li>At 50 μm: u_t = 2.25 mm/s and Re = 0.11, as in worked example (a).</li>
+      <li>Set 1000 μm: u_t ≈ 0.155 m/s. Why does Stokes give the wrong answer here?</li>
+      <li>At what diameter does the flow leave the Stokes range?</li>
+      <li>Press <b>Spin it at 1000 g</b>: why does the speed not rise 1000 times?</li>
+    </ol>
+    <p class="text-sm" style="opacity:.75">Assumed: the column and stand. Grains are drawn large and the fall speed on screen uses a log scale; the numbers are real. Outside Stokes the model uses C_D = (24/Re)(1 + 0.15 Re^0.687).</p>
+  </div>
+</div>
+
+<h2>3. Vocabulary <span class="ar">المصطلحات</span></h2>
+<div class="scroll"><table><thead><tr><th>English</th><th class="ar">العربية</th><th>Simple meaning</th></tr></thead><tbody>
+  <tr><td>Terminal (settling) velocity</td><td class="ar">سرعة السقوط النهائية</td><td>Constant speed when forces balance.</td></tr>
+  <tr><td>Galileo (Archimedes) number</td><td class="ar">رقم غاليليو (أرخميدس)</td><td>d³ρ(ρ<sub>s</sub>−ρ)g/μ², no velocity in it.</td></tr>
+  <tr><td>Sphericity ψ</td><td class="ar">الكروية</td><td>How close a shape is to a sphere.</td></tr>
+  <tr><td>Hindered settling</td><td class="ar">الترسيب المعاق</td><td>Slower settling in dense suspensions.</td></tr>
+  <tr><td>Classification</td><td class="ar">التصنيف</td><td>Separating particles by size or density.</td></tr>
+  <tr><td>Centrifuge, cyclone</td><td class="ar">طارد مركزي، سيكلون</td><td>Use rω² to separate faster.</td></tr>
+</tbody></table></div>
+
+<h2>4. Worked example <span class="ar">مثال محلول</span></h2>
+<div class="q problem"><p><b>Problem.</b> Find the terminal velocity in water (μ = 1 mPa·s) of (a) 50 μm sand (ρ<sub>s</sub> = 2650) and (b) 1 mm sand. (c) How fast does the 50 μm grain settle in a centrifuge at 1000 g?</p>
+<p class="ar-block small"><b>المسألة.</b> احسب سرعة السقوط لحبيبتي رمل <span class="ltr">50 μm</span> و<span class="ltr">1 mm</span>، ثم في طارد مركزي <span class="ltr">1000 g</span>.</p></div>
+<div class="step"><div class="n">1</div><div class="body"><b>(a) Try Stokes.</b><div class="eq">u<sub>t</sub> = (50×10<sup>−6</sup>)² × 1650 × 9.81 / (18 × 0.001) = 2.25 × 10<sup>−3</sup> m/s = 2.25 mm/s<br>check Re = 1000 × 0.00225 × 50×10<sup>−6</sup>/0.001 = 0.11 &lt; 0.2 ✓</div></div></div>
+<div class="step"><div class="n">2</div><div class="body"><b>(b) Galileo number first.</b><div class="eq">Ga = (10<sup>−3</sup>)³ × 1000 × 1650 × 9.81 / (10<sup>−3</sup>)² = 16 190 → intermediate range<br>solving (3/4)C<sub>D</sub>Re² = Ga with C<sub>D</sub> = (24/Re)(1 + 0.15Re<sup>0.687</sup>) gives Re ≈ 155, u<sub>t</sub> ≈ 0.155 m/s (Stokes would wrongly give 0.90 m/s)</div></div></div>
+<div class="step"><div class="n">3</div><div class="body"><b>(c) Centrifuge.</b><div class="eq">Stokes with 1000 g would give 2.25 m/s, but then Re = 112 &gt; 0.2, so Stokes fails. Solving the intermediate law gives u<sub>t</sub> ≈ 0.78 m/s (Re ≈ 39): about 360 times faster than under gravity, not 1000 times.</div></div></div>
+
+<h2>5. Practice <span class="ar">تمارين</span></h2>
+<div class="q"><span class="lvl">Q1 · easy · سهل</span><p>A 20 μm oil droplet (ρ = 850 kg/m³) is in water. Does it rise or fall, and how fast (Stokes)?</p><p class="ar-block small">قطرة زيت في الماء: هل تصعد أم تهبط وبأي سرعة؟</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q2 · medium · متوسط</span><p>(Book problem 10.4 type) Evaluate the Galileo number for a 0.5 mm glass sphere (ρ<sub>s</sub> = 2500) in water and use it to decide the regime.</p><p class="ar-block small">احسب رقم غاليليو وحدد النطاق.</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q3 · harder · أصعب</span><p>A settling tank is 3 m deep. Water leaves after 1 hour. What is the smallest sand grain (2650 kg/m³) that is fully removed?</p><p class="ar-block small">حوض ترسيب: ما أصغر حبيبة تُزال كلياً؟</p><textarea></textarea></div>
+
+<h2>6. Understanding check <span class="ar">اختبر فهمك</span></h2>
+<ol><li>Why does doubling d multiply the Stokes settling speed by four? <span class="ar-inline">لماذا يتضاعف الترسيب أربع مرات عند مضاعفة القطر؟</span></li>
+<li>Why is the Galileo number useful? <span class="ar-inline">ما فائدة رقم غاليليو؟</span></li></ol>

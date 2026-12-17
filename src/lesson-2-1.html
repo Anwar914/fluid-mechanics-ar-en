@@ -1,0 +1,121 @@
+<p class="eyebrow">Module 2 · Lesson 1</p>
+<h1>What is a fluid? Shear, continuum and flow rate</h1>
+<p class="h1-ar">ما هو المائع؟ القص والاتصال ومعدل الجريان</p>
+<p class="source">Source: Al-Kamil, <em>Fluid Mechanics</em>, 3rd ed., §2.2 Definition of Fluids and §2.3 Shear Stresses in Moving Fluids (p. 27), §2.4 Flow Rate and Velocity (p. 29), §2.5 Continuum Hypothesis (p. 30).</p>
+
+<div class="goals">
+  <div><h3>Learning goals</h3><ul>
+    <li>Define a fluid by how it reacts to shear stress.</li>
+    <li>Explain the continuum hypothesis and when it fails.</li>
+    <li>Calculate volume flow rate, mass flow rate and mean velocity.</li></ul>
+    <div class="ar-block" style="margin-top:10px"><ul><li>تعريف المائع بسلوكه تحت إجهاد القص.</li><li>شرح فرضية الاتصال ومتى تفشل.</li><li>حساب معدل الجريان الحجمي والكتلي والسرعة المتوسطة.</li></ul></div></div>
+  <div><h3>Prerequisites</h3><ul><li>Force, area, pressure units (Module 1).</li></ul><div class="ar-block" style="margin-top:10px"><ul><li>وحدات القوة والمساحة والضغط.</li></ul></div></div>
+</div>
+
+<h2>1. Solid or fluid? <span class="ar">صلب أم مائع؟</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>عندما تدفع سطح جسم صلب بقوة موازية له، يتشوه قليلاً ثم <b>يتوقف</b>؛ المادة تقاوم القص بالتشوه المحدود. أما <b>المائع</b> (سائل أو غاز) فهو مادة <b>تتشوه باستمرار</b> ما دام يؤثر عليها إجهاد قص، مهما كان صغيراً. لذلك لا يستطيع المائع الساكن أن يتحمل أي إجهاد قص.</p>
+    <p><b>إجهاد القص</b> هو القوة المماسية مقسومة على المساحة التي تؤثر فيها: <span class="ltr">τ = F/A</span>، ووحدته الباسكال.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>Push the surface of a solid sideways and it deforms a little, then <b>stops</b>. A <b>fluid</b> (liquid or gas) is a substance that <b>keeps deforming</b> as long as a shear stress acts on it, however small. So a fluid at rest cannot carry any shear stress.</p>
+    <p><b>Shear stress</b> is a tangential force divided by the area it acts on: τ = F/A, in pascals.</p>
+  </div>
+</div>
+
+<div class="diagram">
+<svg viewBox="0 0 640 210" role="img" aria-label="Fluid between a fixed lower plate and an upper plate moving at speed U; the velocity grows linearly from zero at the bottom to U at the top.">
+  <rect x="60" y="30" width="380" height="14" fill="#0369a1"/><rect x="60" y="166" width="380" height="14" fill="#475569"/>
+  <rect x="60" y="44" width="380" height="122" fill="#e0f2fe"/>
+  <g stroke="#b45309" stroke-width="2" fill="#b45309">
+    <line x1="120" y1="64" x2="290" y2="64"/><path d="M290 64l-7-4v8z"/>
+    <line x1="120" y1="94" x2="240" y2="94"/><path d="M240 94l-7-4v8z"/>
+    <line x1="120" y1="124" x2="185" y2="124"/><path d="M185 124l-7-4v8z"/>
+    <line x1="120" y1="152" x2="142" y2="152"/><path d="M142 152l-7-4v8z"/></g>
+  <line x1="120" y1="44" x2="120" y2="166" stroke="#0f172a"/>
+  <line x1="120" y1="166" x2="318" y2="44" stroke="#0369a1" stroke-dasharray="4 3"/>
+  <g stroke="#0f172a" stroke-width="2" fill="#0f172a"><line x1="360" y1="22" x2="430" y2="22"/><path d="M430 22l-8-4v8z"/></g>
+  <text x="440" y="26">U, force F</text><text x="250" y="198">fixed plate, u = 0 (no slip)</text>
+  <text x="470" y="80">moving plate drags the</text><text x="470" y="96">fluid layer by layer:</text>
+  <text x="470" y="120" class="m">τ = F / A</text><text x="470" y="140" class="m">du/dy = U / y</text>
+  <text x="96" y="110">y</text>
+  <text x="470" y="172" class="ar">اللوح العلوي يسحب الطبقات</text>
+</svg>
+<p class="cap">Shear between two plates: the fluid keeps flowing as long as F acts. For a thin film the velocity profile is a straight line (§2.3); viscosity, the link between τ and du/dy, follows in Lesson 2.2.<span class="ar">القص بين لوحين: يستمر المائع بالجريان ما دامت القوة تؤثر.</span></p>
+</div>
+
+<!--MACHINE:shearplate-->
+<div class="pair">
+  <div class="ar-block"><span class="tag">جرّب بنفسك</span>
+    <ol>
+      <li>ثقل <span class="ltr">2 N</span> يسحب لوحاً مساحته <span class="ltr">0.5 m²</span>. تحقق بنفسك: <span class="ltr">τ = F/A = 4 Pa</span>، كما في المثال المحلول.</li>
+      <li>راقب خطوط الصبغة الحمراء تحت اللوح: أسفلها ثابت (لا انزلاق) وأعلاها يتحرك مع اللوح. هل يتوقف الميل يوماً؟</li>
+      <li>ضاعف القوة إلى <span class="ltr">4 N</span>: ماذا يحدث لـ <span class="ltr">τ</span> ولسرعة اللوح <span class="ltr">U</span>؟</li>
+      <li>اضغط <b>Swap the film for a gel</b>: الجل مادة صلبة طرية. كم يتحرك اللوح، ولماذا يتوقف؟</li>
+    </ol>
+  </div>
+  <div class="en-block"><span class="tag">Try it</span>
+    <ol>
+      <li>A 2 N weight pulls a 0.5 m² plate. Check it yourself: τ = F/A = 4 Pa, as in the worked example.</li>
+      <li>Watch the red dye lines under the plate: the bottom stays still (no slip), the top moves with the plate. Does the leaning ever stop?</li>
+      <li>Double the force to 4 N: what happens to τ and to the plate speed U?</li>
+      <li>Press <b>Swap the film for a gel</b>: the gel is a soft solid. How far does the plate move, and why does it stop?</li>
+    </ol>
+    <p class="text-sm" style="opacity:.75">The worked example does not name the liquid: glycerol (μ = 1.41 Pa·s at 20 °C) and a 10 mm film are assumed so the motion can be seen. Pulley friction is ignored. The gel's shear modulus G = 1 kPa is assumed.</p>
+  </div>
+</div>
+
+<h2>2. The continuum hypothesis <span class="ar">فرضية الاتصال</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>يتكون المائع من جزيئات بينها فراغات، لكننا نعامله كمادة <b>متصلة</b> بلا فراغات، بحيث يكون لكل نقطة كثافة وسرعة وضغط محددة. تنجح هذه الفرضية عندما تكون أصغر أبعاد المسألة (قطر الأنبوب مثلاً) أكبر بكثير من المسافة بين الجزيئات. وتفشل في الغازات المخلخلة جداً (أعالي الجو أو أجهزة التفريغ) حيث يصبح متوسط المسار الحر للجزيئات قريباً من حجم الجسم.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>A fluid is made of molecules with gaps between them, but we treat it as a <b>continuous</b> substance, so every point has a definite density, velocity and pressure. This works when the smallest size in the problem (a pipe diameter, say) is far larger than the spacing between molecules. It fails in very thin gases (high altitude, vacuum equipment), where the molecules' mean free path approaches the size of the object.</p>
+  </div>
+</div>
+
+<h2>3. Flow rate and mean velocity <span class="ar">معدل الجريان والسرعة المتوسطة</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p><b>معدل الجريان الحجمي</b> <span class="ltr">Q</span> هو الحجم الذي يمر عبر مقطع في وحدة الزمن (<span class="ltr">m³/s</span>). و<b>معدل الجريان الكتلي</b> <span class="ltr">ṁ = ρQ</span> (<span class="ltr">kg/s</span>). السرعة ليست متساوية عبر المقطع (صفر عند الجدار وأكبر في المركز)، لذلك نعرّف <b>السرعة المتوسطة</b> <span class="ltr">u = Q/A</span>.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p><b>Volume flow rate</b> Q is the volume passing a cross-section per unit time (m³/s). <b>Mass flow rate</b> ṁ = ρQ (kg/s). The velocity is not the same across the section (zero at the wall, largest at the centre), so we define the <b>mean velocity</b> u = Q/A.</p>
+  </div>
+</div>
+<div class="eq">Q = A · u &nbsp;&nbsp; ṁ = ρ · Q = ρ · A · u &nbsp;&nbsp; circular pipe: A = π d² / 4<br>
+[Q] = L³ T<sup>−1</sup>, &nbsp; [ṁ] = M T<sup>−1</sup></div>
+
+<div class="calc" data-spec='{"title":"Flow in a round pipe","titleAr":"الجريان في أنبوب دائري","inputs":[{"k":"d","label":"diameter d","unit":"mm","v":50,"min":10,"max":500,"step":1,"d":0},{"k":"u","label":"mean u","unit":"m/s","v":1.5,"min":0.1,"max":5,"step":0.05,"d":2},{"k":"r","label":"density ρ","unit":"kg/m³","v":1000,"min":1,"max":1600,"step":1,"d":0}],"out":[{"label":"area A","unit":"m²","f":"PI*pow(d/1000,2)/4"},{"label":"Q","unit":"L/s","f":"PI*pow(d/1000,2)/4*u*1000","bar":200},{"label":"Q","unit":"m³/h","f":"PI*pow(d/1000,2)/4*u*3600"},{"label":"ṁ","unit":"kg/s","f":"r*PI*pow(d/1000,2)/4*u"}],"note":"Doubling d at the same u gives four times the flow: area grows with d². Try ρ = 1.2 (air) to see how small a gas mass flow is."}'></div>
+
+<h2>4. Vocabulary <span class="ar">المصطلحات</span></h2>
+<div class="scroll"><table><thead><tr><th>English</th><th class="ar">العربية</th><th>Simple meaning</th></tr></thead><tbody>
+  <tr><td>Fluid</td><td class="ar">مائع</td><td>Liquid or gas: deforms continuously under shear.</td></tr>
+  <tr><td>Shear stress τ</td><td class="ar">إجهاد القص</td><td>Tangential force per area, Pa.</td></tr>
+  <tr><td>Velocity gradient du/dy</td><td class="ar">تدرج السرعة</td><td>How fast velocity changes across the flow, s⁻¹.</td></tr>
+  <tr><td>No-slip condition</td><td class="ar">شرط عدم الانزلاق</td><td>Fluid touching a wall moves with the wall.</td></tr>
+  <tr><td>Continuum hypothesis</td><td class="ar">فرضية الاتصال</td><td>Treat the fluid as continuous matter.</td></tr>
+  <tr><td>Volume / mass flow rate</td><td class="ar">معدل الجريان الحجمي / الكتلي</td><td>Q in m³/s; ṁ in kg/s.</td></tr>
+  <tr><td>Mean velocity</td><td class="ar">السرعة المتوسطة</td><td>u = Q/A.</td></tr>
+</tbody></table></div>
+
+<h2>5. Worked example <span class="ar">مثال محلول</span></h2>
+<div class="q problem"><p><b>Problem.</b> Water (ρ = 1000 kg/m³) fills a 200 L tank in 4 min through a 25 mm pipe. Find Q, ṁ and the mean velocity in the pipe. A 0.5 m² plate is dragged over the water film with a force of 2 N: what is the shear stress?</p>
+<p class="ar-block small"><b>المسألة.</b> يمتلئ خزان <span class="ltr">200 L</span> خلال <span class="ltr">4 min</span> عبر أنبوب قطره <span class="ltr">25 mm</span>. احسب <span class="ltr">Q</span> و<span class="ltr">ṁ</span> والسرعة المتوسطة. ثم احسب إجهاد القص على لوح مساحته <span class="ltr">0.5 m²</span> تسحبه قوة <span class="ltr">2 N</span>.</p></div>
+<div class="step"><div class="n">1</div><div class="body"><b>Flow rates in SI.</b>
+<div class="eq">Q = V / t = 0.200 m³ / 240 s = 8.33 × 10<sup>−4</sup> m³/s = 0.833 L/s<br>ṁ = ρQ = 1000 × 8.33 × 10<sup>−4</sup> = 0.833 kg/s</div></div></div>
+<div class="step"><div class="n">2</div><div class="body"><b>Mean velocity.</b>
+<div class="eq">A = π (0.025)² / 4 = 4.909 × 10<sup>−4</sup> m² &nbsp;→ &nbsp;u = Q/A = 8.33 × 10<sup>−4</sup> / 4.909 × 10<sup>−4</sup> = 1.70 m/s</div></div></div>
+<div class="step"><div class="n">3</div><div class="body"><b>Shear stress.</b>
+<div class="eq">τ = F / A = 2 N / 0.5 m² = 4 Pa</div></div></div>
+
+<h2>6. Practice <span class="ar">تمارين</span></h2>
+<div class="q"><span class="lvl">Q1 · easy · سهل</span><p>Why does honey keep flowing off a tilted spoon, while a block of butter stays put? Use the word "shear".</p><p class="ar-block small">لماذا يستمر العسل بالسيلان بينما تبقى الزبدة؟ استعمل كلمة «القص».</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q2 · medium · متوسط</span><p>Oil (ρ = 870 kg/m³) flows at 2.4 kg/s in a 40 mm pipe. Find Q in L/s and the mean velocity.</p><p class="ar-block small">زيت يجري بمعدل <span class="ltr">2.4 kg/s</span> في أنبوب <span class="ltr">40 mm</span>: احسب <span class="ltr">Q</span> والسرعة.</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q3 · harder · أصعب</span><p>A pipe narrows from 100 mm to 50 mm. If water moves at 1 m/s in the wide part, what is the mean speed in the narrow part? (Hint: the same Q passes both.)</p><p class="ar-block small">أنبوب يضيق من <span class="ltr">100 mm</span> إلى <span class="ltr">50 mm</span>. ما السرعة في الجزء الضيق؟</p><textarea></textarea></div>
+
+<h2>7. Understanding check <span class="ar">اختبر فهمك</span></h2>
+<ol><li>Can a fluid at rest have shear stress? <span class="ar-inline">هل يوجد إجهاد قص في مائع ساكن؟</span></li>
+<li>Give one case where the continuum hypothesis fails. <span class="ar-inline">اذكر حالة تفشل فيها فرضية الاتصال.</span></li></ol>

@@ -1,0 +1,14 @@
+# renders, films and scratch output (rebuilt by the scripts)
+sims/*/out/
+figures/*/out/
+figures/*/shots/
+shots/
+teardown-out/*.mp4
+teardown-out/*.wav
+teardown-out/*-sheet-frames/
+teardown-out/*.log
+teardown-out/dist/*-film.html
+*.bak.py
+__pycache__/
+node_modules/
+.claude/

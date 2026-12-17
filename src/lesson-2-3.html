@@ -1,0 +1,116 @@
+<p class="eyebrow">Module 2 · Lesson 3</p>
+<h1>Surface tension, compressibility and vapour pressure</h1>
+<p class="h1-ar">الشد السطحي والانضغاطية وضغط البخار</p>
+<p class="source">Source: Al-Kamil, <em>Fluid Mechanics</em>, 3rd ed., §2.10 Surface Tension (p. 43), §2.11 Compressibility (p. 47), §2.12 Vapour Pressure (p. 49); problem 2.8 (capillary rise), p. 53.</p>
+
+<div class="goals">
+  <div><h3>Learning goals</h3><ul>
+    <li>Explain surface tension and calculate capillary rise and the pressure inside drops and bubbles.</li>
+    <li>Use the bulk modulus to find a volume change.</li>
+    <li>Explain vapour pressure, boiling and cavitation.</li></ul>
+    <div class="ar-block" style="margin-top:10px"><ul><li>شرح الشد السطحي وحساب الارتفاع الشعري والضغط داخل القطرات والفقاعات.</li><li>استعمال معامل المرونة الحجمي.</li><li>شرح ضغط البخار والغليان والتكهف.</li></ul></div></div>
+  <div><h3>Prerequisites</h3><ul><li>Lesson 2.2 (density, specific weight); pressure units.</li></ul><div class="ar-block" style="margin-top:10px"><ul><li>الدرس 2.2 ووحدات الضغط.</li></ul></div></div>
+</div>
+
+<h2>1. Surface tension <span class="ar">الشد السطحي</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>الجزيء داخل السائل تجذبه الجزيئات من كل الجهات بالتساوي، أما الجزيء على السطح فتجذبه الجزيئات إلى الداخل فقط. لذلك يتصرف السطح كغشاء مشدود. <b>الشد السطحي</b> <span class="ltr">σ</span> هو قوة الشد لكل وحدة طول على السطح (<span class="ltr">N/m</span>). للماء عند <span class="ltr">20 °C</span>: <span class="ltr">σ ≈ 0.073 N/m</span>.</p>
+    <p>في أنبوب رفيع يرتفع الماء لأنه «يبلّل» الزجاج (زاوية التماس صغيرة)، بينما ينخفض الزئبق لأن زاوية تماسه أكبر من <span class="ltr">90°</span>.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>A molecule inside a liquid is pulled equally from all sides; a molecule at the surface is pulled only inward. So the surface behaves like a stretched skin. <b>Surface tension</b> σ is the pulling force per unit length along the surface (N/m). Water at 20 °C: σ ≈ 0.073 N/m.</p>
+    <p>In a thin tube water rises because it wets glass (small contact angle); mercury is pushed down because its contact angle is above 90°.</p>
+  </div>
+</div>
+<div class="diagram">
+<svg viewBox="0 0 640 220" role="img" aria-label="Two glass capillary tubes in liquid baths: water rises above the bath level with a concave meniscus; mercury sits below the bath level with a convex meniscus.">
+  <rect x="40" y="140" width="240" height="60" fill="#e0f2fe" stroke="#0369a1"/><rect x="360" y="140" width="240" height="60" fill="#cbd5e1" stroke="#475569"/>
+  <rect x="150" y="30" width="20" height="160" fill="none" stroke="#0f172a" stroke-width="2"/>
+  <path d="M150 62 Q160 74 170 62 L170 140 L150 140Z" fill="#e0f2fe"/><path d="M150 62 Q160 74 170 62" fill="none" stroke="#0369a1" stroke-width="2"/>
+  <rect x="470" y="30" width="20" height="160" fill="none" stroke="#0f172a" stroke-width="2"/>
+  <path d="M470 176 Q480 164 490 176 L490 200 L470 200Z" fill="#cbd5e1"/><path d="M470 176 Q480 164 490 176" fill="none" stroke="#475569" stroke-width="2"/>
+  <g stroke="#b45309" stroke-width="1.5"><line x1="190" y1="66" x2="190" y2="140"/><line x1="185" y1="66" x2="195" y2="66"/><line x1="185" y1="140" x2="195" y2="140"/>
+  <line x1="510" y1="140" x2="510" y2="172"/><line x1="505" y1="140" x2="515" y2="140"/><line x1="505" y1="172" x2="515" y2="172"/></g>
+  <text x="200" y="106" class="m">h (rise)</text><text x="520" y="160" class="m">h (fall)</text>
+  <text x="60" y="24">Water in glass: θ ≈ 0°</text><text x="380" y="24">Mercury in glass: θ ≈ 140°</text>
+  <text x="60" y="216" class="ar">الماء يرتفع</text><text x="380" y="216" class="ar">الزئبق ينخفض</text>
+</svg>
+<p class="cap">Capillary rise and fall. The surface pulls around the tube's rim with force σ·πd·cosθ, which holds up a column of weight ρg·h·πd²/4.<span class="ar">قوة الشد حول محيط الأنبوب تحمل وزن عمود السائل.</span></p>
+</div>
+<div class="eq">Capillary: σ π d cosθ = ρ g h π d²/4 &nbsp;→ &nbsp; h = 4 σ cosθ / (ρ g d)<br>
+Pressure inside a drop: ΔP = 2σ/r &nbsp;&nbsp; soap bubble (two surfaces): ΔP = 4σ/r</div>
+
+<div class="calc" data-spec='{"title":"Capillary rise in a glass tube","titleAr":"الارتفاع الشعري في أنبوب زجاجي","inputs":[{"k":"d","label":"tube d","unit":"mm","v":1,"min":0.1,"max":10,"step":0.05,"d":2},{"k":"s","label":"σ","unit":"N/m","v":0.073,"min":0.02,"max":0.5,"step":0.001,"d":3},{"k":"th","label":"contact θ","unit":"°","v":0,"min":0,"max":180,"step":1,"d":0},{"k":"r","label":"density ρ","unit":"kg/m³","v":1000,"min":600,"max":13600,"step":10,"d":0}],"out":[{"label":"h","unit":"mm","f":"4*s*cos(th*PI/180)/(r*9.81*d/1000)*1000"},{"label":"meniscus","unit":"","f":"th<90?\"rises (concave)\":th>90?\"falls (convex)\":\"flat\""}],"note":"Mercury: σ = 0.48 N/m, θ ≈ 140°, ρ = 13 600 kg/m³. Thin tubes in manometers (Module 3) must be wide enough that this error stays small."}'></div>
+
+<!--MACHINE:capillary-->
+<div class="pair">
+  <div class="ar-block"><span class="tag">جرّب بنفسك</span>
+    <ol>
+      <li>عند <span class="ltr">d = 0.5 mm</span> يرتفع الماء <span class="ltr">59.5 mm</span>، كما في المثال المحلول (أ). اقرأها على المسطرة.</li>
+      <li>قارن الأنابيب الثلاثة: <span class="ltr">0.5</span> و<span class="ltr">2</span> و<span class="ltr">4 mm</span>. هل يتبع الارتفاع <span class="ltr">h ∝ 1/d</span>؟</li>
+      <li>لماذا ينخفض الزئبق بدل أن يرتفع؟ انظر إلى إشارة <span class="ltr">cos 140°</span>.</li>
+      <li>اضغط <b>Add detergent to the water</b>: كم يصبح الارتفاع؟</li>
+    </ol>
+  </div>
+  <div class="en-block"><span class="tag">Try it</span>
+    <ol>
+      <li>At d = 0.5 mm water rises 59.5 mm, as in worked example (a). Read it off the scale.</li>
+      <li>Compare the three tubes, 0.5, 2 and 4 mm. Does the height follow h ∝ 1/d?</li>
+      <li>Why does mercury go down instead of up? Look at the sign of cos 140°.</li>
+      <li>Press <b>Add detergent to the water</b>: what is the rise now?</li>
+    </ol>
+    <p class="text-sm" style="opacity:.75">Water: σ = 0.073 N/m, θ = 0° (as in the lesson). Mercury: σ = 0.48 N/m, θ = 140°, ρ = 13,600 kg/m³ (standard textbook values). Soapy water σ = 0.030 N/m is assumed. The mercury is drawn see-through so its column shows; meniscus shape is ignored.</p>
+  </div>
+</div>
+
+<h2>2. Compressibility <span class="ar">الانضغاطية</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p><b>الانضغاطية</b> هي تغير حجم المائع عند تغير الضغط. نقيسها بـ<b>معامل المرونة الحجمي</b> <span class="ltr">K</span>: كلما كبر <span class="ltr">K</span> كان المائع أصعب انضغاطاً. للماء <span class="ltr">K ≈ 2.2 GPa</span>، لذلك نعامل السوائل عادة كموائع غير قابلة للانضغاط. أما الغازات فانضغاطها كبير: في العملية الأيزوثيرمية <span class="ltr">K = P</span>.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p><b>Compressibility</b> is the change in a fluid's volume when its pressure changes. It is measured by the <b>bulk modulus</b> K: the larger K, the harder the fluid is to compress. For water K ≈ 2.2 GPa, so liquids are usually treated as incompressible. Gases compress easily: for an isothermal process K = P.</p>
+  </div>
+</div>
+<div class="eq">K = − dP / (dV/V) = dP / (dρ/ρ) &nbsp;&nbsp; → &nbsp; ΔV/V ≈ − ΔP / K &nbsp;&nbsp; compressibility β = 1/K</div>
+<div class="calc" data-spec='{"title":"Squeezing a liquid","titleAr":"ضغط سائل","inputs":[{"k":"dP","label":"ΔP","unit":"MPa","v":10,"min":0.1,"max":100,"step":0.1,"d":1},{"k":"K","label":"bulk modulus K","unit":"GPa","v":2.2,"min":0.5,"max":30,"step":0.1,"d":1},{"k":"V","label":"volume V","unit":"L","v":1000,"min":1,"max":10000,"step":1,"d":0}],"out":[{"label":"ΔV/V","unit":"%","f":"-dP/(K*1000)*100","d":3},{"label":"ΔV","unit":"L","f":"-dP/(K*1000)*V"},{"label":"new ρ (from 1000)","unit":"kg/m³","f":"1000/(1-dP/(K*1000))","d":1}],"note":"Water at 10 MPa (about 1000 m deep in the sea) shrinks by under half a percent."}'></div>
+
+<h2>3. Vapour pressure <span class="ar">ضغط البخار</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>جزيئات السائل على السطح تهرب باستمرار إلى البخار. في وعاء مغلق يصل البخار إلى توازن، وضغطه عندئذ هو <b>ضغط البخار</b> <span class="ltr">P<sub>v</sub></span>، ويزداد بشدة مع الحرارة. يغلي السائل عندما ينخفض ضغطه إلى <span class="ltr">P<sub>v</sub></span>. وإذا هبط الضغط في سائل جارٍ (عند مدخل مضخة مثلاً) دون <span class="ltr">P<sub>v</sub></span> تتكون فقاعات بخار ثم تنهار بعنف: هذا هو <b>التكهف</b> الذي يتلف المضخات (الفصل الثامن).</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>Molecules keep escaping from a liquid surface into vapour. In a closed vessel the vapour reaches equilibrium; its pressure is then the <b>vapour pressure</b> P<sub>v</sub>, which rises steeply with temperature. A liquid boils when its pressure drops to P<sub>v</sub>. If the pressure in a moving liquid (at a pump inlet, say) falls below P<sub>v</sub>, vapour bubbles form and then collapse violently: this is <b>cavitation</b>, which damages pumps (Module 8).</p>
+  </div>
+</div>
+<div class="calc" data-spec='{"title":"Water vapour pressure (Antoine equation)","titleAr":"ضغط بخار الماء","inputs":[{"k":"T","label":"temperature","unit":"°C","v":20,"min":1,"max":100,"step":1,"d":0}],"out":[{"label":"P_v","unit":"kPa","f":"pow(10,8.07131-1730.63/(233.426+T))*0.133322","bar":101.3},{"label":"boils at sea level?","unit":"","f":"pow(10,8.07131-1730.63/(233.426+T))*0.133322>=101.3?\"yes\":\"no\""}],"note":"Antoine constants for water, 1–100 °C. At 20 °C P_v ≈ 2.3 kPa; at 100 °C it reaches 101.3 kPa, so water boils at 1 atm."}'></div>
+
+<h2>4. Vocabulary <span class="ar">المصطلحات</span></h2>
+<div class="scroll"><table><thead><tr><th>English</th><th class="ar">العربية</th><th>Simple meaning</th></tr></thead><tbody>
+  <tr><td>Surface tension σ</td><td class="ar">الشد السطحي</td><td>Pulling force per length on a liquid surface, N/m.</td></tr>
+  <tr><td>Capillarity</td><td class="ar">الخاصية الشعرية</td><td>Rise or fall of liquid in a thin tube.</td></tr>
+  <tr><td>Contact angle θ</td><td class="ar">زاوية التماس</td><td>Angle between the liquid surface and the wall.</td></tr>
+  <tr><td>Meniscus</td><td class="ar">الهلال (سطح السائل المنحني)</td><td>The curved liquid surface in a tube.</td></tr>
+  <tr><td>Bulk modulus K</td><td class="ar">معامل المرونة الحجمي</td><td>Pressure change per relative volume change.</td></tr>
+  <tr><td>Vapour pressure P<sub>v</sub></td><td class="ar">ضغط البخار</td><td>Pressure of vapour in equilibrium with its liquid.</td></tr>
+  <tr><td>Cavitation</td><td class="ar">التكهف</td><td>Vapour bubbles forming and collapsing in a liquid.</td></tr>
+</tbody></table></div>
+
+<h2>5. Worked example <span class="ar">مثال محلول</span></h2>
+<div class="q problem"><p><b>Problem.</b> (a) How high does water (σ = 0.073 N/m, θ = 0) rise in a 0.5 mm glass tube? (b) What is the excess pressure inside a 2 mm diameter water droplet? (c) 2 m³ of water is pressurised from 0.1 to 7 MPa (K = 2.2 GPa): what is the volume change?</p>
+<p class="ar-block small"><b>المسألة.</b> (أ) ارتفاع الماء في أنبوب <span class="ltr">0.5 mm</span>. (ب) الضغط داخل قطرة قطرها <span class="ltr">2 mm</span>. (ج) تغير حجم <span class="ltr">2 m³</span> من الماء.</p></div>
+<div class="step"><div class="n">1</div><div class="body"><b>(a)</b><div class="eq">h = 4σcosθ/(ρgd) = 4 × 0.073 × 1 / (1000 × 9.81 × 0.0005) = 0.0595 m = 59.5 mm</div></div></div>
+<div class="step"><div class="n">2</div><div class="body"><b>(b)</b><div class="eq">r = 1 mm → ΔP = 2σ/r = 2 × 0.073 / 0.001 = 146 Pa</div></div></div>
+<div class="step"><div class="n">3</div><div class="body"><b>(c)</b><div class="eq">ΔV = −V ΔP / K = −2 × 6.9 × 10⁶ / 2.2 × 10⁹ = −6.27 × 10<sup>−3</sup> m³ = −6.3 L</div></div></div>
+
+<h2>6. Practice <span class="ar">تمارين</span></h2>
+<div class="q"><span class="lvl">Q1 · easy · سهل</span><p>Find the depression of mercury (σ = 0.48 N/m, θ = 140°, SG = 13.6) in a 2 mm tube.</p><p class="ar-block small">احسب انخفاض الزئبق في أنبوب قطره <span class="ltr">2 mm</span>.</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q2 · medium · متوسط</span><p>A soap bubble of 40 mm diameter has σ = 0.025 N/m. Find the pressure inside relative to outside.</p><p class="ar-block small">فقاعة صابون قطرها <span class="ltr">40 mm</span>: احسب فرق الضغط.</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q3 · harder · أصعب</span><p>(Book problem 2.8) Derive h = 4σcosθ/(ρgd) from a force balance on the liquid column. Then explain why pumps lifting hot water are more likely to cavitate.</p><p class="ar-block small">(مسألة 2.8) اشتق علاقة الارتفاع الشعري، ثم فسّر لماذا تتعرض مضخات الماء الساخن للتكهف أكثر.</p><textarea></textarea></div>
+
+<h2>7. Module 2 review <span class="ar">مراجعة الفصل الثاني</span></h2>
+<ol><li>Rank by bulk modulus: air at 1 atm, water, steel. <span class="ar-inline">رتّب حسب معامل المرونة الحجمي.</span></li>
+<li>Does water boil at 80 °C on a mountain where P = 47 kPa? Use the calculator. <span class="ar-inline">هل يغلي الماء عند 80 °C على جبل ضغطه 47 kPa؟</span></li>
+<li>Take the Module 2 quiz in the Quiz tab. <span class="ar-inline">قم باختبار الفصل الثاني.</span></li></ol>

@@ -1,0 +1,92 @@
+<p class="eyebrow">Module 10 · Lesson 3</p>
+<h1>Fluidization</h1>
+<p class="h1-ar">التميّع</p>
+<p class="source">Source: Al-Kamil, <em>Fluid Mechanics</em>, 3rd ed., §10.9 Fluidisation: mechanism (p. 516), fluidised bed height and pressure drop (p. 520), minimum fluidising velocity (p. 521), bed expansion and applications.</p>
+
+<div class="goals">
+  <div><h3>Learning goals</h3><ul>
+    <li>Describe what happens to a packed bed as the upward flow increases.</li>
+    <li>Calculate the bed pressure drop and the minimum fluidizing velocity u<sub>mf</sub>.</li>
+    <li>Estimate bed expansion and name industrial uses.</li></ul>
+    <div class="ar-block" style="margin-top:10px"><ul><li>وصف ما يحدث لطبقة محشوة مع زيادة الجريان الصاعد.</li><li>حساب هبوط الضغط وسرعة التميع الدنيا.</li><li>تقدير تمدد الطبقة وذكر التطبيقات الصناعية.</li></ul></div></div>
+  <div><h3>Prerequisites</h3><ul><li>Kozeny/Ergun (9.2); terminal velocity (10.2).</li></ul><div class="ar-block" style="margin-top:10px"><ul><li>الدرسان 9.2 و10.2.</li></ul></div></div>
+</div>
+
+<h2>1. The mechanism <span class="ar">آلية التميع</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>نضخ مائعاً إلى الأعلى عبر طبقة من الحبيبات. عند السرعات الصغيرة تبقى الطبقة <b>ثابتة</b> ويزداد هبوط الضغط مع السرعة (كوزني). عندما يصبح هبوط الضغط مساوياً لوزن الحبيبات الظاهري لكل وحدة مساحة، تُحمل الحبيبات وتتباعد وتتحرك بحرية: هذه بداية <b>التميع</b>، والسرعة عندها <b>سرعة التميع الدنيا</b> <span class="ltr">u<sub>mf</sub></span>. بعدها يبقى هبوط الضغط ثابتاً تقريباً، وتتمدد الطبقة فتزداد مساميتها. تتصرف الطبقة المتميعة كسائل يغلي: تخلط جيداً وتنقل الحرارة بكفاءة عالية. وعند سرعة السقوط النهائية تُحمل الحبيبات خارج العمود.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>Pump a fluid upward through a bed of grains. At low speed the bed stays <b>fixed</b> and the pressure drop rises with speed (Kozeny). When the pressure drop equals the buoyant weight of the grains per unit area, they are lifted, move apart and move freely: <b>fluidization</b> begins, at the <b>minimum fluidizing velocity</b> u<sub>mf</sub>. Beyond it the pressure drop stays almost constant while the bed expands and its porosity rises. A fluidized bed behaves like a boiling liquid: it mixes well and transfers heat very efficiently. At the terminal velocity the grains are carried out of the column.</p>
+  </div>
+</div>
+
+<div class="diagram">
+<svg viewBox="0 0 640 220" role="img" aria-label="Pressure drop against superficial velocity on log axes: in the fixed bed it rises along a straight line; at the minimum fluidizing velocity it levels off at the bed weight per area and stays flat until particles are carried away.">
+  <line x1="70" y1="190" x2="610" y2="190" stroke="#0f172a"/><line x1="70" y1="20" x2="70" y2="190" stroke="#0f172a"/>
+  <path d="M90 175 L300 70" stroke="#0369a1" stroke-width="3"/><path d="M300 70 L540 70" stroke="#b45309" stroke-width="3"/>
+  <line x1="300" y1="70" x2="300" y2="190" stroke="#64748b" stroke-dasharray="4 4"/><line x1="540" y1="70" x2="540" y2="190" stroke="#64748b" stroke-dasharray="4 4"/>
+  <text x="120" y="130" fill="#0369a1">fixed bed (Kozeny)</text><text x="330" y="60" fill="#b45309">fluidized: ΔP = weight / area</text>
+  <text x="285" y="206" class="m">u_mf</text><text x="530" y="206" class="m">u_t</text><text x="18" y="110" class="m">ΔP</text>
+  <text x="330" y="100" class="ar">طبقة متميعة</text><text x="120" y="150" class="ar">طبقة ثابتة</text>
+</svg>
+<p class="cap">Pressure drop against superficial velocity (log axes, schematic).<span class="ar">هبوط الضغط مقابل السرعة السطحية.</span></p>
+</div>
+<div class="eq">fluidized bed: −ΔP = (1 − e)(ρ<sub>s</sub> − ρ) g l &nbsp;&nbsp; (constant: l grows as e grows)<br>
+u<sub>mf</sub> from Kozeny (K″ = 5, S = 6/d) at e = e<sub>mf</sub>: &nbsp; u<sub>mf</sub> = 0.0055 · e<sub>mf</sub>³/(1 − e<sub>mf</sub>) · d² (ρ<sub>s</sub> − ρ) g / μ<br>
+bed expansion (Richardson–Zaki): u<sub>c</sub> = u<sub>t</sub> eⁿ, n ≈ 4.8 at low Re &nbsp;&nbsp; l (1 − e) = l<sub>mf</sub> (1 − e<sub>mf</sub>)</div>
+
+<div class="calc" data-spec='{"title":"Fluidized bed","titleAr":"الطبقة المتميعة","inputs":[{"k":"d","label":"particle d","unit":"μm","v":200,"min":20,"max":2000,"step":5,"d":0},{"k":"rs","label":"particle ρ_s","unit":"kg/m³","v":2500,"min":800,"max":6000,"step":10,"d":0},{"k":"em","label":"e_mf","unit":"","v":0.45,"min":0.35,"max":0.6,"step":0.01,"d":2},{"k":"lm","label":"bed height at u_mf","unit":"m","v":1,"min":0.1,"max":5,"step":0.1,"d":1},{"k":"u","label":"operating u_c","unit":"mm/s","v":2,"min":0.1,"max":50,"step":0.1,"d":1}],"out":[{"label":"u_mf (water)","unit":"mm/s","f":"0.0055*pow(em,3)/(1-em)*pow(d*1e-6,2)*(rs-1000)*9.81/0.001*1000"},{"label":"ΔP of bed","unit":"kPa","f":"(1-em)*(rs-1000)*9.81*lm/1000"},{"label":"u_t (Stokes)","unit":"mm/s","f":"pow(d*1e-6,2)*(rs-1000)*9.81/(18*0.001)*1000"},{"label":"bed porosity e","unit":"","f":"(function(){const umf=0.0055*pow(em,3)/(1-em)*pow(d*1e-6,2)*(rs-1000)*9.81/0.001*1000,ut=pow(d*1e-6,2)*(rs-1000)*9.81/(18*0.001)*1000;return u<=umf?em:min(0.99,pow(u/ut,1/4.8))})()","d":3},{"label":"bed height","unit":"m","f":"(function(){const umf=0.0055*pow(em,3)/(1-em)*pow(d*1e-6,2)*(rs-1000)*9.81/0.001*1000,ut=pow(d*1e-6,2)*(rs-1000)*9.81/(18*0.001)*1000;const e=u<=umf?em:min(0.99,pow(u/ut,1/4.8));return lm*(1-em)/(1-e)})()","bar":5},{"label":"state","unit":"","f":"(function(){const umf=0.0055*pow(em,3)/(1-em)*pow(d*1e-6,2)*(rs-1000)*9.81/0.001*1000,ut=pow(d*1e-6,2)*(rs-1000)*9.81/(18*0.001)*1000;return u<umf?\"fixed bed\":u<ut?\"fluidized\":\"particles carried out\"})()"}],"note":"Water at 20 °C as the fluid; Stokes u_t is fine for these small particles. Richardson–Zaki is a simple expansion law and can be rough near u_mf."}'></div>
+
+<!--MACHINE:fluidbed-->
+<div class="pair">
+  <div class="ar-block"><span class="tag">جرّب بنفسك</span>
+    <ol>
+      <li><span class="ltr">u_mf = 0.54 mm/s</span> و<span class="ltr">ΔP ≈ 8.1 kPa</span> و<span class="ltr">u_t = 32.7 mm/s</span>، كما في المثال المحلول.</li>
+      <li>حرّك السرعة: لماذا يبقى <span class="ltr">ΔP</span> ثابتاً بعد التميع بينما يرتفع سطح الطبقة؟</li>
+      <li>اجعل السرعة قريبة من الصفر: كيف يتغير <span class="ltr">ΔP</span> قبل التميع؟</li>
+      <li>اضغط <b>Open the valve to 40 mm/s</b>: ماذا يحدث للخرز؟</li>
+    </ol>
+  </div>
+  <div class="en-block"><span class="tag">Try it</span>
+    <ol>
+      <li>u_mf = 0.54 mm/s, ΔP ≈ 8.1 kPa and u_t = 32.7 mm/s, as in the worked example.</li>
+      <li>Move the velocity: why does ΔP stay constant after fluidization while the bed surface rises?</li>
+      <li>Take the velocity close to zero: how does ΔP behave before fluidization?</li>
+      <li>Press <b>Open the valve to 40 mm/s</b>: what happens to the beads?</li>
+    </ol>
+    <p class="text-sm" style="opacity:.75">Assumed: column, overflow and gauge, drawn 1:2. Bed expansion uses Richardson–Zaki with n = 3.65; the model computes 8,093 Pa where the book rounds to 8,094 Pa.</p>
+  </div>
+</div>
+
+<h2>2. Vocabulary <span class="ar">المصطلحات</span></h2>
+<div class="scroll"><table><thead><tr><th>English</th><th class="ar">العربية</th><th>Simple meaning</th></tr></thead><tbody>
+  <tr><td>Fluidization</td><td class="ar">التميّع</td><td>Grains suspended by an upward flow.</td></tr>
+  <tr><td>Minimum fluidizing velocity</td><td class="ar">سرعة التميع الدنيا</td><td>Where the bed starts to lift.</td></tr>
+  <tr><td>Bed expansion</td><td class="ar">تمدد الطبقة</td><td>Bed grows taller as u rises.</td></tr>
+  <tr><td>Particulate / bubbling fluidization</td><td class="ar">تميع جزيئي / فقاعي</td><td>Smooth (liquids) / with gas bubbles.</td></tr>
+  <tr><td>Elutriation (carry-over)</td><td class="ar">الحمل خارج العمود</td><td>Grains blown out above u<sub>t</sub>.</td></tr>
+</tbody></table></div>
+
+<h2>3. Applications <span class="ar">التطبيقات</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span><p>التكسير الحفزي للنفط (FCC)، تجفيف الحبيبات والأغذية، حرق الفحم في أفران الطبقة المتميعة، طلاء الأقراص الدوائية، المفاعلات الحيوية، وغسل المرشحات الرملية بعكس التيار.</p></div>
+  <div class="en-block"><span class="tag">In English</span><p>Fluid catalytic cracking (FCC) of oil, drying granules and foods, burning coal in fluidized-bed boilers, coating tablets, bioreactors, and back-washing sand filters.</p></div>
+</div>
+
+<h2>4. Worked example <span class="ar">مثال محلول</span></h2>
+<div class="q problem"><p><b>Problem.</b> Glass beads, d = 200 μm, ρ<sub>s</sub> = 2500 kg/m³, e<sub>mf</sub> = 0.45, form a 1 m bed fluidized by water (μ = 1 mPa·s). Find u<sub>mf</sub>, the bed pressure drop and u<sub>t</sub>.</p>
+<p class="ar-block small"><b>المسألة.</b> خرز زجاجي يتميع بالماء: احسب سرعة التميع الدنيا وهبوط الضغط وسرعة السقوط النهائية.</p></div>
+<div class="step"><div class="n">1</div><div class="body"><b>u<sub>mf</sub>.</b><div class="eq">u<sub>mf</sub> = 0.0055 × 0.0911/0.55 × (2×10<sup>−4</sup>)² × 1500 × 9.81 / 0.001 = 0.0055 × 0.1657 × 4×10<sup>−8</sup> × 1.472×10⁷ = 5.36 × 10<sup>−4</sup> m/s = 0.54 mm/s</div></div></div>
+<div class="step"><div class="n">2</div><div class="body"><b>Pressure drop.</b><div class="eq">−ΔP = 0.55 × 1500 × 9.81 × 1 = 8094 Pa ≈ 8.1 kPa</div></div></div>
+<div class="step"><div class="n">3</div><div class="body"><b>u<sub>t</sub> (Stokes).</b><div class="eq">u<sub>t</sub> = (2×10<sup>−4</sup>)² × 1500 × 9.81/(18 × 0.001) = 0.0327 m/s = 32.7 mm/s; Re = 6.5, slightly above Stokes, so u<sub>t</sub> is a little lower in reality.<br>Operating window: 0.54 &lt; u &lt; about 25–30 mm/s.</div></div></div>
+
+<h2>5. Practice <span class="ar">تمارين</span></h2>
+<div class="q"><span class="lvl">Q1 · easy · سهل</span><p>Why does the pressure drop stop rising once the bed is fluidized?</p><p class="ar-block small">لماذا يتوقف هبوط الضغط عن الارتفاع بعد التميع؟</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q2 · medium · متوسط</span><p>Derive u<sub>mf</sub> = 0.0055 e³/(1−e) d²(ρ<sub>s</sub> − ρ)g/μ by setting the Kozeny pressure drop equal to the bed weight per area.</p><p class="ar-block small">اشتق علاقة سرعة التميع الدنيا.</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q3 · harder · أصعب</span><p>For the worked example, at u = 5 mm/s find the bed porosity and height with Richardson–Zaki (n = 4.8). Check with the calculator.</p><p class="ar-block small">احسب المسامية وارتفاع الطبقة عند <span class="ltr">5 mm/s</span>.</p><textarea></textarea></div>
+
+<h2>6. Module 10 review <span class="ar">مراجعة الفصل العاشر</span></h2>
+<ol><li>Order u<sub>mf</sub>, u<sub>t</sub> and a typical operating velocity. <span class="ar-inline">رتّب السرعات الثلاث.</span></li>
+<li>Take the Module 10 quiz in the Quiz tab. <span class="ar-inline">قم باختبار الفصل العاشر.</span></li></ol>

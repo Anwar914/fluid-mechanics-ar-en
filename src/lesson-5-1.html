@@ -1,0 +1,110 @@
+<p class="eyebrow">Module 5 · Lesson 1</p>
+<h1>Laminar and turbulent flow, and the Reynolds number</h1>
+<p class="h1-ar">الجريان الطباقي والاضطرابي ورقم رينولدز</p>
+<p class="source">Source: Al-Kamil, <em>Fluid Mechanics</em>, 3rd ed., §5.2 Laminar and Turbulent Flow (p. 225), Physical Significance of Reynolds Number (p. 228), Formation of the Boundary Layer (p. 229), Boundary Layer and Flow in Pipes (p. 230), §5.3 Newtonian and Non-Newtonian Fluids (p. 232).</p>
+
+<div class="goals">
+  <div><h3>Learning goals</h3><ul>
+    <li>Describe Reynolds' dye experiment and the three flow regimes.</li>
+    <li>Calculate Re and explain it as inertia ÷ viscous forces.</li>
+    <li>Explain the entrance length and the boundary layer in a pipe; tell Newtonian from non-Newtonian fluids.</li></ul>
+    <div class="ar-block" style="margin-top:10px"><ul><li>وصف تجربة رينولدز وأنظمة الجريان الثلاثة.</li><li>حساب رقم رينولدز وتفسيره.</li><li>شرح طول المدخل والطبقة المتاخمة؛ التمييز بين الموائع النيوتونية وغير النيوتونية.</li></ul></div></div>
+  <div><h3>Prerequisites</h3><ul><li>Viscosity (2.2); Re as a dimensionless group (1.2).</li></ul><div class="ar-block" style="margin-top:10px"><ul><li>الدرسان 2.2 و1.2.</li></ul></div></div>
+</div>
+
+<h2>1. Reynolds' experiment <span class="ar">تجربة رينولدز</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>حقن أوزبورن رينولدز خيطاً رفيعاً من الصبغة في ماء يجري في أنبوب زجاجي. عند السرعات المنخفضة بقي الخيط مستقيماً: الطبقات تنزلق فوق بعضها دون اختلاط، وهذا <b>الجريان الطباقي</b> (الانسيابي). وعند السرعات العالية تكسّر الخيط وانتشر في كل الأنبوب بسبب الدوامات: <b>الجريان الاضطرابي</b>. وبينهما منطقة <b>انتقالية</b>.</p>
+    <p>وجد أن ما يحدد النظام ليس السرعة وحدها بل المجموعة <span class="ltr">Re = ρud/μ</span>. حسب الكتاب: طباقي إذا <span class="ltr">Re &lt; 2100</span>، واضطرابي إذا <span class="ltr">Re &gt; 4000</span>، وانتقالي بينهما.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>Osborne Reynolds injected a thin thread of dye into water flowing in a glass tube. At low speed the thread stayed straight: layers slide over each other without mixing, which is <b>laminar</b> flow. At high speed the thread broke up and spread across the pipe in eddies: <b>turbulent</b> flow. In between is a <b>transition</b> region.</p>
+    <p>He found that the regime depends not on speed alone but on the group Re = ρud/μ. In the book: laminar if Re &lt; 2100, turbulent if Re &gt; 4000, transitional in between.</p>
+  </div>
+</div>
+<div class="eq">Re = ρ u d / μ = u d / ν = inertia forces / viscous forces &nbsp;&nbsp; (ρu² per unit area ÷ μu/d)</div>
+
+<div class="calc" data-spec='{"title":"Which regime is my pipe flow?","titleAr":"ما نظام الجريان في أنبوبي؟","inputs":[{"k":"u","label":"mean u","unit":"m/s","v":0.5,"min":0.01,"max":5,"step":0.01,"d":2},{"k":"d","label":"diameter d","unit":"mm","v":25,"min":2,"max":500,"step":1,"d":0},{"k":"nu","label":"ν","unit":"mm²/s","v":1.0,"min":0.1,"max":1000,"step":0.1,"d":1}],"out":[{"label":"Re","unit":"","f":"u*d/1000/(nu*1e-6)","bar":10000},{"label":"regime","unit":"","f":"u*d/1000/(nu*1e-6)<2100?\"laminar\":u*d/1000/(nu*1e-6)<=4000?\"transition\":\"turbulent\""},{"label":"entrance length (laminar ≈ 0.058·Re·d)","unit":"m","f":"u*d/1000/(nu*1e-6)<2100?0.058*u*d/1000/(nu*1e-6)*d/1000:\"(turbulent: about 50 d)\""}],"note":"ν: water 1.0, light oil 10–100, glycerin about 1180 mm²/s. Water in household pipes is almost always turbulent; thick oils are often laminar."}'></div>
+
+<h2>2. Boundary layer in a pipe <span class="ar">الطبقة المتاخمة في الأنبوب</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>عند مدخل الأنبوب تكون السرعة منتظمة تقريباً. لكن المائع الملامس للجدار يتوقف (شرط عدم الانزلاق)، فتنمو طبقة رقيقة بطيئة تسمى <b>الطبقة المتاخمة</b> من الجدار نحو المركز. بعد مسافة تسمى <b>طول المدخل</b> تلتقي الطبقة في المركز، ويصبح الجريان <b>مكتمل التطور</b>: شكل توزيع السرعة لا يتغير بعد ذلك على طول الأنبوب.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>At a pipe entrance the velocity is nearly uniform. But fluid touching the wall stops (no slip), so a thin slow layer, the <b>boundary layer</b>, grows from the wall toward the centre. After a distance called the <b>entrance length</b> it meets at the centre and the flow is <b>fully developed</b>: the velocity profile no longer changes along the pipe.</p>
+  </div>
+</div>
+<div class="diagram">
+<svg viewBox="0 0 640 170" role="img" aria-label="Pipe entrance: a uniform velocity profile enters; boundary layers grow from both walls and meet at the centre after the entrance length; downstream the profile is fully developed and parabolic.">
+  <line x1="40" y1="30" x2="610" y2="30" stroke="#0f172a" stroke-width="3"/><line x1="40" y1="140" x2="610" y2="140" stroke="#0f172a" stroke-width="3"/>
+  <path d="M40 30 Q250 40 380 85 Q250 130 40 140" fill="#fef3c7" stroke="#b45309" stroke-dasharray="5 4"/>
+  <g stroke="#0369a1" stroke-width="2"><line x1="60" y1="45" x2="100" y2="45"/><line x1="60" y1="70" x2="100" y2="70"/><line x1="60" y1="100" x2="100" y2="100"/><line x1="60" y1="125" x2="100" y2="125"/></g>
+  <line x1="60" y1="30" x2="60" y2="140" stroke="#0369a1"/>
+  <line x1="480" y1="30" x2="480" y2="140" stroke="#0369a1"/><path d="M480 30 Q600 85 480 140" fill="none" stroke="#0369a1" stroke-width="2"/>
+  <line x1="380" y1="150" x2="380" y2="160" stroke="#0f172a"/><line x1="40" y1="155" x2="380" y2="155" stroke="#0f172a"/>
+  <text x="160" y="168">entrance length · طول المدخل</text><text x="490" y="22">fully developed · مكتمل التطور</text>
+  <text x="150" y="92" fill="#b45309">boundary layer · الطبقة المتاخمة</text>
+</svg>
+<p class="cap">Boundary layers grow from the walls and merge at the end of the entrance length.<span class="ar">تنمو الطبقات المتاخمة من الجدران وتلتقي في نهاية طول المدخل.</span></p>
+</div>
+
+<h2>3. Newtonian and non-Newtonian fluids <span class="ar">الموائع النيوتونية وغير النيوتونية</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>في <b>المائع النيوتوني</b> (الماء، الهواء، الزيوت الخفيفة) إجهاد القص يتناسب طردياً مع معدل القص. أما <b>غير النيوتونية</b> فلا: <b>المخففة بالقص</b> (البلاستيكية الكاذبة) مثل الدهانات والدم تقل لزوجتها الظاهرية مع زيادة القص، و<b>المكثفة بالقص</b> مثل معلق النشا تزداد، و<b>بلاستيك بنغهام</b> مثل معجون الأسنان لا يجري حتى يتجاوز الإجهاد قيمة حدية. نموذج «قانون القدرة» شائع: <span class="ltr">τ = k (du/dy)ⁿ</span>.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>In a <b>Newtonian</b> fluid (water, air, light oils) shear stress is proportional to shear rate. <b>Non-Newtonian</b> fluids are not: <b>shear-thinning</b> (pseudoplastic) fluids like paints and blood get thinner as shear increases, <b>shear-thickening</b> ones like starch suspensions get thicker, and a <b>Bingham plastic</b> like toothpaste will not flow until the stress passes a yield value. A common model is the power law τ = k(du/dy)ⁿ.</p>
+  </div>
+</div>
+<div class="eq">Newtonian: τ = μ (du/dy) &nbsp;&nbsp; power law: τ = k (du/dy)ⁿ (n &lt; 1 shear-thinning, n &gt; 1 shear-thickening) &nbsp;&nbsp; Bingham: τ = τ<sub>y</sub> + μ<sub>p</sub> (du/dy)</div>
+
+<!--MACHINE:reynolds-->
+<div class="pair">
+  <div class="ar-block"><span class="tag">جرّب بنفسك</span>
+    <ol>
+      <li>عند <span class="ltr">2 L/s</span>: <span class="ltr">Re = 1146</span>، وخيط الصبغة مستقيم، كما في المثال المحلول.</li>
+      <li>زد التدفق ببطء. عند أي قيمة يبدأ الخيط بالتموج؟ وعند أي قيمة يختلط تماماً؟ قارن بـ <span class="ltr">6.98 L/s</span>.</li>
+      <li>إذا ضاعفت التدفق، ماذا يحدث لـ <span class="ltr">Re</span>؟</li>
+      <li>اضغط <b>Heat the oil to 80 °C</b>: لماذا يصبح الجريان اضطرابياً بالتدفق نفسه؟</li>
+    </ol>
+  </div>
+  <div class="en-block"><span class="tag">Try it</span>
+    <ol>
+      <li>At 2 L/s: Re = 1,146 and the dye thread is straight, as in the worked example.</li>
+      <li>Raise the flow slowly. When does the thread start to wave, and when does it mix completely? Compare with 6.98 L/s.</li>
+      <li>If you double the flow, what happens to Re?</li>
+      <li>Press <b>Heat the oil to 80 °C</b>: why does the same flow become turbulent?</li>
+    </ol>
+    <p class="text-sm" style="opacity:.75">Assumed: rig size and the hot-oil viscosity (0.008 Pa·s). The dye pattern is drawn from Re, not simulated; dye speed is slowed 1:4.</p>
+  </div>
+</div>
+
+<h2>4. Vocabulary <span class="ar">المصطلحات</span></h2>
+<div class="scroll"><table><thead><tr><th>English</th><th class="ar">العربية</th><th>Simple meaning</th></tr></thead><tbody>
+  <tr><td>Laminar flow</td><td class="ar">جريان طباقي (انسيابي)</td><td>Smooth layers, no mixing; Re &lt; 2100.</td></tr>
+  <tr><td>Turbulent flow</td><td class="ar">جريان اضطرابي</td><td>Chaotic eddies; Re &gt; 4000.</td></tr>
+  <tr><td>Transition</td><td class="ar">منطقة انتقالية</td><td>2100–4000, unpredictable.</td></tr>
+  <tr><td>Boundary layer</td><td class="ar">الطبقة المتاخمة</td><td>Slow layer near a wall.</td></tr>
+  <tr><td>Fully developed flow</td><td class="ar">جريان مكتمل التطور</td><td>Profile no longer changes along the pipe.</td></tr>
+  <tr><td>Shear-thinning / thickening</td><td class="ar">مخفف / مكثف بالقص</td><td>Viscosity falls / rises with shear rate.</td></tr>
+  <tr><td>Bingham plastic</td><td class="ar">بلاستيك بنغهام</td><td>Needs a yield stress before flowing.</td></tr>
+</tbody></table></div>
+
+<h2>5. Worked example <span class="ar">مثال محلول</span></h2>
+<div class="q problem"><p><b>Problem.</b> Oil (ρ = 900 kg/m³, μ = 0.04 Pa·s) flows at 2 L/s in a 50 mm pipe. Find Re and the regime. At what flow rate would it become turbulent?</p>
+<p class="ar-block small"><b>المسألة.</b> زيت يجري بمعدل <span class="ltr">2 L/s</span> في أنبوب <span class="ltr">50 mm</span>: احسب رقم رينولدز والنظام. عند أي معدل يصبح اضطرابياً؟</p></div>
+<div class="step"><div class="n">1</div><div class="body"><b>Velocity.</b><div class="eq">u = Q/A = 0.002 / (π·0.05²/4) = 0.002 / 0.001963 = 1.019 m/s</div></div></div>
+<div class="step"><div class="n">2</div><div class="body"><b>Reynolds number.</b><div class="eq">Re = ρud/μ = 900 × 1.019 × 0.05 / 0.04 = 1146 &lt; 2100 → laminar</div></div></div>
+<div class="step"><div class="n">3</div><div class="body"><b>Turbulent when Re &gt; 4000.</b><div class="eq">Re ∝ Q → Q = 2 × 4000/1146 = 6.98 L/s</div></div></div>
+
+<h2>6. Practice <span class="ar">تمارين</span></h2>
+<div class="q"><span class="lvl">Q1 · easy · سهل</span><p>Water at 20 °C flows at 0.1 m/s in a 10 mm tube. Laminar or turbulent?</p><p class="ar-block small">ماء بسرعة <span class="ltr">0.1 m/s</span> في أنبوب <span class="ltr">10 mm</span>: طباقي أم اضطرابي؟</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q2 · medium · متوسط</span><p>Air (ν = 1.5 × 10⁻⁵ m²/s) in a 300 mm duct: what is the highest speed that keeps the flow laminar?</p><p class="ar-block small">ما أعلى سرعة يبقى عندها الهواء طباقياً في مجرى <span class="ltr">300 mm</span>؟</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q3 · harder · أصعب</span><p>Explain in your own words why a high Re means inertia dominates. Then give one example each of a shear-thinning and a Bingham fluid from daily life.</p><p class="ar-block small">اشرح معنى رقم رينولدز الكبير، وأعطِ مثالين من الحياة اليومية.</p><textarea></textarea></div>
+
+<h2>7. Understanding check <span class="ar">اختبر فهمك</span></h2>
+<ol><li>Why is the flow called "fully developed" after the entrance length? <span class="ar-inline">لماذا نسمي الجريان مكتمل التطور؟</span></li>
+<li>Note: the module overview below uses the Darcy factor f = 64/Re; the book uses the Fanning factor f = 16/Re (Lesson 5.2). <span class="ar-inline">ملاحظة: ملخص الفصل يستعمل معامل دارسي، والكتاب يستعمل معامل فانينغ.</span></li></ol>

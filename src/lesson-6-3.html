@@ -1,0 +1,89 @@
+<p class="eyebrow">Module 6 · Lesson 3</p>
+<h1>Laval nozzles and two-phase flow</h1>
+<p class="h1-ar">منفث لافال والجريان ثنائي الطور</p>
+<p class="source">Source: Al-Kamil, <em>Fluid Mechanics</em>, 3rd ed., §6.10 Laval Nozzles (p. 341), §6.11 Two Phase Flow in Pipes: modes of two-phase flow (p. 350), Lockhart and Martinelli Method (p. 352); problems 6.6–6.9, pp. 362–363.</p>
+
+<div class="goals">
+  <div><h3>Learning goals</h3><ul>
+    <li>Explain why a supersonic nozzle must first converge and then diverge.</li>
+    <li>Use the area–Mach relation and the choked mass flow.</li>
+    <li>Name two-phase flow patterns and estimate a two-phase pressure drop by Lockhart–Martinelli.</li></ul>
+    <div class="ar-block" style="margin-top:10px"><ul><li>شرح لماذا يتقارب منفث فوق صوتي ثم يتباعد.</li><li>استعمال علاقة المساحة ورقم ماخ والتدفق المختنق.</li><li>تسمية أنماط الجريان ثنائي الطور وتقدير هبوط الضغط بطريقة لوكهارت–مارتينيلي.</li></ul></div></div>
+  <div><h3>Prerequisites</h3><ul><li>Lessons 6.1–6.2; friction factor (5.2).</li></ul><div class="ar-block" style="margin-top:10px"><ul><li>الدرسان 6.1–6.2 و5.2.</li></ul></div></div>
+</div>
+
+<h2>1. Area and velocity in compressible flow <span class="ar">المساحة والسرعة في الجريان الانضغاطي</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>بدمج معادلة الاتصال مع معادلة أويلر لغاز أيسنتروبي نحصل على <span class="ltr">dA/A = (Ma² − 1) du/u</span>. في الجريان دون الصوتي (<span class="ltr">Ma &lt; 1</span>) يسرّع <b>التضييق</b> الغاز كما في السوائل. أما في الجريان فوق الصوتي فالعكس: <b>التوسيع</b> هو الذي يسرّعه، لأن الكثافة تنخفض أسرع من زيادة السرعة. لذلك يتكون <b>منفث لافال</b> من جزء متقارب يصل فيه الغاز إلى <span class="ltr">Ma = 1</span> عند <b>العنق</b>، ثم جزء متباعد يسرّعه إلى سرعات فوق صوتية (محركات الصواريخ والتوربينات البخارية).</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>Combining continuity with Euler's equation for an isentropic gas gives dA/A = (Ma² − 1) du/u. In subsonic flow (Ma &lt; 1) a <b>narrowing</b> passage speeds the gas up, as for liquids. In supersonic flow it is the opposite: a <b>widening</b> passage speeds it up, because density falls faster than velocity rises. So a <b>Laval nozzle</b> has a converging part where the gas reaches Ma = 1 at the <b>throat</b>, then a diverging part that accelerates it to supersonic speed (rocket engines, steam turbines).</p>
+  </div>
+</div>
+<div class="eq">A/A* = (1/Ma) [ (2/(γ+1)) (1 + (γ−1)/2 · Ma²) ]<sup>(γ+1)/(2(γ−1))</sup><br>
+choked mass flow: ṁ<sub>max</sub> = A* P₀ √(γ/(R T₀)) (2/(γ+1))<sup>(γ+1)/(2(γ−1))</sup> &nbsp;(air: ṁ = 0.0404 A* P₀/√T₀)</div>
+
+<div class="calc" data-spec='{"title":"Laval nozzle in air","titleAr":"منفث لافال بالهواء","inputs":[{"k":"P0","label":"chamber P₀","unit":"bar","v":10,"min":1.5,"max":100,"step":0.5,"d":1},{"k":"T0","label":"chamber T₀","unit":"K","v":500,"min":250,"max":3500,"step":10,"d":0},{"k":"dt","label":"throat d*","unit":"mm","v":20,"min":2,"max":200,"step":1,"d":0},{"k":"ar","label":"exit A/A*","unit":"","v":2,"min":1,"max":10,"step":0.05,"d":2}],"out":[{"label":"choked ṁ","unit":"kg/s","f":"0.0404*PI*pow(dt/1000,2)/4*P0*1e5/sqrt(T0)"},{"label":"exit Ma (supersonic)","unit":"","f":"(function(){let lo=1,hi=20;const r=(M)=>(1/M)*pow((2/2.4)*(1+0.2*M*M),3);for(let i=0;i<80;i++){const mid=(lo+hi)/2;if(r(mid)<ar)lo=mid;else hi=mid;}return (lo+hi)/2})()","bar":5},{"label":"exit P (design)","unit":"bar","f":"(function(){let lo=1,hi=20;const r=(M)=>(1/M)*pow((2/2.4)*(1+0.2*M*M),3);for(let i=0;i<80;i++){const mid=(lo+hi)/2;if(r(mid)<ar)lo=mid;else hi=mid;}const M=(lo+hi)/2;return P0/pow(1+0.2*M*M,3.5)})()"},{"label":"exit T","unit":"K","f":"(function(){let lo=1,hi=20;const r=(M)=>(1/M)*pow((2/2.4)*(1+0.2*M*M),3);for(let i=0;i<80;i++){const mid=(lo+hi)/2;if(r(mid)<ar)lo=mid;else hi=mid;}const M=(lo+hi)/2;return T0/(1+0.2*M*M)})()"}],"note":"γ = 1.4. The exit Mach number is found by solving A/A* for its supersonic root. If the back pressure is higher than this design exit pressure, a shock stands in the diverging part (Lesson 6.2)."}'></div>
+
+<h2>2. Two-phase flow in pipes <span class="ar">الجريان ثنائي الطور في الأنابيب</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>عندما يجري غاز وسائل معاً (أنابيب النفط والغاز، المبخرات، المكثفات) تظهر <b>أنماط جريان</b> مختلفة حسب السرعتين: <b>فقاعي</b> (فقاعات صغيرة في السائل)، <b>كتلي</b> (فقاعات كبيرة بحجم الأنبوب)، <b>طبقي</b> (السائل في الأسفل والغاز فوقه في الأنابيب الأفقية)، <b>موجي</b>، <b>حلقي</b> (طبقة سائل على الجدار وغاز في المركز)، و<b>رذاذي</b>.</p>
+    <p>تقدّر <b>طريقة لوكهارت–مارتينيلي</b> هبوط الضغط بحساب هبوط الضغط لكل طور كأنه يجري وحده في الأنبوب، ثم تضرب هبوط ضغط السائل بمعامل تصحيح <span class="ltr">φ<sub>L</sub>²</span> يعتمد على المعامل <span class="ltr">X</span>.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>When gas and liquid flow together (oil-and-gas lines, evaporators, condensers) different <b>flow patterns</b> appear depending on the two speeds: <b>bubble</b> (small bubbles in liquid), <b>slug</b> (pipe-size bubbles), <b>stratified</b> (liquid below, gas above in horizontal pipes), <b>wavy</b>, <b>annular</b> (liquid film on the wall, gas core) and <b>mist</b>.</p>
+    <p>The <b>Lockhart–Martinelli method</b> estimates the pressure drop by computing each phase's pressure drop as if it flowed alone in the pipe, then multiplying the liquid's by a correction φ<sub>L</sub>² that depends on the parameter X.</p>
+  </div>
+</div>
+<div class="eq">X² = (ΔP/L)<sub>L</sub> / (ΔP/L)<sub>G</sub> &nbsp;&nbsp; (ΔP/L)<sub>TP</sub> = φ<sub>L</sub>² (ΔP/L)<sub>L</sub><br>
+Chisholm's fit of the Lockhart–Martinelli curves: φ<sub>L</sub>² = 1 + C/X + 1/X², &nbsp; C = 20 (both turbulent), 12, 10, 5 (both laminar)</div>
+<div class="calc" data-spec='{"title":"Lockhart–Martinelli (Chisholm form)","titleAr":"طريقة لوكهارت–مارتينيلي","inputs":[{"k":"dl","label":"(ΔP/L) liquid alone","unit":"Pa/m","v":200,"min":1,"max":5000,"step":1,"d":0},{"k":"dg","label":"(ΔP/L) gas alone","unit":"Pa/m","v":50,"min":1,"max":5000,"step":1,"d":0},{"k":"C","label":"Chisholm C","unit":"","v":20,"min":5,"max":20,"step":1,"d":0}],"out":[{"label":"X","unit":"","f":"sqrt(dl/dg)"},{"label":"φ_L²","unit":"","f":"1+C/sqrt(dl/dg)+dg/dl"},{"label":"two-phase ΔP/L","unit":"Pa/m","f":"(1+C/sqrt(dl/dg)+dg/dl)*dl","bar":20000},{"label":"vs liquid alone","unit":"×","f":"1+C/sqrt(dl/dg)+dg/dl"}]}'></div>
+
+<!--MACHINE:laval-->
+<div class="pair">
+  <div class="ar-block"><span class="tag">جرّب بنفسك</span>
+    <ol>
+      <li>عند <span class="ltr">P₀ = 10 bar</span>: <span class="ltr">ṁ = 0.568 kg/s</span> و<span class="ltr">Ma = 2.20</span> عند المخرج، كما في المثال المحلول.</li>
+      <li>اضغط <b>Cut away</b> وانظر إلى لون الغاز: أين يصبح الجريان فوق صوتي؟</li>
+      <li>غيّر <span class="ltr">P₀</span>: لماذا يتناسب التدفق الكتلي طردياً مع ضغط الخزان؟</li>
+      <li>اضغط <b>Drop the tank to 1.5 bar</b>: أين تقف الموجة الصدمية؟</li>
+    </ol>
+  </div>
+  <div class="en-block"><span class="tag">Try it</span>
+    <ol>
+      <li>At P₀ = 10 bar: ṁ = 0.568 kg/s and Ma 2.20 at the exit, as in the worked example.</li>
+      <li>Press <b>Cut away</b> and look at the gas colour: where does the flow become supersonic?</li>
+      <li>Change P₀: why is the mass flow proportional to the tank pressure?</li>
+      <li>Press <b>Drop the tank to 1.5 bar</b>: where does the shock stand?</li>
+    </ol>
+    <p class="text-sm" style="opacity:.75">Assumed: tank, valve, ambient 1.013 bar, nozzle drawn 4×, ideal one-dimensional flow.</p>
+  </div>
+</div>
+
+<h2>3. Vocabulary <span class="ar">المصطلحات</span></h2>
+<div class="scroll"><table><thead><tr><th>English</th><th class="ar">العربية</th><th>Simple meaning</th></tr></thead><tbody>
+  <tr><td>Laval (converging–diverging) nozzle</td><td class="ar">منفث لافال (متقارب–متباعد)</td><td>Accelerates gas to supersonic speed.</td></tr>
+  <tr><td>Throat</td><td class="ar">العنق</td><td>Smallest section; Ma = 1 when choked.</td></tr>
+  <tr><td>Back pressure</td><td class="ar">الضغط الخلفي</td><td>Pressure the nozzle discharges into.</td></tr>
+  <tr><td>Two-phase flow</td><td class="ar">جريان ثنائي الطور</td><td>Gas and liquid flowing together.</td></tr>
+  <tr><td>Slug / annular / stratified flow</td><td class="ar">كتلي / حلقي / طبقي</td><td>Common flow patterns.</td></tr>
+  <tr><td>Lockhart–Martinelli parameter X</td><td class="ar">معامل لوكهارت–مارتينيلي</td><td>√(liquid ΔP / gas ΔP).</td></tr>
+</tbody></table></div>
+
+<h2>4. Worked example <span class="ar">مثال محلول</span></h2>
+<div class="q problem"><p><b>Problem.</b> Air leaves a tank at P₀ = 10 bar, T₀ = 500 K through a Laval nozzle with a 20 mm throat and exit area ratio A/A* = 2. Find the mass flow and the design exit Mach number.</p>
+<p class="ar-block small"><b>المسألة.</b> هواء من خزان عبر منفث لافال عنقه <span class="ltr">20 mm</span> ونسبة مساحة المخرج <span class="ltr">2</span>: احسب التدفق الكتلي ورقم ماخ عند المخرج.</p></div>
+<div class="step"><div class="n">1</div><div class="body"><b>Choked flow.</b><div class="eq">A* = π(0.02)²/4 = 3.142 × 10<sup>−4</sup> m² &nbsp;&nbsp; ṁ = 0.0404 × 3.142×10<sup>−4</sup> × 10<sup>6</sup> / √500 = 0.568 kg/s</div></div></div>
+<div class="step"><div class="n">2</div><div class="body"><b>Exit Mach number: solve A/A* = 2 on the supersonic branch.</b><div class="eq">Ma = 2.20 → check: (1/2.2)·[(1 + 0.2 × 4.84)/1.2]³ = 0.4545 × (1.968/1.2)³ = 0.4545 × 4.41 = 2.00 ✓<br>exit P = 10 / (1 + 0.2 × 4.84)<sup>3.5</sup> = 10/10.69 = 0.94 bar</div></div></div>
+
+<h2>5. Practice <span class="ar">تمارين</span></h2>
+<div class="q"><span class="lvl">Q1 · easy · سهل</span><p>Why can a simple converging nozzle never produce supersonic flow?</p><p class="ar-block small">لماذا لا يستطيع منفث متقارب فقط إنتاج جريان فوق صوتي؟</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q2 · medium · متوسط</span><p>(Book problem 6.7 type) Show that the mass flow of air from a tank through a converging nozzle is a maximum when the throat pressure is 0.528 P₀.</p><p class="ar-block small">أثبت أن التدفق أقصى عندما يكون ضغط العنق <span class="ltr">0.528 P₀</span>.</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q3 · harder · أصعب</span><p>In a pipe, liquid alone would give 300 Pa/m and gas alone 30 Pa/m (both turbulent). Find X, φ<sub>L</sub>² and the two-phase gradient.</p><p class="ar-block small">احسب هبوط الضغط ثنائي الطور.</p><textarea></textarea></div>
+
+<h2>6. Module 6 review <span class="ar">مراجعة الفصل السادس</span></h2>
+<ol><li>Where in a Laval nozzle is Ma = 1? <span class="ar-inline">أين يكون رقم ماخ مساوياً واحداً؟</span></li>
+<li>Name three two-phase flow patterns in a horizontal pipe. <span class="ar-inline">اذكر ثلاثة أنماط للجريان ثنائي الطور.</span></li>
+<li>Take the Module 6 quiz in the Quiz tab. <span class="ar-inline">قم باختبار الفصل السادس.</span></li></ol>

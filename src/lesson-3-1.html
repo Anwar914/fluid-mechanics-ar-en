@@ -1,0 +1,112 @@
+<p class="eyebrow">Module 3 · Lesson 1</p>
+<h1>Pressure, Pascal's law, absolute and gauge pressure</h1>
+<p class="h1-ar">الضغط وقاعدة باسكال والضغط المطلق والنسبي</p>
+<p class="source">Source: Al-Kamil, <em>Fluid Mechanics</em>, 3rd ed., §3.1 Pressure (p. 55), Pascal's law, §3.3 Pressure Variation in a Static Fluid (p. 59), §3.4 Pressure Head (p. 63), §3.5 Absolute and Relative Pressure (p. 66).</p>
+
+<div class="goals">
+  <div><h3>Learning goals</h3><ul>
+    <li>State Pascal's law and use it in a hydraulic press.</li>
+    <li>Derive and use dP/dz = −ρg, so P = P₀ + ρgh.</li>
+    <li>Convert pressure to head, and switch between absolute, gauge and vacuum pressure.</li></ul>
+    <div class="ar-block" style="margin-top:10px"><ul><li>نص قاعدة باسكال وتطبيقها على المكبس الهيدروليكي.</li><li>اشتقاق علاقة تغير الضغط مع العمق.</li><li>تحويل الضغط إلى عمود، والتمييز بين الضغط المطلق والمقاس والفراغي.</li></ul></div></div>
+  <div><h3>Prerequisites</h3><ul><li>Density and specific weight (Lesson 2.2); force balance on a small body.</li></ul><div class="ar-block" style="margin-top:10px"><ul><li>الكثافة والوزن النوعي؛ توازن القوى.</li></ul></div></div>
+</div>
+
+<h2>1. Pressure and Pascal's law <span class="ar">الضغط وقاعدة باسكال</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p><b>الضغط</b> هو القوة العمودية على سطح مقسومة على مساحته: <span class="ltr">P = F/A</span>. في المائع الساكن لا يوجد قص، لذلك تكون القوة دائماً عمودية على أي سطح.</p>
+    <p><b>قاعدة باسكال:</b> الضغط عند نقطة في مائع ساكن متساوٍ في كل الاتجاهات. ونتيجة عملية: أي زيادة في الضغط على مائع محصور تنتقل كاملة إلى كل أجزائه. هذا مبدأ <b>المكبس الهيدروليكي</b>: قوة صغيرة على مكبس صغير تعطي قوة كبيرة على مكبس كبير.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p><b>Pressure</b> is the normal force on a surface divided by its area: P = F/A. In a fluid at rest there is no shear, so the force on any surface is always normal to it.</p>
+    <p><b>Pascal's law:</b> at a point in a static fluid the pressure is the same in all directions. A practical result: a pressure increase applied to an enclosed fluid is passed on undiminished to every part of it. This is the <b>hydraulic press</b>: a small force on a small piston gives a large force on a large piston.</p>
+  </div>
+</div>
+<div class="eq">Hydraulic press: P = F₁/A₁ = F₂/A₂ → F₂ = F₁ · (A₂/A₁) = F₁ · (D₂/D₁)²</div>
+
+<h2>2. Pressure changes with depth <span class="ar">تغير الضغط مع العمق</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p>خذ عموداً صغيراً من المائع مساحة قاعدته <span class="ltr">dA</span> وارتفاعه <span class="ltr">dz</span>. القوى الرأسية عليه: ضغط من الأسفل، ضغط من الأعلى، ووزنه <span class="ltr">ρ g dA dz</span>. التوازن يعطي <span class="ltr">dP/dz = −ρg</span>: يقل الضغط عندما نصعد. ولسائل كثافته ثابتة: <span class="ltr">P = P₀ + ρ g h</span> حيث <span class="ltr">h</span> العمق تحت السطح.</p>
+    <p>النتيجة المهمة: الضغط يعتمد على العمق فقط، لا على شكل الإناء. كل النقاط على المستوى الأفقي نفسه في سائل متصل ساكن لها الضغط نفسه.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p>Take a small fluid column with base dA and height dz. The vertical forces are the pressure from below, the pressure from above, and its weight ρ g dA dz. Balance gives dP/dz = −ρg: pressure falls as you go up. For a liquid of constant density: P = P₀ + ρgh, with h the depth below the surface.</p>
+    <p>The key result: pressure depends only on depth, not on the shape of the vessel. All points at the same level in a connected static liquid have the same pressure.</p>
+  </div>
+</div>
+<div class="eq">P dA − (P + dP) dA − ρ g dA dz = 0 → dP/dz = −ρ g &nbsp;&nbsp;→&nbsp;&nbsp; P = P₀ + ρ g h<br>
+Pressure head: h = P / (ρ g) &nbsp;&nbsp; (the height of liquid column that gives this pressure)</div>
+
+<!--MACHINE:jack-->
+<div class="pair">
+  <div class="ar-block"><span class="tag">جرّب بنفسك</span>
+    <ol>
+      <li>عند <span class="ltr">F₁ = 150 N</span> يقرأ حساس الحمل <span class="ltr">15.00 kN</span>، كما في المثال المحلول. تحقق: <span class="ltr">(200/20)² = 100</span>.</li>
+      <li>غيّر <span class="ltr">F₁</span>. هل يبقى <span class="ltr">F₂/F₁</span> ثابتاً؟ وما ضغط الزيت عند <span class="ltr">150 N</span>؟</li>
+      <li>لاحظ المسافة: إذا نزل المكبس الصغير <span class="ltr">100 mm</span>، كم يرتفع الكبير؟ (حفظ الحجم)</li>
+      <li>اضغط <b>Forget to square the ratio</b>: لماذا تصبح القوة أصغر بعشر مرات؟</li>
+    </ol>
+  </div>
+  <div class="en-block"><span class="tag">Try it</span>
+    <ol>
+      <li>At F₁ = 150 N the load cell reads 15.00 kN, as in the worked example. Check: (200/20)² = 100.</li>
+      <li>Change F₁. Does F₂/F₁ stay the same? What is the oil pressure at 150 N?</li>
+      <li>Distance: if the small piston moves down 100 mm, how far does the large one rise? (Volume is conserved.)</li>
+      <li>Press <b>Forget to square the ratio</b>: why is the force ten times too small?</li>
+    </ol>
+    <p class="text-sm" style="opacity:.75">Assumed: the press frame and load cell stand in for the 1.5 t load of the example; piston friction and the oil height difference between the two cylinders are ignored.</p>
+  </div>
+</div>
+
+<h2>3. Absolute, gauge and vacuum <span class="ar">الضغط المطلق والمقاس والفراغي</span></h2>
+<div class="pair">
+  <div class="ar-block"><span class="tag">بالعربية</span>
+    <p><b>الضغط المطلق</b> يُقاس من الفراغ التام (الصفر المطلق للضغط). <b>الضغط المقاس</b> (النسبي) يُقاس من الضغط الجوي المحلي، وهو ما تقرؤه معظم المقاييس. إذا كان الضغط أقل من الجوي نسمي الفرق <b>ضغطاً فراغياً</b>.</p>
+  </div>
+  <div class="en-block"><span class="tag">In English</span>
+    <p><b>Absolute pressure</b> is measured from a perfect vacuum. <b>Gauge pressure</b> is measured from the local atmospheric pressure; most gauges read it. When the pressure is below atmospheric, the shortfall is called <b>vacuum</b> pressure.</p>
+  </div>
+</div>
+<div class="diagram">
+<svg viewBox="0 0 640 200" role="img" aria-label="Pressure scale: absolute zero at the bottom, atmospheric line above it; point A above atmosphere has positive gauge pressure, point B below atmosphere has a vacuum reading.">
+  <line x1="60" y1="180" x2="600" y2="180" stroke="#0f172a" stroke-width="2"/><line x1="60" y1="110" x2="600" y2="110" stroke="#0369a1" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="66" y="196">absolute zero (perfect vacuum) · صفر مطلق</text><text x="66" y="104" fill="#0369a1">local atmosphere P_atm ≈ 101.3 kPa · الضغط الجوي</text>
+  <circle cx="250" cy="40" r="5" fill="#b45309"/><text x="262" y="44">A</text>
+  <g stroke="#b45309" stroke-width="2"><line x1="230" y1="40" x2="230" y2="110"/><line x1="210" y1="40" x2="210" y2="180"/></g>
+  <text x="120" y="80" class="m">P_abs(A)</text><text x="236" y="80" class="m">P_gauge</text>
+  <circle cx="480" cy="145" r="5" fill="#0369a1"/><text x="492" y="149">B</text>
+  <g stroke="#0369a1" stroke-width="2"><line x1="460" y1="110" x2="460" y2="145"/><line x1="440" y1="145" x2="440" y2="180"/></g>
+  <text x="470" y="128" class="m">vacuum</text><text x="370" y="168" class="m">P_abs(B)</text>
+</svg>
+<p class="cap">P<sub>abs</sub> = P<sub>atm</sub> + P<sub>gauge</sub>; for B: P<sub>abs</sub> = P<sub>atm</sub> − P<sub>vacuum</sub>.<span class="ar">الضغط المطلق = الجوي + المقاس.</span></p>
+</div>
+
+<div class="calc" data-spec='{"title":"Pressure at depth","titleAr":"الضغط على عمق","inputs":[{"k":"h","label":"depth h","unit":"m","v":10,"min":0,"max":100,"step":0.5,"d":1},{"k":"SG","label":"liquid SG","unit":"","v":1.0,"min":0.6,"max":13.6,"step":0.01,"d":2},{"k":"Pa","label":"P_atm","unit":"kPa","v":101.3,"min":60,"max":105,"step":0.1,"d":1}],"out":[{"label":"P gauge","unit":"kPa","f":"SG*1000*9.81*h/1000","bar":1000},{"label":"P absolute","unit":"kPa","f":"Pa+SG*1000*9.81*h/1000"},{"label":"head of water","unit":"m","f":"SG*h"},{"label":"in atm (abs)","unit":"atm","f":"(Pa+SG*1000*9.81*h/1000)/101.325"}],"note":"Every 10 m of water adds about one atmosphere. Try SG = 13.6 (mercury): 0.76 m gives one atmosphere."}'></div>
+
+<h2>4. Vocabulary <span class="ar">المصطلحات</span></h2>
+<div class="scroll"><table><thead><tr><th>English</th><th class="ar">العربية</th><th>Simple meaning</th></tr></thead><tbody>
+  <tr><td>Pressure</td><td class="ar">الضغط</td><td>Normal force per area, Pa.</td></tr>
+  <tr><td>Pascal's law</td><td class="ar">قاعدة باسكال</td><td>Pressure at a point acts equally in all directions; changes pass through the whole fluid.</td></tr>
+  <tr><td>Hydrostatic</td><td class="ar">هيدروستاتيكي (السكون)</td><td>About fluids at rest.</td></tr>
+  <tr><td>Pressure head</td><td class="ar">عمود الضغط</td><td>h = P/(ρg), in metres of liquid.</td></tr>
+  <tr><td>Absolute / gauge / vacuum</td><td class="ar">مطلق / مقاس / فراغي</td><td>Measured from vacuum / from atmosphere / below atmosphere.</td></tr>
+  <tr><td>Hydraulic press</td><td class="ar">المكبس الهيدروليكي</td><td>Uses Pascal's law to multiply force.</td></tr>
+</tbody></table></div>
+
+<h2>5. Worked example <span class="ar">مثال محلول</span></h2>
+<div class="q problem"><p><b>Problem.</b> (a) A diver is 25 m deep in sea water (SG = 1.025) with P<sub>atm</sub> = 101 kPa. Find gauge and absolute pressure. (b) Express the gauge pressure as a head of mercury. (c) A hydraulic jack has pistons of 20 mm and 200 mm diameter; what load does 150 N lift?</p>
+<p class="ar-block small"><b>المسألة.</b> (أ) غوّاص على عمق <span class="ltr">25 m</span> في ماء البحر: احسب الضغط المقاس والمطلق. (ب) عبّر عنه بعمود زئبق. (ج) رافعة هيدروليكية بمكبسين <span class="ltr">20 mm</span> و<span class="ltr">200 mm</span>: ما الحمل الذي ترفعه قوة <span class="ltr">150 N</span>؟</p></div>
+<div class="step"><div class="n">1</div><div class="body"><b>(a)</b><div class="eq">P<sub>g</sub> = ρgh = 1025 × 9.81 × 25 = 251 400 Pa = 251.4 kPa &nbsp;→&nbsp; P<sub>abs</sub> = 101 + 251.4 = 352.4 kPa</div></div></div>
+<div class="step"><div class="n">2</div><div class="body"><b>(b)</b><div class="eq">h<sub>Hg</sub> = P / (ρ<sub>Hg</sub> g) = 251 400 / (13 600 × 9.81) = 1.884 m of mercury</div></div></div>
+<div class="step"><div class="n">3</div><div class="body"><b>(c)</b><div class="eq">F₂ = F₁ (D₂/D₁)² = 150 × (200/20)² = 150 × 100 = 15 000 N (about 1.5 tonnes)</div></div></div>
+
+<h2>6. Practice <span class="ar">تمارين</span></h2>
+<div class="q"><span class="lvl">Q1 · easy · سهل</span><p>(Book problem 3.3 type) Find the absolute pressure 8 m below the surface of an oil (SG 0.85) open to an atmosphere of 100 kPa.</p><p class="ar-block small">احسب الضغط المطلق على عمق <span class="ltr">8 m</span> في زيت.</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q2 · medium · متوسط</span><p>(Book problem 3.9 type) A Bourdon gauge reads a vacuum of 35 kPa where the barometer reads 750 mm Hg. Find the absolute pressure in kPa and as a head of water.</p><p class="ar-block small">مقياس يقرأ فراغاً <span class="ltr">35 kPa</span> والبارومتر <span class="ltr">750 mm Hg</span>: احسب الضغط المطلق.</p><textarea></textarea></div>
+<div class="q"><span class="lvl">Q3 · harder · أصعب</span><p>A tank holds 2 m of oil (SG 0.8) floating on 3 m of water. Find the gauge pressure at the oil–water interface and at the bottom.</p><p class="ar-block small">خزان فيه <span class="ltr">2 m</span> زيت فوق <span class="ltr">3 m</span> ماء: احسب الضغط عند السطح الفاصل وعند القاع.</p><textarea></textarea></div>
+
+<h2>7. Understanding check <span class="ar">اختبر فهمك</span></h2>
+<ol><li>Two tanks, one wide and one narrow, are filled to the same depth. Which has the larger pressure at the bottom? <span class="ar-inline">أيهما ضغطه أكبر عند القاع: الخزان العريض أم الضيق؟</span></li>
+<li>Can absolute pressure be negative? Can gauge pressure? <span class="ar-inline">هل يمكن أن يكون الضغط المطلق سالباً؟ والمقاس؟</span></li></ol>
