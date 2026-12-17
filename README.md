@@ -2,7 +2,7 @@
 
 A bilingual fluid-mechanics course: Arabic first, then simple English. It has 11 chapters and 39 lessons, and each lesson has an interactive 3D model that runs on the numbers of its worked example.
 
-**Open the course:** https://anwar-algassab.github.io/fluid-mechanics-ar-en/ (GitHub Pages)
+**Open the course:** https://anwar914.github.io/fluid-mechanics-ar-en/ (GitHub Pages)
 
 ## What each lesson has
 
