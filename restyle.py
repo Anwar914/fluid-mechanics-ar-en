@@ -211,6 +211,11 @@ button.bg-primary-strong,button.bg-ok,a.bg-primary-strong{border-radius:999px!im
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tb{background:rgb(var(--ink-rgb) / .86)}}
 .tb-brand h1{font-family:var(--font-display)!important;font-weight:700;font-size:22px;letter-spacing:0}
 .tb-brand p{font-family:var(--font-ar)}
+/* back to the مهندس+ hub (https://anwar914.github.io/Doshka/) */
+.mp-home{display:inline-flex;align-items:center;min-height:44px;padding-inline-end:12px;border-inline-end:1px solid var(--border);font-family:var(--font-display);font-weight:700;font-size:18px;color:var(--foreground);text-decoration:none;white-space:nowrap}
+.mp-home:hover,.mp-link:hover{color:var(--link)}
+.mp-link{color:inherit;text-decoration:none}
+@media (max-width:640px){.mp-home{font-size:16px;padding-inline-end:8px}}
 .plus-tile{display:inline-grid;place-items:center;width:1.15em;height:1.15em;margin-inline-start:3px;border-radius:6px;
   background:var(--amber);color:var(--ink);font-family:var(--font-ar);font-weight:700;font-size:.78em;line-height:1;vertical-align:.08em}
 .icon-btn{min-height:40px;border-color:var(--border)}
@@ -427,8 +432,9 @@ TOP_BAR = r"""  <!-- TOP BAR -->
       <button id="mobileMenuBtn" class="icon-btn lg:hidden" aria-label="القائمة · Menu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
+      <a class="mp-home" href="https://anwar914.github.io/Doshka/" title="مهندس+: كل المنصات · All platforms" aria-label="مهندس+: كل المنصات">مهندس<span class="plus-tile">+</span></a>
       <div class="tb-brand">
-        <div><h1>ميكانيك الموائع</h1><p>من منصات مهندس<span class="plus-tile">+</span> بالعربية والإنجليزية</p></div>
+        <div><h1>ميكانيك الموائع</h1><p>من منصات <a class="mp-link" href="https://anwar914.github.io/Doshka/">مهندس<span class="plus-tile">+</span></a> بالعربية والإنجليزية</p></div>
       </div>
       <div class="seg" role="tablist" data-active="curriculum" aria-label="العرض · View">
         <span class="seg-pill" aria-hidden="true"></span>
